@@ -1,0 +1,144 @@
+/* aa-controls music. Optional: load after aa-controls.css on audio pages.
+   Knob, fader, meter, step sequencer, pads, channel strip, effect module, time readout. */
+
+/* ---------- Knob ---------- */
+/* <div class="aa-knob-wrap"><div class="aa-knob" role="slider" tabindex="0" aria-label="Attack"
+      aria-valuemin="0" aria-valuemax="100" aria-valuenow="22" data-default="0"></div>
+      <span class="aa-knob-label">Attack</span><output class="aa-knob-value">22</output></div>
+   aa.js handles drag (up and down), arrow keys and double-click to reset. */
+.aa-knob-wrap { display: grid; justify-items: center; gap: 6px; font: var(--aa-font-weight-medium) var(--aa-font-size-sm)/1 var(--aa-font-family); }
+.aa-knob { --p: .5; --size: calc(var(--aa-h) * 1.5); position: relative; width: var(--size); height: var(--size); border-radius: 50%; cursor: ns-resize; touch-action: none; outline: none; }
+.aa-knob::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 225deg, var(--aa-accent) calc(var(--p) * 270deg), var(--aa-surface-secondary-press) 0 270deg, transparent 0);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%); mask: radial-gradient(circle, transparent 62%, #000 63%); }
+.aa-knob::after { content: ""; position: absolute; inset: 20%; border-radius: 50%; background: var(--aa-surface-raised); border: 1px solid var(--aa-border-primary); box-shadow: var(--aa-shadow-raise);
+  background-image: linear-gradient(var(--aa-content-primary), var(--aa-content-primary)); background-size: 2px 34%; background-position: 50% 8%; background-repeat: no-repeat;
+  transform: rotate(calc(-135deg + var(--p) * 270deg)); }
+.aa-knob:focus-visible { box-shadow: 0 0 0 2px var(--aa-surface-primary), 0 0 0 4px var(--aa-accent); }
+.aa-knob[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+.aa-knob-wrap[data-size="sm"] .aa-knob { --size: var(--aa-h); }
+.aa-knob-label { color: var(--aa-content-secondary); }
+.aa-knob-value { min-width: 4ch; padding: 4px 6px; border: 1px solid var(--aa-border-primary); border-radius: 6px; text-align: center; color: var(--aa-content-primary); font-variant-numeric: tabular-nums; background: var(--aa-surface-raised); }
+
+/* ---------- Fader (vertical slider) ---------- */
+/* <input type="range" class="aa-fader" aria-label="Kick level"> */
+.aa-fader { --p: 70%; writing-mode: vertical-lr; direction: rtl; appearance: none; -webkit-appearance: none; width: 24px; height: 140px; margin: 0; background: transparent; cursor: pointer; }
+.aa-fader::-webkit-slider-runnable-track { width: 4px; border-radius: 999px; background: linear-gradient(to top, var(--aa-content-primary) var(--p), var(--aa-surface-secondary-press) var(--p)); }
+.aa-fader::-moz-range-track { width: 4px; border-radius: 999px; background: var(--aa-surface-secondary-press); }
+.aa-fader::-moz-range-progress { width: 4px; border-radius: 999px; background: var(--aa-content-primary); }
+.aa-fader::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 12px; margin-left: -9px; border-radius: 3px; background: var(--aa-surface-raised); border: 1px solid var(--aa-border-strong); box-shadow: var(--aa-shadow-knob); }
+.aa-fader::-moz-range-thumb { width: 22px; height: 12px; border-radius: 3px; background: var(--aa-surface-raised); border: 1px solid var(--aa-border-strong); }
+.aa-fader:focus-visible { outline: var(--aa-focus-width) solid var(--aa-focus-color, var(--aa-accent)); outline-offset: var(--aa-focus-offset); border-radius: 4px; }
+
+/* ---------- Meter ---------- */
+/* <div class="aa-meter" style="--v:.6"><span></span></div>  data-orientation="horizontal" for a bar */
+.aa-meter { --v: .5; position: relative; width: 6px; height: 140px; border-radius: 2px; background: var(--aa-surface-secondary); overflow: hidden;
+  -webkit-mask: repeating-linear-gradient(to top, #000 0 3px, transparent 3px 4px); mask: repeating-linear-gradient(to top, #000 0 3px, transparent 3px 4px); }
+.aa-meter span { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--v) * 100%);
+  background: linear-gradient(to top, var(--aa-content-secondary) 0 70%, var(--aa-warning) 70% 88%, var(--aa-danger) 88%) bottom / 100% 140px no-repeat; transition: height 80ms linear; }
+.aa-meter[data-orientation="horizontal"] { width: 100%; height: 6px; -webkit-mask: repeating-linear-gradient(to right, #000 0 3px, transparent 3px 4px); mask: repeating-linear-gradient(to right, #000 0 3px, transparent 3px 4px); }
+.aa-meter[data-orientation="horizontal"] span { top: 0; right: auto; height: 100%; width: calc(var(--v) * 100%); background-image: linear-gradient(to right, var(--aa-content-secondary) 0 70%, var(--aa-warning) 70% 88%, var(--aa-danger) 88%); background-size: 100% 100%; }
+.aa-meters { display: flex; gap: 2px; }
+
+/* ---------- Pads (drum pads) ---------- */
+.aa-pad { position: relative; padding: 0; border: 1px solid transparent; border-radius: 6px; background: var(--aa-surface-secondary); cursor: pointer;
+  transition: background var(--aa-motion-fast) var(--aa-motion-ease), transform var(--aa-motion-fast) var(--aa-motion-ease), box-shadow var(--aa-motion-fast) var(--aa-motion-ease); }
+/* Pads sink instead of shrinking: the ledge shadow goes and the pad drops by --aa-press-depth. No color flash. */
+.aa-pad { --depth: var(--aa-press-depth); box-shadow: var(--aa-shadow-ledge); }
+.aa-pad:is(:active, .is-press) { transform: translateY(var(--depth)); box-shadow: 0 0 0 transparent; transition-duration: var(--aa-motion-press); }
+.aa-pad:focus-visible { outline: var(--aa-focus-width) solid var(--aa-focus-color, var(--aa-accent)); outline-offset: var(--aa-focus-offset); }
+
+/* ---------- Step sequencer ---------- */
+/* One grid: a label column, then one column per step. Beats get a wider gap.
+   <div class="aa-seq" style="--steps:16">
+     <span></span><span class="aa-seq-count" data-beat style="--b:0">1</span><span class="aa-seq-count" style="--b:0">e</span>…
+     <span class="aa-seq-label">HH</span>
+     <button class="aa-step" data-kind="cymbal" data-beat style="--b:0" aria-pressed="true" aria-label="Hi-hat, step 1"></button>…
+   data-kind: cymbal (×) or drum (●). data-level: accent | ghost. .is-now marks the playing column. */
+/* Cells are upright rectangles: narrower than a control is tall, and taller than one. */
+.aa-seq { --cell: calc(var(--aa-h) - 4px); --cell-h: calc(var(--aa-h) + 8px); display: grid; grid-template-columns: 32px repeat(var(--steps, 16), var(--cell)); column-gap: 4px; row-gap: 4px; align-items: center;
+  font: var(--aa-font-weight-medium) var(--aa-font-size-sm)/1 var(--aa-font-family); color: var(--aa-content-tertiary); width: max-content; }
+.aa-seq [style*="--b"] { translate: calc(var(--b) * 8px) 0; }  /* set --b to the beat index (0, 1, 2, 3) for the gap between beats */
+.aa-seq { padding-right: calc((var(--steps, 16) / 4 - 1) * 8px); }
+.aa-seq-count { height: 20px; display: grid; place-items: center; border-radius: 4px; transition: color var(--aa-motion-fast); }
+.aa-seq-count[data-beat] { color: var(--aa-content-primary); }
+.aa-seq-count.is-now { color: var(--aa-accent); }
+.aa-seq-label { color: var(--aa-content-secondary); }
+.aa-step { position: relative; height: var(--cell-h, var(--aa-h)); padding: 0; border: 0; border-radius: 5px; background: var(--aa-surface-secondary); color: var(--aa-surface-primary); cursor: pointer;
+  font: 600 14px/1 var(--aa-font-family); transition: background var(--aa-motion-fast) var(--aa-motion-ease); }
+.aa-step:hover { background: var(--aa-surface-secondary-press); }
+.aa-step[aria-pressed="true"] { background: var(--aa-content-tertiary); }
+.aa-step[aria-pressed="true"]::after { position: absolute; inset: 0; display: grid; place-items: center; }
+.aa-step[aria-pressed="true"][data-kind="cymbal"]::after { content: "×"; font-size: 15px; }
+.aa-step[aria-pressed="true"][data-kind="drum"]::after { content: ""; inset: auto; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: currentColor; }
+.aa-step[aria-pressed="true"][data-level="accent"] { background: var(--aa-content-primary); }
+.aa-step[aria-pressed="true"][data-level="accent"][data-kind="drum"]::after { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+.aa-step[aria-pressed="true"][data-level="ghost"] { background: var(--aa-surface-secondary-press); color: var(--aa-content-secondary); }
+.aa-step.is-now { background: color-mix(in srgb, var(--aa-accent) 14%, var(--aa-surface-secondary)); }
+.aa-step.is-now[aria-pressed="true"] { background: var(--aa-accent); color: var(--aa-content-on-accent); }
+.aa-step:focus-visible { outline: var(--aa-focus-width) solid var(--aa-focus-color, var(--aa-accent)); outline-offset: var(--aa-focus-offset); }
+.aa-seq-legend { display: flex; gap: 14px; margin-top: 10px; font: var(--aa-font-weight-regular) var(--aa-font-size-sm)/1 var(--aa-font-family); color: var(--aa-content-tertiary); }
+
+/* Drum pads: <div class="aa-pads"><button class="aa-pad"><span>Kick</span><kbd>1</kbd></button>…</div>
+   Fires on press (pointerdown), not on release. Add .is-hit for the flash; the page or app removes nothing, the animation ends it. */
+.aa-pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.aa-pads .aa-pad { aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; padding: 8px 9px; text-align: left;
+  border: 1px solid var(--aa-border-primary); border-radius: var(--aa-radius-lg); background: var(--aa-surface-secondary);
+  box-shadow: var(--aa-shadow-ledge);
+  font: var(--aa-font-weight-medium) 11px/1.1 var(--aa-font-family); color: var(--aa-content-secondary);
+  transition: background var(--aa-motion-fast) ease, color var(--aa-motion-fast) ease, transform var(--aa-motion-fast) var(--aa-motion-ease), box-shadow var(--aa-motion-fast) var(--aa-motion-ease); }
+.aa-pads .aa-pad > kbd { align-self: flex-end; font: inherit; font-size: 10px; color: var(--aa-content-tertiary); }
+.aa-pads .aa-pad:hover { background: var(--aa-surface-secondary-hover); color: var(--aa-content-primary); }
+.aa-pads .aa-pad:is(:active, .is-press) { transform: translateY(var(--depth)); box-shadow: 0 0 0 transparent; transition-duration: var(--aa-motion-press); }
+.aa-pads .aa-pad.is-hit { animation: aa-hit 340ms cubic-bezier(.1, .7, .3, 1); }
+@keyframes aa-hit { 0%, 35% { transform: translateY(var(--depth)); box-shadow: 0 0 0 transparent; }
+  100% { transform: none; box-shadow: var(--aa-shadow-ledge); } }
+
+/* ---------- Channel strip ---------- */
+.aa-strip { display: grid; justify-items: center; gap: 10px; padding: 10px 8px; min-width: 64px; font: var(--aa-font-weight-medium) var(--aa-font-size-sm)/1 var(--aa-font-family); color: var(--aa-content-secondary); }
+.aa-strip-io { display: flex; gap: 8px; align-items: flex-end; }
+.aa-strip .aa-btn { height: 22px; min-width: 22px; padding: 0 6px; font-size: 11px; }
+.aa-strip .aa-btn[data-tone="solo"][aria-pressed="true"] { background: var(--aa-accent); color: var(--aa-content-on-accent); }
+.aa-mixer { display: flex; gap: 0; border: 1px solid var(--aa-border-primary); border-radius: var(--aa-radius-lg); background: var(--aa-surface-raised); overflow-x: auto; }
+.aa-mixer .aa-strip + .aa-strip { border-left: 1px solid var(--aa-border-primary); }
+
+/* ---------- Effect module (Drum Lab's processor card) ---------- */
+/* <section class="aa-module"><header>…title, ghost icons, switch…</header><div class="aa-module-body">…knobs…</div></section> */
+.aa-module { border: 1px solid var(--aa-border-primary); border-radius: var(--aa-radius-lg); background: var(--aa-surface-raised); }
+.aa-module > header { display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 6px; font: var(--aa-font-weight-medium) var(--aa-text)/1 var(--aa-font-family); color: var(--aa-content-primary); }
+.aa-module > header .aa-module-title { margin-right: auto; padding-left: 4px; }
+.aa-module > header .aa-icon-btn[aria-expanded] svg { transition: transform var(--aa-motion-fast) var(--aa-motion-ease); }
+.aa-module > header .aa-icon-btn[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.aa-module-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 16px 8px; padding: 12px 12px 16px; border-top: 1px solid var(--aa-border-primary); }
+.aa-module:has(> header [aria-expanded="false"]) .aa-module-body { display: none; }
+.aa-module:has(> header input[role="switch"]:not(:checked)) .aa-module-body { opacity: .45; }
+
+/* ---------- Time readout ---------- */
+.aa-time { font: var(--aa-font-weight-medium) var(--aa-text)/1 var(--aa-font-family); color: var(--aa-content-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.aa-time small { font-size: inherit; color: var(--aa-content-tertiary); }
+/* In a toolbar the time sits on the edge, so it gets the same breathing room as a button */
+.aa-toolbar .aa-time { padding: 0 var(--aa-pad) 0 var(--aa-space-1); }
+
+@media (prefers-reduced-motion: reduce) { .aa-pad, .aa-meter span { transition: none; } }
+.aa-step { transition-property: background, color, transform; }
+.aa-step:is(:active, .is-press) { transform: scale(var(--aa-press-scale-sm)); transition-duration: var(--aa-motion-press); }
+
+/* ---------- Waveform region ----------
+   <div class="aa-wave" data-a="0.2" data-b="0.6" data-duration="10" id="w1"><div class="aa-wave-bars"><i style="--h:.4"></i>…</div>
+     <div class="aa-region"><span class="aa-region-handle" data-edge="a" role="slider" tabindex="0" aria-label="Start"></span><span class="aa-region-handle" data-edge="b" role="slider" tabindex="0" aria-label="End"></span></div></div>
+   Drag a handle to trim, drag the region to move it, drag on empty wave to draw a new one. Arrow keys on a handle.
+   aa.js copies the bars once so the part inside the region reads in full ink. Fires aa-change with {a, b} from 0 to 1. */
+.aa-wave { --a: .2; --b: .6; --t: -1; position: relative; height: 72px; border-radius: var(--aa-r); background: var(--aa-surface-secondary); overflow: hidden; touch-action: none; cursor: text; }
+.aa-wave-bars { position: absolute; inset: 12% var(--aa-space-2); display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.aa-wave-bars i { flex: 0 0 1.5px; height: calc(var(--h, .5) * 100%); min-height: 1px; border-radius: 1px; background: var(--aa-content-tertiary); }
+.aa-wave-bars[data-on] { clip-path: inset(0 calc((1 - var(--b)) * 100% - var(--aa-space-2)) 0 calc(var(--a) * 100% - var(--aa-space-2))); }
+.aa-wave-bars[data-on] i { background: var(--aa-content-primary); }
+.aa-region { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 100%); right: calc((1 - var(--b)) * 100%); cursor: grab;
+  background: color-mix(in srgb, var(--aa-accent) 7%, transparent); border-inline: 1.5px solid var(--aa-accent); }
+.aa-region:active { cursor: grabbing; }
+.aa-region-handle { position: absolute; top: 0; bottom: 0; width: 14px; cursor: ew-resize; outline: none; }
+.aa-region-handle[data-edge="a"] { left: -8px; } .aa-region-handle[data-edge="b"] { right: -8px; }
+.aa-region-handle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 16px; translate: -50% -50%; border-radius: 2px;
+  background: var(--aa-accent); box-shadow: 0 0 0 2px var(--aa-surface-secondary); }
+.aa-region-handle:focus-visible::after { box-shadow: 0 0 0 2px var(--aa-surface-secondary), 0 0 0 4px var(--aa-accent); }
+.aa-wave-head { position: absolute; top: 0; bottom: 0; left: calc(var(--t) * 100%); width: 1.5px; background: var(--aa-content-primary); pointer-events: none; }

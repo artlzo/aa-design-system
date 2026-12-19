@@ -1,0 +1,27 @@
+{
+  "name": "aa-controls",
+  "version": "0.20.0",
+  "description": "Art's shared design system: tokens, CSS components, a small JS helper and React wrappers.",
+  "private": true,
+  "type": "module",
+  "files": ["*.css", "aa.js", "tokens.json", "react/", "claude/"],
+  "exports": {
+    ".": "./react/index.js",
+    "./react": "./react/index.js",
+    "./aa-controls.css": "./aa-controls.css",
+    "./tokens.css": "./tokens.css",
+    "./components.css": "./components.css",
+    "./extras.css": "./extras.css",
+    "./music.css": "./music.css",
+    "./aa.js": "./aa.js",
+    "./tokens.json": "./tokens.json"
+  },
+  "sideEffects": ["*.css", "./aa.js"],
+  "scripts": {
+    "build": "node build.mjs && npm run build:react",
+    "build:react": "esbuild react/index.jsx --format=esm --jsx=automatic --outfile=react/index.js"
+  },
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}

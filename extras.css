@@ -1,0 +1,33 @@
+/* aa-controls extras. Optional: load after aa-controls.css only where a page needs them.
+   Not part of the core kit, so the core stays small. */
+:where(.aa-steps, .aa-pick) { --c-field: var(--aa-surface-raised); --c-field-border: var(--aa-border-primary); --c-track: var(--aa-surface-raised); --c-track-border: var(--aa-border-primary); --c-sel: var(--aa-surface-secondary-hover); --c-sel-ink: var(--aa-content-primary); --c-sel-shadow: none; }
+[data-aa-style="fill"] :where(.aa-steps, .aa-pick) { --c-field: var(--aa-surface-secondary); --c-field-border: transparent; --c-sel: var(--aa-surface-tertiary); --c-sel-shadow: none; }
+[data-aa-style="inverse"] :where(.aa-steps, .aa-pick) { --c-field: var(--aa-surface-primary); --c-track: var(--aa-surface-primary); --c-track-border: var(--aa-border-primary); --c-sel: var(--aa-content-primary); --c-sel-ink: var(--aa-content-inverse); --c-sel-shadow: none; }
+
+/* Stepped slider: named stops on a dotted track */
+/* <div class="aa-steps" role="radiogroup"><label><input type="radio" name="pad"><span>XS</span></label>…</div> */
+.aa-steps { display: flex; padding: 2px; gap: 2px; height: var(--aa-h); border-radius: var(--aa-r); background: var(--c-track); border: 1px solid var(--c-track-border); }
+/* Every stop gets the same width, whatever its label, so the dots sit on an even rhythm and the selected tile never pushes them. */
+.aa-steps label { position: relative; flex: 1 1 0; min-width: calc(var(--aa-h) - 4px); display: flex; }
+.aa-steps input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.aa-steps span { position: relative; flex: 1; display: grid; place-items: center; border-radius: calc(var(--aa-r) - 2px); cursor: pointer;
+  font: var(--aa-font-weight-medium) var(--aa-font-size-sm)/1 var(--aa-font-family); color: transparent; white-space: nowrap; min-width: 0; overflow: hidden;
+  transition: background var(--aa-motion-fast) var(--aa-motion-ease); }
+.aa-steps span::before { content: ""; position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--aa-content-tertiary); }
+.aa-steps span:hover::before { background: var(--aa-content-secondary); }
+.aa-steps input:checked + span { color: var(--c-sel-ink); background: var(--c-sel); box-shadow: var(--c-sel-shadow); }
+.aa-steps input:checked + span::before { display: none; }
+.aa-steps input:focus-visible + span { outline: var(--aa-focus-width) solid var(--aa-focus-color, var(--aa-accent)); outline-offset: 1px; }
+
+/* Inline-label select: label and value inside one control (like Crystal's Drag mode row) */
+/* <label class="aa-pick"><span>Motion</span><select>…</select></label> */
+.aa-pick { position: relative; display: flex; align-items: center; height: var(--aa-h); padding-left: var(--aa-pad);
+  border: 1px solid var(--c-field-border); border-radius: var(--aa-r); background: var(--c-field);
+  font: var(--aa-font-weight-regular) var(--aa-text)/1 var(--aa-font-family); color: var(--aa-content-secondary); }
+.aa-pick:hover { border-color: var(--aa-border-strong); }
+.aa-pick select { appearance: none; flex: 1; height: 100%; border: 0; background: transparent; text-align: right; text-align-last: right;
+  padding: 0 calc(var(--aa-pad) + 16px) 0 var(--aa-space-2); font: var(--aa-font-weight-medium) var(--aa-text)/1 var(--aa-font-family); color: var(--aa-content-primary); cursor: pointer; outline: none; }
+.aa-pick::after { content: ""; position: absolute; right: var(--aa-pad); top: 50%; width: 5px; height: 5px; margin-top: -4px;
+  border: solid var(--aa-content-secondary); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+.aa-pick:has(select:focus-visible) { outline: var(--aa-focus-width) solid var(--aa-focus-color, var(--aa-accent)); outline-offset: var(--aa-focus-offset); }
+
