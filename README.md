@@ -4,11 +4,13 @@ A small design system for HTML and React: design tokens, CSS components, a light
 
 Open `index.html` in a browser to see every component (this is the demo and docs page).
 
-## Use it in plain HTML
+## Use it in plain HTML (no build step)
+
+Load it by link, pinned to a version. To update, change the version.
 
 ```html
-<link rel="stylesheet" href="aa-controls.css">
-<script src="aa.js" defer></script>   <!-- only for sliders, knobs, menus, dialogs, toasts and the like -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.20.0/aa-controls.css">
+<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.20.0/aa.js" defer></script>   <!-- only for sliders, knobs, menus, dialogs, toasts and the like -->
 <html data-aa-theme="light" data-aa-palette="neutral" data-aa-accent="blue">
 ```
 
