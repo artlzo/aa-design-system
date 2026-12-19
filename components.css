@@ -14,8 +14,8 @@
    Declared on each control, not the container, so a data-aa-accent set anywhere above still reaches it.
    Use one data-aa-style per page or panel; don't nest two different ones. */
 /* B · Line is the default: hairline controls on white. Trays get a hairline edge, the selected item a quiet fill. */
-:where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu),
-[data-aa-style="line"] :where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu), [data-aa-style="line"]:where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu) {
+:where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu, .aa-group),
+[data-aa-style="line"] :where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu, .aa-group), [data-aa-style="line"]:where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu, .aa-group) {
   --c-bg: var(--aa-surface-raised); --c-border: var(--aa-border-primary);
   --c-hover: var(--aa-surface-secondary); --c-press: var(--aa-surface-secondary-hover);
   --c-field: var(--aa-surface-raised); --c-field-border: var(--aa-border-primary);
@@ -25,7 +25,7 @@
   --c-on: var(--aa-accent); --c-thumb: var(--aa-knob); --c-value: var(--aa-accent);
 }
 /* A · Fill: no borders, everything is a quiet fill, selected is one step lighter (dark) or darker (light). */
-[data-aa-style="fill"] :where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu), [data-aa-style="fill"]:where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu) {
+[data-aa-style="fill"] :where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu, .aa-group), [data-aa-style="fill"]:where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu, .aa-group) {
   --c-bg: var(--aa-surface-secondary); --c-border: transparent;
   --c-hover: var(--aa-surface-secondary-hover); --c-press: var(--aa-surface-secondary-press);
   --c-field: var(--aa-surface-secondary); --c-field-border: transparent;
@@ -35,7 +35,7 @@
   --c-on: var(--aa-accent); --c-thumb: var(--aa-knob); --c-value: var(--aa-accent);
 }
 /* C · Inverse: hairline controls, selected flips to solid ink. Accent is kept for values only. */
-[data-aa-style="inverse"] :where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu), [data-aa-style="inverse"]:where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu) {
+[data-aa-style="inverse"] :where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu, .aa-group), [data-aa-style="inverse"]:where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu, .aa-group) {
   --c-bg: transparent; --c-border: var(--aa-border-primary);
   --c-hover: var(--aa-surface-secondary); --c-press: var(--aa-surface-secondary-hover);
   --c-field: var(--aa-surface-raised); --c-field-border: var(--aa-border-primary);
@@ -439,6 +439,8 @@
   opacity: 0; transition: opacity var(--aa-motion-fast) var(--aa-motion-ease), translate var(--aa-motion-fast) var(--aa-motion-ease); }
 [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; translate: -50% 0; transition-delay: 300ms; }
 [data-tip][data-tip-side="bottom"]::after { bottom: auto; top: calc(100% + 6px); }
+/* An app with its own tooltips: data-aa-tips="off" on <html> (or a container) turns these off, so only one tooltip shows. */
+[data-aa-tips="off"] [data-tip]::after, [data-aa-tips="off"][data-tip]::after { display: none; }
 
 /* ---------- Scrub field (design-tool number input) ---------- */
 /* <label class="aa-field aa-scrub"><span data-scrub>W</span><input class="aa-input" type="text" inputmode="decimal" value="120" data-min="0" data-max="999"></label>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.0
+- Icons are back to Regular by default (Bold read heavy on screen). `data-aa-icon-weight="bold"` still switches a page to Bold.
+- Icons can be drawn as SVG: add `icons.js` after `icons.css`. Same markup; crisper than the icon font on every screen and at small sizes. The font still shows until the SVG lands.
+- Fixed: button groups (tray look, segmented buttons) had no colors unless something above set them. `.aa-group` now gets the style colors like every control.
+- Tooltips: `data-aa-tips="off"` on `<html>` turns off the kit's tooltips for apps that have their own. React's IconButton no longer sets `title` (it showed a second, native tooltip).
+
 ## 0.23.0
 - Icons are Bold by default (a 1.5px line at 16px, close to Ritmo's old icons). One setting changes the weight for a page or part of one: `data-aa-icon-weight="regular|light|bold"`. Markup is unchanged.
 

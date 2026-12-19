@@ -282,6 +282,7 @@ a{color:inherit}
   <footer class="aa-dialog-foot"><button class="aa-btn" data-variant="primary" data-aa-close>Done</button></footer>
 </dialog>
 <script src="aa.js"></script>
+<script src="icons.js"></script>
 <script>
 {
 const I = {
@@ -809,11 +810,11 @@ add({ id:'empty', name:'Empty state', group:'Content', file:'empty.html',
   rel:['drop-zone','card'],
   render:v => `<div class="aa-card" style="width:min(420px,100%);padding:0"><div class="aa-empty">${svg('music')}<h3>No takes yet</h3><p>Record a groove or drop audio files to start a library.</p><div>${B('primary','Record','mic')}${v.second?B('','Import','upload'):''}</div></div></div>` });
 add({ id:'icons', name:'Icons', group:'Content', file:'icons.html',
-  desc:'Phosphor (phosphoricons.com), loaded by icons.css. Bold by default; data-aa-icon-weight="regular|light" on the page changes every icon. Fill only for play, pause and "on" states. Inside a control the icon takes the control\'s size. Click one to copy its markup.',
-  ctl:[['weight','Weight','select',['Bold','Regular','Light','Fill'],'Bold']],
-  attrs:[['class','ph ph-<name>','—','The page weight (Bold by default). ph-fill ph-<name> for Fill.'],['data-aa-icon-weight','regular, light','bold','On <html> or a container, never per icon.'],['aa-icon','data-size sm | lg','—','Size an icon that sits on its own.'],['aria-hidden','true','—','The button carries the label, not the icon.']],
+  desc:'Phosphor (phosphoricons.com), loaded by icons.css. Regular by default; data-aa-icon-weight="bold|light" on the page changes every icon. Fill only for play, pause and "on" states. Inside a control the icon takes the control\'s size. Click one to copy its markup.',
+  ctl:[['weight','Weight','select',['Regular','Bold','Light','Fill'],'Regular']],
+  attrs:[['class','ph ph-<name>','—','The page weight (Regular by default). ph-fill ph-<name> for Fill.'],['data-aa-icon-weight','bold, light','regular','On <html> or a container, never per icon.'],['aa-icon','data-size sm | lg','—','Size an icon that sits on its own.'],['aria-hidden','true','—','The button carries the label, not the icon.']],
   rel:['icon-button'],
-  render:v => `<div class="icon-grid"${v.weight==='Regular'||v.weight==='Light' ? ` data-aa-icon-weight="${v.weight.toLowerCase()}"` : ''}>${ICON_SET.map(k => `<button class="icon-cell" data-icon="<i class=&quot;${v.weight==='Fill'?'ph-fill':'ph'} ph-${k}&quot; aria-hidden=&quot;true&quot;></i>" title="Copy ${k}"><i class="${v.weight==='Fill'?'ph-fill':'ph'} ph-${k}" aria-hidden="true"></i><span>${k}</span></button>`).join('')}</div>` });
+  render:v => `<div class="icon-grid"${v.weight==='Bold'||v.weight==='Light' ? ` data-aa-icon-weight="${v.weight.toLowerCase()}"` : ''}>${ICON_SET.map(k => `<button class="icon-cell" data-icon="<i class=&quot;${v.weight==='Fill'?'ph-fill':'ph'} ph-${k}&quot; aria-hidden=&quot;true&quot;></i>" title="Copy ${k}"><i class="${v.weight==='Fill'?'ph-fill':'ph'} ph-${k}" aria-hidden="true"></i><span>${k}</span></button>`).join('')}</div>` });
 
 /* Patterns */
 const P = (inner, w=720) => `<div class="pattern" style="width:min(${w}px,100%)">${inner}</div>`;
@@ -954,6 +955,7 @@ const rules = [
   ['Every control', ['Build from tokens only. Don\'t hard-code a color.', 'Keep the focus ring. Don\'t remove outlines.', 'Use sentence case. No uppercase, no letter-spacing.']]
 ];
 const log = [
+  ['v0.24 · Dec 19, 2026', 'Icons are back to Regular by default, and drawn as SVG (icons.js), crisper than the icon font on every screen. Button groups get their colors on their own. data-aa-tips="off" turns off the kit tooltips for apps with their own; React IconButton no longer adds a native title tooltip.'],
   ['v0.23 · Dec 19, 2026', 'Icons are Bold by default, a 1.5px line at 16px. One setting changes the weight: data-aa-icon-weight on the page or any part of it (Regular, Light or Bold). The Icons page has a weight switch.'],
   ['v0.22 · Dec 19, 2026', 'Colors, from moving Ritmo over. Neutral\'s page is a light gray (#F8F8F8) so white panels and paper stand out, and a sidebar can use it. New border-subtle token for light dividers. Accents are Ritmo\'s picks (blue, green, orange, purple, magenta) plus red, yellow and cyan from the same family, replacing Flexoki\'s, each checked for contrast in light and dark.'],
   ['v0.21 · Dec 19, 2026', 'Icons: Phosphor, Regular weight, Fill for play, pause and on states. New Icons page, icons.css, and an Icon component in React. Every control that sizes an icon sizes a Phosphor icon too.'],

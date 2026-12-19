@@ -10,7 +10,7 @@ function IconButton({ label, variant, shape, pressed, className, children, ...p 
     {
       type: "button",
       "aria-label": label,
-      title: label,
+      "data-tip": label,
       className: cx("aa-icon-btn", className),
       "data-variant": variant,
       "data-shape": shape,

@@ -1,6 +1,6 @@
 {
   "name": "aa-controls",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "description": "A small design system for HTML and React: tokens, CSS components and React components.",
   "private": true,
   "type": "module",
@@ -21,11 +21,13 @@
     "./music.css": "./music.css",
     "./aa.js": "./aa.js",
     "./tokens.json": "./tokens.json",
-    "./icons.css": "./icons.css"
+    "./icons.css": "./icons.css",
+    "./icons.js": "./icons.js"
   },
   "sideEffects": [
     "*.css",
-    "./aa.js"
+    "./aa.js",
+    "./icons.js"
   ],
   "scripts": {
     "build": "node build.mjs && npm run build:react",

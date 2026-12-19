@@ -11,7 +11,7 @@ export function Button({ variant, size, className, ...p }) {
 
 export function IconButton({ label, variant, shape, pressed, className, children, ...p }) {
   return (
-    <button type="button" aria-label={label} title={label} className={cx('aa-icon-btn', className)}
+    <button type="button" aria-label={label} data-tip={label} className={cx('aa-icon-btn', className)}
       data-variant={variant} data-shape={shape} aria-pressed={pressed} {...p}>{children}</button>
   );
 }

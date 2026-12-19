@@ -1,7 +1,7 @@
 /* aa-controls icons: Phosphor (phosphoricons.com, MIT).
    Load after aa-controls.css. Use: <i class="ph ph-play"></i>, or <i class="ph-fill ph-play"></i> for play, pause and "on" states.
-   Weight: Bold by default (a 1.5px line at 16px). Change it for a page or any part of it with
-   data-aa-icon-weight="regular" or "light" (or "bold") on <html> or any element. The markup never changes. */
+   Weight: Regular by default. Change it for a page or any part of it with
+   data-aa-icon-weight="bold" or "light" (or "regular") on <html> or any element. The markup never changes. */
 @import url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css");
 @import url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css");
 
@@ -18,7 +18,11 @@
        url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/light/Phosphor-Light.woff") format("woff");
   font-display: block;
 }
-:root, [data-aa-icon-weight="bold"] { --aa-icon-font: "Phosphor-Bold"; }
-[data-aa-icon-weight="regular"] { --aa-icon-font: "Phosphor"; }
+:root, [data-aa-icon-weight="regular"] { --aa-icon-font: "Phosphor"; }
+[data-aa-icon-weight="bold"] { --aa-icon-font: "Phosphor-Bold"; }
 [data-aa-icon-weight="light"] { --aa-icon-font: "Phosphor-Light"; }
-.ph { font-family: var(--aa-icon-font, "Phosphor-Bold") !important; }
+.ph { font-family: var(--aa-icon-font, "Phosphor") !important; }
+
+/* Drawn as SVG by icons.js: the font glyph steps aside and the SVG fills the icon box. */
+:is(.ph, .ph-fill)[data-aa-svg*="/"]::before { content: none; }
+:is(.ph, .ph-fill)[data-aa-svg] > svg { display: block; width: 1em; height: 1em; fill: currentColor; }
