@@ -10,6 +10,7 @@ One CSS file, plain HTML markup, data attributes for options. Works in plain HTM
 ## Load it
 
 - Paste `aa-controls.css` into a `<style>` tag (artifacts and one-file pages), or link it.
+- Add `icons.css` after it for icons (Phosphor).
 - Add `aa.js` when the page has sliders, knobs, an XY pad, a waveform region, a custom select, popovers, toasts, a command palette or a drop zone.
 - Set the look once on `<html>` or the panel: `data-aa-style="line" data-aa-density="regular"`. Theming works like Ritmo: `data-aa-theme` (light or dark, leave off for system), `data-aa-palette` (neutral by default; warm, slate, contrast) and `data-aa-accent` (mono by default, which follows primary content; Flexoki's red, orange, yellow, green, cyan, blue, purple, magenta only on purpose). Set palette and accent on the same element.
 - When a project has a settings screen, offer the same three rows Ritmo has: Appearance as a full-width `.aa-seg`, Theme as `.aa-theme-cards` with `.aa-theme-prev[data-aa-palette]` previews, Accent as `.aa-swatches`.
@@ -27,7 +28,7 @@ One CSS file, plain HTML markup, data attributes for options. Works in plain HTM
 - Put settings in `.aa-panel` with `.aa-row`: label left, control right.
 - Give every icon button an `aria-label`.
 - Use the accent only for value and "on" (slider fill, switch on, primary button, focus). Don't color text or icons with it for decoration.
-- Icons in buttons: put the `<svg>` before the label to lead or after it to trail (an arrow for "go on", a chevron for a menu). Don't put icons on both sides.
+- Icons in buttons: put the icon before the label to lead or after it to trail (an arrow for "go on", a chevron for a menu). Don't put icons on both sides.
 - Buttons by weight: primary (one per view), outline (default `.aa-btn`), secondary (gray fill), ghost (quiet until hover), link (text, underline on hover), destructive.
 - Use `.aa-group` to join related actions into one shape. Put `.aa-group-sep` between filled buttons. Use `data-single` on a group whose buttons act like one choice.
 - Pick one group look and keep it: outline (default, joined edges), `data-variant="tray"` (buttons on a track, pressed lifts onto a tile, the same 2px inset and height as `.aa-seg` and `.aa-stepper`), or `data-gap` for filled buttons. Use a tray with `data-single` for small number choices like beats (2 to 7) or note value (4, 8, 16).
@@ -118,6 +119,14 @@ Colors are named by job:
 Safe pairs (checked in every palette, light and dark): content-primary on surface-primary, surface-raised or surface-accent-soft; content-secondary on surface-raised or surface-secondary; content-on-accent on accent; content-accent on surface-accent-soft; content-inverse on content-primary. Don't put content-tertiary on anything people need to read. Old names (`--aa-ink`, `--aa-surface`, `--aa-line`, `--aa-fill`, `--aa-bg`) still work as aliases; don't use them in new code.
 
  Colors use `light-dark()`, so they follow `color-scheme`; force one with `data-aa-theme="light|dark"`. Sizes: controls by density name, `compact` / `regular` / `roomy` (28 / 32 / 36px), radius 6 / 8 / 12, spacing on a 4px step (8px grid).
+
+## Icons
+
+- Use Phosphor only (phosphoricons.com), loaded by `icons.css`. No other icon sets, no hand-drawn SVGs.
+- Regular weight everywhere: `<i class="ph ph-gear-six" aria-hidden="true"></i>`. Fill (`ph-fill`) only for play, pause and "on" states.
+- Inside controls the icon takes the control's size; don't size it by hand. On its own, add `aa-icon` (`data-size="sm|lg"`).
+- React: `<Icon name="gear-six" />`, `<Icon name="play" fill />`; pass `label` only when the icon stands alone and means something.
+- The icon button carries the `aria-label`; the icon itself stays `aria-hidden`.
 
 ## Optional extras
 

@@ -1,0 +1,4 @@
+/* aa-controls icons: Phosphor (phosphoricons.com, MIT), Regular for everything, Fill for play, pause and "on" states.
+   Load after aa-controls.css. Use: <i class="ph ph-play"></i> or <i class="ph-fill ph-play"></i>. */
+@import url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css");
+@import url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css");

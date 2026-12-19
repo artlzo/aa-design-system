@@ -350,6 +350,17 @@ function InlineConfirm({ label, question, confirmLabel = label, onConfirm, icon 
     ] })
   ] });
 }
+const Icon = ({ name, fill, size, label, className, ...p }) => /* @__PURE__ */ jsx(
+  "i",
+  {
+    className: cx(fill ? "ph-fill" : "ph", `ph-${name}`, "aa-icon", className),
+    "data-size": size,
+    role: label ? "img" : void 0,
+    "aria-label": label,
+    "aria-hidden": label ? void 0 : true,
+    ...p
+  }
+);
 export {
   Alert,
   Button,
@@ -365,6 +376,7 @@ export {
   FieldSet,
   Group,
   GroupSeparator,
+  Icon,
   IconButton,
   InlineConfirm,
   Join,

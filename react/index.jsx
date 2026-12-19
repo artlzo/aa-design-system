@@ -322,3 +322,10 @@ export function InlineConfirm({ label, question, confirmLabel = label, onConfirm
 
 // Resize handle, drag to reorder and context menus use plain markup with aa.js; see SKILL.md.
 
+
+// Phosphor icon (needs icons.css). name is the Phosphor name, e.g. "gear-six" (browse at phosphoricons.com).
+// fill only for play, pause and "on" states. label makes it announced; without one it's decorative.
+export const Icon = ({ name, fill, size, label, className, ...p }) => (
+  <i className={cx(fill ? 'ph-fill' : 'ph', `ph-${name}`, 'aa-icon', className)} data-size={size}
+    role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} {...p} />
+);

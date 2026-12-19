@@ -9,8 +9,9 @@ Open `index.html` in a browser to see every component (this is the demo and docs
 Load it by link, pinned to a version. To update, change the version.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.20.0/aa-controls.css">
-<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.20.0/aa.js" defer></script>   <!-- only for sliders, knobs, menus, dialogs, toasts and the like -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.21.0/aa-controls.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.21.0/icons.css">
+<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.21.0/aa.js" defer></script>   <!-- only for sliders, knobs, menus, dialogs, toasts and the like -->
 <html data-aa-theme="light" data-aa-palette="neutral" data-aa-accent="blue">
 ```
 
@@ -24,11 +25,23 @@ npm install github:artlzo/aa-design-system
 
 ```jsx
 import 'aa-controls/aa-controls.css';
+import 'aa-controls/icons.css';
 import 'aa-controls/aa.js';
-import { Button, Switch } from 'aa-controls';
+import { Button, Icon } from 'aa-controls';
 
-<Button variant="primary">Export</Button>
+<Button variant="primary"><Icon name="export" />Export</Button>
 ```
+
+## Icons
+
+Icons come from [Phosphor](https://phosphoricons.com) (MIT), loaded by `icons.css`. Use the Regular weight for everything and Fill only for play, pause and "on" states. Find a name on phosphoricons.com, then:
+
+```html
+<button class="aa-icon-btn" aria-label="Settings"><i class="ph ph-gear-six" aria-hidden="true"></i></button>
+<i class="ph-fill ph-play aa-icon" aria-hidden="true"></i>
+```
+
+In React: `<Icon name="gear-six" />`, `<Icon name="play" fill />`. Inside controls, icons take the control's size; on their own, `aa-icon` (with `data-size="sm|lg"`) sets it.
 
 ## Change it
 
