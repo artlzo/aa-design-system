@@ -1,6 +1,6 @@
 # aa-controls
 
-Art's shared design system for Ritmo, the Prism Crystal Library, the screenshot tool, the devices app and future prototypes.
+A small design system for HTML and React: design tokens, CSS components, a light JavaScript helper and React components. One set of styles shared across every tool and prototype.
 
 Open `index.html` in a browser to see every component (this is the demo and docs page).
 

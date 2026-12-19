@@ -1,10 +1,16 @@
 {
   "name": "aa-controls",
   "version": "0.20.0",
-  "description": "Art's shared design system: tokens, CSS components, a small JS helper and React wrappers.",
+  "description": "A small design system for HTML and React: tokens, CSS components and React components.",
   "private": true,
   "type": "module",
-  "files": ["*.css", "aa.js", "tokens.json", "react/", "claude/"],
+  "files": [
+    "*.css",
+    "aa.js",
+    "tokens.json",
+    "react/",
+    "claude/"
+  ],
   "exports": {
     ".": "./react/index.js",
     "./react": "./react/index.js",
@@ -16,12 +22,23 @@
     "./aa.js": "./aa.js",
     "./tokens.json": "./tokens.json"
   },
-  "sideEffects": ["*.css", "./aa.js"],
+  "sideEffects": [
+    "*.css",
+    "./aa.js"
+  ],
   "scripts": {
     "build": "node build.mjs && npm run build:react",
     "build:react": "esbuild react/index.jsx --format=esm --jsx=automatic --outfile=react/index.js"
   },
-  "peerDependencies": { "react": ">=18" },
-  "peerDependenciesMeta": { "react": { "optional": true } },
-  "devDependencies": { "esbuild": "^0.24.0" }
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
 }
