@@ -123,7 +123,7 @@ Safe pairs (checked in every palette, light and dark): content-primary on surfac
 ## Icons
 
 - Use Phosphor only (phosphoricons.com), loaded by `icons.css`. No other icon sets, no hand-drawn SVGs.
-- Regular weight everywhere: `<i class="ph ph-gear-six" aria-hidden="true"></i>`. Fill (`ph-fill`) only for play, pause and "on" states.
+- One weight per page, Bold by default: `<i class="ph ph-gear-six" aria-hidden="true"></i>`. Change it only with `data-aa-icon-weight="regular|light"` on `<html>` or a container, never per icon. Fill (`ph-fill`) only for play, pause and "on" states.
 - Inside controls the icon takes the control's size; don't size it by hand. On its own, add `aa-icon` (`data-size="sm|lg"`).
 - React: `<Icon name="gear-six" />`, `<Icon name="play" fill />`; pass `label` only when the icon stands alone and means something.
 - The icon button carries the `aria-label`; the icon itself stays `aria-hidden`.

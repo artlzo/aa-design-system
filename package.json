@@ -1,6 +1,6 @@
 {
   "name": "aa-controls",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "description": "A small design system for HTML and React: tokens, CSS components and React components.",
   "private": true,
   "type": "module",

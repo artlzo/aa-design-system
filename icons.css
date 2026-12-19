@@ -1,4 +1,24 @@
-/* aa-controls icons: Phosphor (phosphoricons.com, MIT), Regular for everything, Fill for play, pause and "on" states.
-   Load after aa-controls.css. Use: <i class="ph ph-play"></i> or <i class="ph-fill ph-play"></i>. */
+/* aa-controls icons: Phosphor (phosphoricons.com, MIT).
+   Load after aa-controls.css. Use: <i class="ph ph-play"></i>, or <i class="ph-fill ph-play"></i> for play, pause and "on" states.
+   Weight: Bold by default (a 1.5px line at 16px). Change it for a page or any part of it with
+   data-aa-icon-weight="regular" or "light" (or "bold") on <html> or any element. The markup never changes. */
 @import url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css");
 @import url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css");
+
+/* Every weight shares the same glyph codes, so a weight is just a different font for .ph. Only the font in use downloads. */
+@font-face {
+  font-family: "Phosphor-Bold";
+  src: url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/Phosphor-Bold.woff2") format("woff2"),
+       url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/Phosphor-Bold.woff") format("woff");
+  font-display: block;
+}
+@font-face {
+  font-family: "Phosphor-Light";
+  src: url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/light/Phosphor-Light.woff2") format("woff2"),
+       url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/light/Phosphor-Light.woff") format("woff");
+  font-display: block;
+}
+:root, [data-aa-icon-weight="bold"] { --aa-icon-font: "Phosphor-Bold"; }
+[data-aa-icon-weight="regular"] { --aa-icon-font: "Phosphor"; }
+[data-aa-icon-weight="light"] { --aa-icon-font: "Phosphor-Light"; }
+.ph { font-family: var(--aa-icon-font, "Phosphor-Bold") !important; }
