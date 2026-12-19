@@ -377,8 +377,8 @@ const pads = n => `<div class="aa-pads" style="width:min(${n > 8 ? 320 : 320}px,
 const seqRows = [['HH','cymbal',[0,2,4,6,8,10,12,14],[0,4,8,12],[]],['SN','drum',[4,12,15],[4,12],[15]],['KK','drum',[0,7,8,10],[0,8],[]]];
 const seq = () => `<div class="aa-seq" style="--steps:16"><span></span>${[1,2,3,4].map(n => [n,'e','&','a'].map((x,i) => `<span class="aa-seq-count" data-col="${(n-1)*4+i}" style="--b:${n-1}" ${i===0?'data-beat':''}>${x}</span>`).join('')).join('')}${seqRows.map(([n,kind,on,acc,gho]) => `<span class="aa-seq-label">${n}</span>${Array.from({length:16},(_,s) => `<button class="aa-step" data-kind="${kind}" data-col="${s}" style="--b:${Math.floor(s/4)}" ${s%4===0?'data-beat':''} aria-label="${n} step ${s+1}" aria-pressed="${on.includes(s)}" ${acc.includes(s)?'data-level="accent"':gho.includes(s)?'data-level="ghost"':''}></button>`).join('')}`).join('')}</div>`;
 const strip = (n, v, m, sl) => `<div class="aa-strip">${knob('Pan',50,'','data-size="sm"').replace('<span class="aa-knob-label">Pan</span>','').replace(/<output[^>]*>.*?<\/output>/,'')}<div class="aa-strip-io"><input type="range" class="aa-fader" value="${v}" aria-label="${n} level"><div class="aa-meters"><div class="aa-meter" style="--v:${(v/100).toFixed(2)}"><span></span></div><div class="aa-meter" style="--v:${(v/110).toFixed(2)}"><span></span></div></div></div><div class="aa-join"><button class="aa-btn" aria-pressed="${m}">M</button><button class="aa-btn" data-tone="solo" aria-pressed="${sl}">S</button></div><span>${n}</span></div>`;
-const ACC = [['Mono','#100F0F'],['Red','#AF3029'],['Orange','#BC5215'],['Yellow','#AD8301'],['Green','#66800B'],['Cyan','#24837B'],['Blue','#205EA6'],['Purple','#5E409D'],['Magenta','#A02F6F']];
-const swatches = (on='#100F0F', shape='') => { const n = nm('acc'); return `<div class="aa-swatches" role="radiogroup" aria-label="Accent" ${shape}>${ACC.map(([l,c]) => `<label><input type="radio" name="${n}" value="${c}" data-acc ${c===on?'checked':''}><span class="aa-swatch" style="--c:${c}" title="${l}"></span></label>`).join('')}</div>`; };
+const ACC = [['Mono','#1A1A1A'],['Red','#DC2626'],['Orange','#C2410C'],['Yellow','#CA8A04'],['Green','#15803D'],['Cyan','#0E7490'],['Blue','#2563EB'],['Purple','#7C3AED'],['Magenta','#DB2777']];
+const swatches = (on='#1A1A1A', shape='') => { const n = nm('acc'); return `<div class="aa-swatches" role="radiogroup" aria-label="Accent" ${shape}>${ACC.map(([l,c]) => `<label><input type="radio" name="${n}" value="${c}" data-acc ${c===on?'checked':''}><span class="aa-swatch" style="--c:${c}" title="${l}"></span></label>`).join('')}</div>`; };
 const X = svg('x');
 const transport = (time=true) => TB(`${ib('play','Play','data-variant="primary" data-play')}${gh('loop','Loop','aria-pressed="true"')}${SEP}${stepper('Tempo', 96, 'data-variant="ghost"')}<span class="aa-toolbar-text">BPM</span>${time?`${SEP}<span class="aa-time">0:00 <small>/ 0:10</small></span>`:''}`, 'data-contained');
 
@@ -498,7 +498,7 @@ add({ id:'color', name:'Color picker', group:'Selection', file:'color.html',
   ctl:[['kind','Kind',['Swatches','Palette','Color field','Hue slider'],'Swatches']],
   attrs:[['.aa-swatches','radiogroup','—','Each input carries the color in value.'],['--c','color','—','On each .aa-swatch.'],['data-shape','square','round','A dense palette.'],['.aa-slider[data-hue]','range','—','A rainbow track.']],
   rel:['theme','swatch'],
-  render:v => { const ctl = v.kind==='Palette' ? swatches('#100F0F','data-shape="square"')
+  render:v => { const ctl = v.kind==='Palette' ? swatches('#1A1A1A','data-shape="square"')
       : v.kind==='Color field' ? GR(`<label class="aa-color-chip" style="--c:#1a1a1a"><input type="color" value="#1a1a1a" aria-label="Pick a color" data-pick></label><div class="aa-field" style="width:96px"><input class="aa-input" data-mono value="#1A1A1A" aria-label="Hex" data-hex></div>`, 'aria-label="Accent color"')
       : v.kind==='Hue slider' ? `<input type="range" class="aa-slider" data-hue min="0" max="360" value="229" aria-label="Hue" style="width:220px" data-huein>`
       : swatches();
@@ -954,6 +954,7 @@ const rules = [
   ['Every control', ['Build from tokens only. Don\'t hard-code a color.', 'Keep the focus ring. Don\'t remove outlines.', 'Use sentence case. No uppercase, no letter-spacing.']]
 ];
 const log = [
+  ['v0.22 · Dec 19, 2026', 'Colors, from moving Ritmo over. Neutral\'s page is a light gray (#F8F8F8) so white panels and paper stand out, and a sidebar can use it. New border-subtle token for light dividers. Accents are Ritmo\'s picks (blue, green, orange, purple, magenta) plus red, yellow and cyan from the same family, replacing Flexoki\'s, each checked for contrast in light and dark.'],
   ['v0.21 · Dec 19, 2026', 'Icons: Phosphor, Regular weight, Fill for play, pause and on states. New Icons page, icons.css, and an Icon component in React. Every control that sizes an icon sizes a Phosphor icon too.'],
   ['v0.20 · Dec 19, 2026', 'Gaps from the LL sweep. Editing: Text area (grows as you type, optional counter), Resize handle (drag or arrow keys), Drag to reorder (grip, or Alt and an arrow key) and Context menu (right-click or Shift+F10). Feedback: Alert in four tones, Skeleton and Inline confirm. Foundations: status pairs (a soft surface, text and edge for info, success, warning and danger, all past 4.5:1 and on the pairings table), focus ring tokens (--aa-focus-width, --aa-focus-offset, optional --aa-focus-color) used by every control, and writing rules on the Rules page.'],
   ['v0.19 · Dec 19, 2026', 'New Material picker under Selection: round previews like avatars, picked like radios. The ring sits outside the preview in the accent, so chrome or glass reads true. Names show as a tooltip or under each dot, in three sizes, and any CSS background or image works as a preview. Image chips cover long lists where the name matters more. Prism lab has a Material row that changes the object. React gets Materials.'],
@@ -1019,6 +1020,7 @@ const ROLES = [
   ['surface-accent-soft','Surface','Selected tint behind a chip or row.'],
   ['border-primary','Border','Hairlines and control edges.'],
   ['border-strong','Border','Hover edges and dividers that must hold.'],
+  ['border-subtle','Border','Light dividers inside a panel, between rows or list items.'],
   ['content-primary','Content','Text, icons and on states.'],
   ['content-secondary','Content','Labels and help text.'],
   ['content-tertiary','Content','Placeholders and disabled. Not for text people need to read.'],

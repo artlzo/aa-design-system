@@ -2,7 +2,7 @@
    Not part of the core kit, so the core stays small. */
 :where(.aa-steps, .aa-pick) { --c-field: var(--aa-surface-raised); --c-field-border: var(--aa-border-primary); --c-track: var(--aa-surface-raised); --c-track-border: var(--aa-border-primary); --c-sel: var(--aa-surface-secondary-hover); --c-sel-ink: var(--aa-content-primary); --c-sel-shadow: none; }
 [data-aa-style="fill"] :where(.aa-steps, .aa-pick) { --c-field: var(--aa-surface-secondary); --c-field-border: transparent; --c-sel: var(--aa-surface-tertiary); --c-sel-shadow: none; }
-[data-aa-style="inverse"] :where(.aa-steps, .aa-pick) { --c-field: var(--aa-surface-primary); --c-track: var(--aa-surface-primary); --c-track-border: var(--aa-border-primary); --c-sel: var(--aa-content-primary); --c-sel-ink: var(--aa-content-inverse); --c-sel-shadow: none; }
+[data-aa-style="inverse"] :where(.aa-steps, .aa-pick) { --c-field: var(--aa-surface-raised); --c-track: var(--aa-surface-raised); --c-track-border: var(--aa-border-primary); --c-sel: var(--aa-content-primary); --c-sel-ink: var(--aa-content-inverse); --c-sel-shadow: none; }
 
 /* Stepped slider: named stops on a dotted track */
 /* <div class="aa-steps" role="radiogroup"><label><input type="radio" name="pad"><span>XS</span></label>…</div> */

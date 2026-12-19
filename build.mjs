@@ -11,7 +11,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const tokens = {
   // Default palette: Neutral. Colors carry a light and a dark value. Everything else is one value.
   color: {
-    'surface-primary':          ['#ffffff', '#0b0b0b'],   // page
+    'surface-primary':          ['#f8f8f8', '#0b0b0b'],   // page (a light gray, so white panels and paper stand out)
     'surface-raised':     ['#ffffff', '#141414'],   // panels, raised controls
     'surface-secondary':        ['#f1f1f1', '#1f1f1f'],   // tracks, quiet controls
     'surface-secondary-hover':['#e9e9e9', '#262626'],
@@ -19,6 +19,7 @@ export const tokens = {
     'surface-tertiary':['#dcdcdc', '#363636'],   // selected step in the Fill direction
     'border-primary':        ['#e4e4e4', '#262626'],   // hairlines, borders
     'border-strong':['#cfcfcf', '#3a3a3a'],
+    'border-subtle':['#eeeeee', '#1c1c1c'],   // light dividers inside a panel
     'content-primary':         ['#1a1a1a', '#ededed'],   // text, icons, "on" state
     'content-secondary':     ['#6b6b6b', '#a1a1a1'],   // labels, secondary text
     'content-tertiary':     ['#a3a3a3', '#5f5f5f'],   // placeholder, disabled
@@ -30,33 +31,34 @@ export const tokens = {
     warm: {
       'surface-primary': ['#f5f2ec', '#131210'], 'surface-raised': ['#fffdfa', '#1c1a18'], 'surface-secondary': ['#f2eee7', '#24221f'],
       'surface-secondary-hover': ['#ebe6dd', '#2b2825'], 'surface-secondary-press': ['#e3ddd2', '#33302c'], 'surface-tertiary': ['#ddd6c9', '#3b3833'],
-      'border-primary': ['#e8e2d8', '#2b2825'], 'border-strong': ['#d6cfc2', '#403c36'],
+      'border-primary': ['#e8e2d8', '#2b2825'], 'border-strong': ['#d6cfc2', '#403c36'], 'border-subtle': ['#efe9e0', '#24211e'],
       'content-primary': ['#33302b', '#faf7f2'], 'content-secondary': ['#6f685e', '#a8a196'], 'content-tertiary': ['#a8a092', '#5e5850'], 'content-inverse': ['#fffdfa', '#131210'],
     },
     slate: {
       'surface-primary': ['#f3f6f9', '#0a1020'], 'surface-raised': ['#ffffff', '#0f172a'], 'surface-secondary': ['#eff3f7', '#172033'],
       'surface-secondary-hover': ['#e7edf3', '#1c2740'], 'surface-secondary-press': ['#dfe6ee', '#22304a'], 'surface-tertiary': ['#d5dee8', '#2a3a57'],
-      'border-primary': ['#e2e8f0', '#1e293b'], 'border-strong': ['#cbd5e1', '#334155'],
+      'border-primary': ['#e2e8f0', '#1e293b'], 'border-strong': ['#cbd5e1', '#334155'], 'border-subtle': ['#edf1f5', '#172033'],
       'content-primary': ['#1e293b', '#f8fafc'], 'content-secondary': ['#56657a', '#94a3b8'], 'content-tertiary': ['#94a3b8', '#475569'], 'content-inverse': ['#ffffff', '#0f172a'],
     },
     contrast: {
       'surface-primary': ['#f2f2f2', '#000000'], 'surface-raised': ['#ffffff', '#000000'], 'surface-secondary': ['#ededed', '#141414'],
       'surface-secondary-hover': ['#e3e3e3', '#1c1c1c'], 'surface-secondary-press': ['#d6d6d6', '#262626'], 'surface-tertiary': ['#cccccc', '#303030'],
-      'border-primary': ['#bdbdbd', '#4a4a4a'], 'border-strong': ['#8a8a8a', '#9a9a9a'],
+      'border-primary': ['#bdbdbd', '#4a4a4a'], 'border-strong': ['#8a8a8a', '#9a9a9a'], 'border-subtle': ['#d6d6d6', '#2a2a2a'],
       'content-primary': ['#000000', '#ffffff'], 'content-secondary': ['#444444', '#c4c4c4'], 'content-tertiary': ['#8a8a8a', '#9a9a9a'], 'content-inverse': ['#ffffff', '#000000'],
     },
   },
-  // Mono is the default accent: it follows the palette's ink. The rest are Flexoki's accents (stephango.com/flexoki):
-  // 600 on light, 400 on dark; soft is 50 on light, 900 on dark.
+  // Mono is the default accent: it follows the palette's ink. The rest are tuned per theme (Ritmo's picks for blue, green,
+  // orange, purple and magenta). content-on-accent, content-accent on surface-accent-soft and the accent on surface-raised pass 4.5:1
+  // (yellow and light orange as a fill only; yellow takes dark text). Generated and checked by a contrast script.
   accent: {
-    red:     { accent: ['#AF3029', '#E8705F'], 'content-on-accent': ['#FFFCF0', '#100F0F'], 'surface-accent-soft': ['#FFE1D5', '#3E1715'], 'content-accent': ['#942822', '#E8705F'] },
-    orange:  { accent: ['#BC5215', '#DA702C'], 'content-on-accent': ['#FFFCF0', '#100F0F'], 'surface-accent-soft': ['#FFE7CE', '#40200D'], 'content-accent': ['#9D4310', '#EC8B49'] },
-    yellow:  { accent: ['#AD8301', '#D0A215'], 'content-on-accent': ['#100F0F', '#100F0F'], 'surface-accent-soft': ['#FAEEC6', '#3A2D04'], 'content-accent': ['#7D5E01', '#DFB431'] },
-    green:   { accent: ['#5E7609', '#879A39'], 'content-on-accent': ['#FFFCF0', '#100F0F'], 'surface-accent-soft': ['#EDEECF', '#252D09'], 'content-accent': ['#536907', '#A0AF54'] },
-    cyan:    { accent: ['#207870', '#3AA99F'], 'content-on-accent': ['#FFFCF0', '#100F0F'], 'surface-accent-soft': ['#DDF1E4', '#122F2C'], 'content-accent': ['#1C6C66', '#5ABDAC'] },
-    blue:    { accent: ['#205EA6', '#4385BE'], 'content-on-accent': ['#FFFCF0', '#100F0F'], 'surface-accent-soft': ['#E1ECEB', '#12253B'], 'content-accent': ['#1A4F8C', '#66A0C8'] },
-    purple:  { accent: ['#5E409D', '#8B7EC8'], 'content-on-accent': ['#FFFCF0', '#100F0F'], 'surface-accent-soft': ['#F0EAEC', '#261C39'], 'content-accent': ['#4F3685', '#A699D0'] },
-    magenta: { accent: ['#A02F6F', '#CE5D97'], 'content-on-accent': ['#FFFCF0', '#100F0F'], 'surface-accent-soft': ['#FEE4E5', '#39172B'], 'content-accent': ['#87285E', '#E47DA8'] },
+    red:     { accent: ['#DC2626', '#EF4444'], 'content-on-accent': ['#FFFFFF', '#0B0B0B'], 'surface-accent-soft': ['#FCE9E9', '#441F1F'], 'content-accent': ['#CF2424', '#F26464'] },
+    orange:  { accent: ['#C2410C', '#F06A1D'], 'content-on-accent': ['#FFFFFF', '#0B0B0B'], 'surface-accent-soft': ['#F9ECE7', '#442716'], 'content-accent': ['#B63D0B', '#F1732B'] },
+    yellow:  { accent: ['#CA8A04', '#EAB308'], 'content-on-accent': ['#0B0B0B', '#0B0B0B'], 'surface-accent-soft': ['#FAF3E6', '#433711'], 'content-accent': ['#956604', '#EAB308'] },
+    green:   { accent: ['#15803D', '#22A04B'], 'content-on-accent': ['#FFFFFF', '#0B0B0B'], 'surface-accent-soft': ['#E8F2EC', '#173320'], 'content-accent': ['#147839', '#3BAB60'] },
+    cyan:    { accent: ['#0E7490', '#06B6D4'], 'content-on-accent': ['#FFFFFF', '#0B0B0B'], 'surface-accent-soft': ['#E7F1F4', '#11383E'], 'content-accent': ['#0E7490', '#06B6D4'] },
+    blue:    { accent: ['#2563EB', '#3B82F6'], 'content-on-accent': ['#FFFFFF', '#0B0B0B'], 'surface-accent-soft': ['#E9EFFD', '#1D2C46'], 'content-accent': ['#235DDD', '#5C97F7'] },
+    purple:  { accent: ['#7C3AED', '#8B5CF6'], 'content-on-accent': ['#FFFFFF', '#0B0B0B'], 'surface-accent-soft': ['#F2EBFD', '#2E2446'], 'content-accent': ['#7C3AED', '#A580F7'] },
+    magenta: { accent: ['#DB2777', '#EC4899'], 'content-on-accent': ['#FFFFFF', '#0B0B0B'], 'surface-accent-soft': ['#FBE9F1', '#441F31'], 'content-accent': ['#C22369', '#EE5DA5'] },
   },
   space:  { 1: '4px', 2: '8px', 3: '12px', 4: '16px', 5: '24px', 6: '32px', 7: '48px' },
   radius: { sm: '6px', md: '8px', lg: '12px', full: '999px' },

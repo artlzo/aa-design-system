@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.22.0
+- Neutral's page color is a light gray (#F8F8F8), so white panels and the paper stand out; a sidebar can use it. Fields in the inverse style stay white.
+- New token `--aa-border-subtle` for light dividers inside a panel, in every palette.
+- Accents: Ritmo's picks for blue, green, orange, purple and magenta, plus red, yellow and cyan from the same family, replacing Flexoki's. Each passes 4.5:1 for its text pairs in light and dark.
+
 ## 0.21.0
 - Icons: Phosphor, loaded by the new `icons.css`. Regular weight everywhere, Fill for play, pause and "on" states. Every control that sizes an icon sizes a Phosphor icon too.
 - React: `<Icon name="…" />`.

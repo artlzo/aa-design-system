@@ -38,11 +38,11 @@
 [data-aa-style="inverse"] :where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu), [data-aa-style="inverse"]:where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu) {
   --c-bg: transparent; --c-border: var(--aa-border-primary);
   --c-hover: var(--aa-surface-secondary); --c-press: var(--aa-surface-secondary-hover);
-  --c-field: var(--aa-surface-primary); --c-field-border: var(--aa-border-primary);
-  --c-track: var(--aa-surface-primary); --c-track-border: var(--aa-border-primary);
+  --c-field: var(--aa-surface-raised); --c-field-border: var(--aa-border-primary);
+  --c-track: var(--aa-surface-raised); --c-track-border: var(--aa-border-primary);
   --c-sel: var(--aa-content-primary); --c-sel-ink: var(--aa-content-inverse); --c-sel-shadow: none;
   --c-pressed: var(--aa-content-primary); --c-pressed-ink: var(--aa-content-inverse);
-  --c-on: var(--aa-content-primary); --c-thumb: var(--aa-surface-primary); --c-value: var(--aa-accent);
+  --c-on: var(--aa-content-primary); --c-thumb: var(--aa-surface-raised); --c-value: var(--aa-accent);
 }
 
 /* ---------- Shared base ---------- */

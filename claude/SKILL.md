@@ -12,7 +12,7 @@ One CSS file, plain HTML markup, data attributes for options. Works in plain HTM
 - Paste `aa-controls.css` into a `<style>` tag (artifacts and one-file pages), or link it.
 - Add `icons.css` after it for icons (Phosphor).
 - Add `aa.js` when the page has sliders, knobs, an XY pad, a waveform region, a custom select, popovers, toasts, a command palette or a drop zone.
-- Set the look once on `<html>` or the panel: `data-aa-style="line" data-aa-density="regular"`. Theming works like Ritmo: `data-aa-theme` (light or dark, leave off for system), `data-aa-palette` (neutral by default; warm, slate, contrast) and `data-aa-accent` (mono by default, which follows primary content; Flexoki's red, orange, yellow, green, cyan, blue, purple, magenta only on purpose). Set palette and accent on the same element.
+- Set the look once on `<html>` or the panel: `data-aa-style="line" data-aa-density="regular"`. Theming works like Ritmo: `data-aa-theme` (light or dark, leave off for system), `data-aa-palette` (neutral by default; warm, slate, contrast) and `data-aa-accent` (mono by default, which follows primary content; red, orange, yellow, green, cyan, blue, purple, magenta only on purpose). Set palette and accent on the same element.
 - When a project has a settings screen, offer the same three rows Ritmo has: Appearance as a full-width `.aa-seg`, Theme as `.aa-theme-cards` with `.aa-theme-prev[data-aa-palette]` previews, Accent as `.aa-swatches`.
 
 ## Rules
@@ -113,7 +113,7 @@ All values are CSS custom properties starting `--aa-`.
 Colors are named by job:
 - Surface (behind): `surface-primary` page, `surface-raised` panels, fields and buttons, `surface-secondary` trays and tracks (plus `-hover`, `-press`), `surface-tertiary`, `surface-accent-soft` selected tint.
 - Content (on top): `content-primary` text and icons, `content-secondary` labels, `content-tertiary` placeholders and disabled only, `content-inverse` on a content-primary fill, `content-on-accent` on the accent, `content-accent` for accent-colored text on `surface-accent-soft`.
-- Border: `border-primary` hairlines and edges, `border-strong` hover edges.
+- Border: `border-primary` hairlines and edges, `border-strong` hover edges, `border-subtle` light dividers inside a panel.
 - `accent` for value and on states.
 
 Safe pairs (checked in every palette, light and dark): content-primary on surface-primary, surface-raised or surface-accent-soft; content-secondary on surface-raised or surface-secondary; content-on-accent on accent; content-accent on surface-accent-soft; content-inverse on content-primary. Don't put content-tertiary on anything people need to read. Old names (`--aa-ink`, `--aa-surface`, `--aa-line`, `--aa-fill`, `--aa-bg`) still work as aliases; don't use them in new code.
