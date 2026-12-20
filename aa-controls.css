@@ -31,6 +31,7 @@
   --aa-icon-sm: 14px;
   --aa-icon-md: 16px;
   --aa-icon-lg: 18px;
+  --aa-icon-stroke: 1.75;
   --aa-font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --aa-font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
   --aa-font-size-sm: 12px;
@@ -802,11 +803,11 @@
   background: var(--c-bg); cursor: pointer; white-space: nowrap; user-select: none; vertical-align: middle;
   transition: background var(--aa-motion-fast) var(--aa-motion-ease), color var(--aa-motion-fast) var(--aa-motion-ease), transform var(--aa-motion-fast) var(--aa-motion-ease);
 }
-.aa-btn :is(svg, .ph, .ph-fill), .aa-icon-btn :is(svg, .ph, .ph-fill) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); flex: none; }
+.aa-btn :is(svg, [data-icon]), .aa-icon-btn :is(svg, [data-icon]) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); flex: none; }
 .aa-icon-btn { width: var(--aa-h); padding: 0; }
 /* Leading or trailing icon: put the svg before or after the label. The icon side loses 2px so the icon reads as centered. */
-.aa-btn:where(:has(> :is(svg, .ph, .ph-fill):first-child)) { padding-left: calc(var(--aa-pad) - 2px); }
-.aa-btn:where(:has(> :is(svg, .ph, .ph-fill):last-child)) { padding-right: calc(var(--aa-pad) - 2px); }
+.aa-btn:where(:has(> :is(svg, [data-icon]):first-child)) { padding-left: calc(var(--aa-pad) - 2px); }
+.aa-btn:where(:has(> :is(svg, [data-icon]):last-child)) { padding-right: calc(var(--aa-pad) - 2px); }
 :is(.aa-btn, .aa-icon-btn):is(:hover, .is-hover) { background: var(--c-hover); }
 :is(.aa-btn, .aa-icon-btn):is(:active, .is-press) { background: var(--c-press); transform: scale(var(--aa-press-scale)); transition-duration: var(--aa-motion-press); }
 
@@ -942,7 +943,7 @@
 .aa-menu button { display: flex; align-items: center; gap: var(--aa-space-2); width: 100%; height: var(--aa-h); padding: 0 var(--aa-space-2);
   border: 0; border-radius: calc(var(--aa-r) - 2px); background: transparent; color: var(--aa-content-primary); cursor: pointer;
   font: var(--aa-font-weight-regular) var(--aa-text)/1 var(--aa-font-family); text-align: left; }
-.aa-menu button :is(svg, .ph, .ph-fill) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); color: var(--aa-content-secondary); }
+.aa-menu button :is(svg, [data-icon]) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); color: var(--aa-content-secondary); }
 .aa-menu button:is(:hover, :focus-visible) { background: var(--aa-surface-secondary); outline: none; }
 .aa-menu button[data-danger] { color: var(--aa-danger); } .aa-menu button[data-danger] svg { color: currentColor; }
 .aa-menu hr { border: 0; height: 1px; background: var(--aa-border-primary); margin: var(--aa-space-1) 0; }
@@ -959,7 +960,7 @@
   border-radius: calc(var(--aa-r) - 2px); color: var(--aa-content-secondary); cursor: pointer; white-space: nowrap;
   transition: background var(--aa-motion-fast) var(--aa-motion-ease), color var(--aa-motion-fast) var(--aa-motion-ease);
 }
-.aa-seg span :is(svg, .ph, .ph-fill) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); }
+.aa-seg span :is(svg, [data-icon]) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); }
 .aa-seg span:is(:hover, .is-hover) { color: var(--aa-content-primary); }
 .aa-seg input:checked + span { background: var(--c-sel); color: var(--c-sel-ink); box-shadow: var(--c-sel-shadow); }
 .aa-seg[data-fill] { display: flex; } .aa-seg[data-fill] label { flex: 1; } .aa-seg[data-fill] span { width: 100%; }
@@ -1032,7 +1033,7 @@
 .aa-field { display: flex; align-items: center; gap: 6px; height: var(--aa-h); padding: 0 var(--aa-pad);
   border: 1px solid var(--c-field-border); border-radius: var(--aa-r); background: var(--c-field); color: var(--aa-content-tertiary);
   transition: border-color var(--aa-motion-fast) var(--aa-motion-ease), background var(--aa-motion-fast) var(--aa-motion-ease); }
-.aa-field :is(svg, .ph, .ph-fill) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); flex: none; }
+.aa-field :is(svg, [data-icon]) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); flex: none; }
 .aa-field:is(:hover, .is-hover) { border-color: var(--aa-border-strong); }
 [data-aa-style="fill"] .aa-field:is(:hover, .is-hover) { background: var(--c-hover); border-color: transparent; }
 .aa-field:has(.aa-input:focus-visible), .aa-field.is-focus { outline: var(--aa-focus-width) solid var(--aa-focus-color, var(--aa-accent)); outline-offset: var(--aa-focus-offset); }
@@ -1056,7 +1057,7 @@
 .aa-stepper:hover { border-color: var(--aa-border-strong); }
 .aa-stepper button { flex: none; width: calc(var(--aa-h) - 6px); height: calc(var(--aa-h) - 6px); padding: 0; border: 0; border-radius: calc(var(--aa-r) - 2px); background: transparent; color: var(--aa-content-secondary); cursor: pointer; display: grid; place-items: center;
   transition: background var(--aa-motion-fast) var(--aa-motion-ease), color var(--aa-motion-fast) var(--aa-motion-ease); }
-.aa-stepper button :is(svg, .ph, .ph-fill) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); }
+.aa-stepper button :is(svg, [data-icon]) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); }
 .aa-stepper button:hover { background: var(--aa-surface-secondary); color: var(--aa-content-primary); }
 .aa-stepper button:active { background: var(--aa-surface-secondary-hover); }
 .aa-stepper button:focus { outline: none; }
@@ -1176,15 +1177,15 @@
 .aa-tabs [role="tab"]:focus-visible { outline: var(--aa-focus-width) solid var(--aa-focus-color, var(--aa-accent)); outline-offset: var(--aa-focus-offset); border-radius: 4px; }
 
 /* ---------- Tooltip ---------- */
-/* Any control: data-tip="Undo" (data-tip-kbd="⌘Z" adds a shortcut). Shows on hover and keyboard focus. */
-[data-tip] { position: relative; }
-[data-tip]::after { content: attr(data-tip) " " attr(data-tip-kbd); position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 2px; z-index: 20; white-space: nowrap; pointer-events: none;
+/* Any control: data-aa-tip="Undo" (data-aa-tip-kbd="⌘Z" adds a shortcut). Shows on hover and keyboard focus. */
+[data-aa-tip] { position: relative; }
+[data-aa-tip]::after { content: attr(data-aa-tip) " " attr(data-aa-tip-kbd); position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 2px; z-index: 20; white-space: nowrap; pointer-events: none;
   padding: 5px 8px; border-radius: 6px; background: var(--aa-content-primary); color: var(--aa-content-inverse); font: var(--aa-font-weight-medium) var(--aa-font-size-sm)/1 var(--aa-font-family);
   opacity: 0; transition: opacity var(--aa-motion-fast) var(--aa-motion-ease), translate var(--aa-motion-fast) var(--aa-motion-ease); }
-[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; translate: -50% 0; transition-delay: 300ms; }
-[data-tip][data-tip-side="bottom"]::after { bottom: auto; top: calc(100% + 6px); }
-/* An app with its own tooltips: data-aa-tips="off" on <html> (or a container) turns these off, so only one tooltip shows. */
-[data-aa-tips="off"] [data-tip]::after, [data-aa-tips="off"][data-tip]::after { display: none; }
+[data-aa-tip]:hover::after, [data-aa-tip]:focus-visible::after { opacity: 1; translate: -50% 0; transition-delay: 300ms; }
+[data-aa-tip][data-aa-tip-side="bottom"]::after { bottom: auto; top: calc(100% + 6px); }
+/* Tooltips use data-aa-tip, so an app's own data-tip never shows a second one. An app with its own tooltips can also set data-aa-tips="off" on <html> (or a container) turns these off, so only one tooltip shows. */
+[data-aa-tips="off"] [data-aa-tip]::after, [data-aa-tips="off"][data-aa-tip]::after { display: none; }
 
 /* ---------- Scrub field (design-tool number input) ---------- */
 /* <label class="aa-field aa-scrub"><span data-scrub>W</span><input class="aa-input" type="text" inputmode="decimal" value="120" data-min="0" data-max="999"></label>
@@ -1319,9 +1320,9 @@
    Leave out .aa-combo-search for a short list. Needs aa.js. Fires aa-change with the value. */
 .aa-combo { position: relative; display: inline-flex; min-width: 180px; }
 .aa-combo-btn { width: 100%; justify-content: flex-start; font-weight: var(--aa-font-weight-regular); }
-.aa-combo-btn > :is(svg, .ph, .ph-fill):last-child { margin-left: auto; color: var(--aa-content-secondary); }
+.aa-combo-btn > :is(svg, [data-icon]):last-child { margin-left: auto; color: var(--aa-content-secondary); }
 .aa-combo-value { display: inline-flex; align-items: center; gap: var(--aa-space-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.aa-combo-value :is(svg, .ph, .ph-fill) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); color: var(--aa-content-secondary); flex: none; }
+.aa-combo-value :is(svg, [data-icon]) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); color: var(--aa-content-secondary); flex: none; }
 .aa-combo-value[data-empty] { color: var(--aa-content-tertiary); }
 .aa-combo-pop { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; width: max(100%, 220px); padding: var(--aa-space-1);
   background: var(--aa-surface-raised); border: 1px solid var(--aa-border-primary); border-radius: var(--aa-radius-lg);
@@ -1329,14 +1330,14 @@
 .aa-combo-pop[hidden] { display: none; }
 .aa-combo-search, .aa-cmd-search { display: flex; align-items: center; gap: var(--aa-space-2); height: var(--aa-h); padding: 0 var(--aa-space-2); color: var(--aa-content-tertiary);
   border-bottom: 1px solid var(--aa-border-primary); margin: calc(var(--aa-space-1) * -1) calc(var(--aa-space-1) * -1) var(--aa-space-1); }
-.aa-combo-search :is(svg, .ph, .ph-fill), .aa-cmd-search :is(svg, .ph, .ph-fill) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); flex: none; }
+.aa-combo-search :is(svg, [data-icon]), .aa-cmd-search :is(svg, [data-icon]) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); flex: none; }
 .aa-combo-search input, .aa-cmd-search input { flex: 1; min-width: 0; height: 100%; border: 0; padding: 0; background: none; outline: none;
   font: var(--aa-font-weight-regular) var(--aa-text)/1 var(--aa-font-family); color: var(--aa-content-primary); }
 .aa-combo-search input::placeholder, .aa-cmd-search input::placeholder { color: var(--aa-content-tertiary); }
 .aa-listbox { list-style: none; margin: 0; padding: 0; max-height: 248px; overflow: auto; outline: none; }
 .aa-listbox [role="option"] { display: flex; align-items: center; gap: var(--aa-space-2); height: var(--aa-h); padding: 0 var(--aa-space-2);
   border-radius: calc(var(--aa-r) - 2px); color: var(--aa-content-primary); font: var(--aa-font-weight-regular) var(--aa-text)/1 var(--aa-font-family); cursor: pointer; user-select: none; }
-.aa-listbox [role="option"] :is(svg, .ph, .ph-fill) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); color: var(--aa-content-secondary); flex: none; }
+.aa-listbox [role="option"] :is(svg, [data-icon]) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); color: var(--aa-content-secondary); flex: none; }
 .aa-listbox [role="option"].is-active { background: var(--aa-surface-secondary); }
 .aa-listbox [role="option"][aria-selected="true"]::after { content: ""; margin-left: auto; width: 14px; height: 14px; flex: none; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -1395,7 +1396,7 @@
   font: var(--aa-font-weight-regular) var(--aa-text)/1.4 var(--aa-font-family); cursor: pointer;
   transition: background var(--aa-motion-fast), border-color var(--aa-motion-fast); }
 .aa-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.aa-drop :is(svg, .ph, .ph-fill) { width: 20px; font-size: 20px; height: 20px; color: var(--aa-content-primary); }
+.aa-drop :is(svg, [data-icon]) { width: 20px; font-size: 20px; height: 20px; color: var(--aa-content-primary); }
 .aa-drop b { color: var(--aa-content-primary); font-weight: var(--aa-font-weight-medium); }
 .aa-drop u { text-underline-offset: 2px; }
 .aa-drop small { font-size: var(--aa-font-size-sm); color: var(--aa-content-tertiary); }
@@ -1485,7 +1486,7 @@
    <div class="aa-empty">{icon}<h3>…</h3><p>…</p><div>…actions</div></div> */
 .aa-empty { display: grid; justify-items: center; gap: var(--aa-space-2); padding: var(--aa-space-6) var(--aa-space-5); text-align: center;
   font: var(--aa-font-weight-regular) var(--aa-text)/1.5 var(--aa-font-family); color: var(--aa-content-secondary); }
-.aa-empty > :is(svg, .ph, .ph-fill) { width: 28px; font-size: 28px; height: 28px; color: var(--aa-content-tertiary); margin-bottom: var(--aa-space-1); }
+.aa-empty > :is(svg, [data-icon]) { width: 28px; font-size: 28px; height: 28px; color: var(--aa-content-tertiary); margin-bottom: var(--aa-space-1); }
 .aa-empty h3 { margin: 0; font-size: var(--aa-font-size-lg); font-weight: var(--aa-font-weight-medium); color: var(--aa-content-primary); }
 .aa-empty p { margin: 0; max-width: 32ch; }
 .aa-empty > div { display: flex; gap: var(--aa-space-2); margin-top: var(--aa-space-2); }
@@ -1514,7 +1515,7 @@
 
 /* ---------- Material picker (one of many, chosen by look) ----------
    <div class="aa-materials" role="radiogroup" aria-label="Material" [data-size="sm|lg"] [data-names]>
-     <label class="aa-material" data-tip="Chrome"><input type="radio" name="mat" checked>
+     <label class="aa-material" data-aa-tip="Chrome"><input type="radio" name="mat" checked>
        <span class="aa-material-dot" style="--m: <any CSS background>"></span>  (or put an <img> inside the dot)
        <span class="aa-material-name">Chrome</span></label>…</div>
    Names show as a tooltip by default; data-names puts them under each dot. */
@@ -1530,7 +1531,7 @@
 .aa-material-name { display: none; max-width: calc(var(--dot) + 24px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   font: var(--aa-font-weight-medium) var(--aa-font-size-sm)/1 var(--aa-font-family); color: var(--aa-content-secondary); }
 .aa-materials[data-names] .aa-material-name { display: block; }
-.aa-materials[data-names] .aa-material[data-tip]::after { display: none; }
+.aa-materials[data-names] .aa-material[data-aa-tip]::after { display: none; }
 .aa-material:hover .aa-material-dot { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aa-content-primary) 24%, transparent); }
 /* Selected: a ring with a gap, in the accent, so the preview itself stays untouched */
 .aa-material input:checked + .aa-material-dot { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aa-content-primary) 12%, transparent), 0 0 0 2px var(--aa-surface-raised), 0 0 0 3.5px var(--aa-accent); overflow: visible; }
@@ -1576,7 +1577,7 @@
    <ul class="aa-rows" data-aa-sortable><li><button class="aa-drag" aria-label="Move Kick"><svg>grip</svg></button>…</li>…</ul>
    Drag the handle, or focus it and press Alt with an arrow key (aa.js). Fires aa-sort on the list. */
 .aa-drag { flex: none; display: inline-grid; place-items: center; width: 20px; height: var(--aa-h); margin-left: -8px; padding: 0; border: 0; border-radius: var(--aa-radius-sm); background: transparent; color: var(--aa-content-tertiary); cursor: grab; touch-action: none; }
-.aa-drag :is(svg, .ph, .ph-fill) { width: 14px; font-size: 14px; height: 14px; }
+.aa-drag :is(svg, [data-icon]) { width: 14px; font-size: 14px; height: 14px; }
 .aa-drag:hover { color: var(--aa-content-secondary); }
 .aa-drag:focus-visible { outline: var(--aa-focus-width) solid var(--aa-focus-color, var(--aa-accent)); outline-offset: 0; }
 [data-aa-sortable] > .is-dragging { position: relative; z-index: 2; background: var(--aa-surface-raised); box-shadow: var(--aa-shadow-float); cursor: grabbing; }
@@ -1594,21 +1595,21 @@
 .aa-alert { display: flex; align-items: flex-start; gap: var(--aa-space-3); padding: var(--aa-space-3) var(--aa-space-3) var(--aa-space-3) var(--aa-space-4);
   border: 1px solid var(--aa-border-primary); border-radius: var(--aa-radius-lg); background: var(--aa-surface-raised); color: var(--aa-content-primary);
   font: var(--aa-font-weight-regular) var(--aa-text)/1.4 var(--aa-font-family); }
-.aa-alert > :is(svg, .ph, .ph-fill) { flex: none; width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); margin-top: 2px; color: var(--aa-content-secondary); }
+.aa-alert > :is(svg, [data-icon]) { flex: none; width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); margin-top: 2px; color: var(--aa-content-secondary); }
 .aa-alert-body { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .aa-alert-body b { font-weight: var(--aa-font-weight-medium); }
 .aa-alert-body p { margin: 0; color: var(--aa-content-secondary); }
 .aa-alert > .aa-icon-btn { margin: -6px -4px -6px 0; --aa-h: 28px; }
 .aa-alert-actions { display: flex; gap: var(--aa-space-2); margin-top: var(--aa-space-2); }
 .aa-alert[data-tone] { border-color: var(--t-border); background: var(--t-soft); }
-.aa-alert[data-tone] > :is(svg, .ph, .ph-fill), .aa-alert[data-tone] .aa-alert-body b { color: var(--t-ink); }
+.aa-alert[data-tone] > :is(svg, [data-icon]), .aa-alert[data-tone] .aa-alert-body b { color: var(--t-ink); }
 .aa-alert[data-tone] .aa-alert-body p { color: var(--t-ink); }
 .aa-alert[data-tone="info"]    { --t-soft: var(--aa-surface-info-soft);    --t-ink: var(--aa-content-info);    --t-border: var(--aa-border-info); }
 .aa-alert[data-tone="success"] { --t-soft: var(--aa-surface-success-soft); --t-ink: var(--aa-content-success); --t-border: var(--aa-border-success); }
 .aa-alert[data-tone="warning"] { --t-soft: var(--aa-surface-warning-soft); --t-ink: var(--aa-content-warning); --t-border: var(--aa-border-warning); }
 .aa-alert[data-tone="danger"]  { --t-soft: var(--aa-surface-danger-soft);  --t-ink: var(--aa-content-danger);  --t-border: var(--aa-border-danger); }
 .aa-alert[data-inline] { padding: 0; border: 0; background: none; gap: 6px; font-size: var(--aa-font-size-sm); }
-.aa-alert[data-inline] > :is(svg, .ph, .ph-fill) { margin-top: 1px; }
+.aa-alert[data-inline] > :is(svg, [data-icon]) { margin-top: 1px; }
 
 /* ---------- Skeleton ----------
    <span class="aa-skeleton" data-shape="text|circle|block" style="width:60%"></span>
@@ -1647,7 +1648,7 @@
 .aa-switch:is(:active, .is-press) input:checked + .aa-switch-track::after { transform: translateX(calc(var(--w) - var(--t) - 6px)); }
 .aa-stepper button { transition: background var(--aa-motion-fast) var(--aa-motion-ease), transform var(--aa-motion-fast) var(--aa-motion-ease); }
 .aa-stepper button:is(:active, .is-press) { background: var(--aa-surface-secondary-press); color: var(--aa-content-primary); transition-duration: var(--aa-motion-press); }
-.aa-stepper button:is(:active, .is-press) :is(svg, .ph, .ph-fill) { transform: scale(var(--aa-press-scale-sm)); }
+.aa-stepper button:is(:active, .is-press) :is(svg, [data-icon]) { transform: scale(var(--aa-press-scale-sm)); }
 .aa-menu button:is(:active, .is-press) { background: var(--aa-surface-secondary-hover); }
 .aa-tabs [role="tab"]:is(:active, .is-press) { color: var(--aa-content-primary); transform: scale(var(--aa-press-scale)); }
 .aa-swatch:is(:active, .is-press) { transform: scale(var(--aa-press-scale-sm)); transition-duration: var(--aa-motion-press); }
@@ -1656,13 +1657,16 @@
 .aa-drop:is(:active, .is-press) { background: var(--aa-surface-secondary-hover); }
 .aa-inline-input:is(:active, .is-press) { background: var(--aa-surface-secondary-hover); }
 @media (prefers-reduced-motion: reduce) {
-  :is(.aa-btn, .aa-icon-btn, .aa-seg span, .aa-chip span, .aa-tabs [role="tab"], .aa-swatch, .aa-theme-card, .aa-card):is(:active, .is-press), .aa-check:active .aa-check-box, .aa-stepper button:active :is(svg, .ph, .ph-fill) { transform: none; }
+  :is(.aa-btn, .aa-icon-btn, .aa-seg span, .aa-chip span, .aa-tabs [role="tab"], .aa-swatch, .aa-theme-card, .aa-card):is(:active, .is-press), .aa-check:active .aa-check-box, .aa-stepper button:active :is(svg, [data-icon]) { transform: none; }
 }
 
 /* ---------- Icons ---------- */
-/* Phosphor icons (load icons.css): <i class="ph ph-gear-six" aria-hidden="true"></i>. Regular weight everywhere; ph-fill only for play,
-   pause and "on" states. Inside controls they take the control's icon size; on their own, .aa-icon gives the density's icon size. */
-:is(.ph, .ph-fill) { display: inline-flex; align-items: center; justify-content: center; line-height: 1; flex: none; }
+/* Lucide icons (lucide.dev, ISC), drawn by icons.js: <i data-icon="settings" aria-hidden="true"></i>.
+   data-icon-fill for play, pause and "on" states. The line thickness is one token, --aa-icon-stroke (1.75 on Lucide's 24 grid).
+   Inside controls they take the control's icon size; on their own, .aa-icon gives the density's icon size. */
+[data-icon] { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1em; height: 1em; vertical-align: -0.125em; }
+[data-icon] > svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: var(--aa-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+[data-icon][data-icon-fill] > svg { fill: currentColor; }
 .aa-icon { font-size: var(--aa-icon); width: var(--aa-icon); height: var(--aa-icon); }
 .aa-icon[data-size="sm"] { font-size: var(--aa-icon-sm); width: var(--aa-icon-sm); height: var(--aa-icon-sm); }
 .aa-icon[data-size="lg"] { font-size: var(--aa-icon-lg); width: var(--aa-icon-lg); height: var(--aa-icon-lg); }

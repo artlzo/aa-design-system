@@ -11,7 +11,7 @@ export function Button({ variant, size, className, ...p }) {
 
 export function IconButton({ label, variant, shape, pressed, className, children, ...p }) {
   return (
-    <button type="button" aria-label={label} data-tip={label} className={cx('aa-icon-btn', className)}
+    <button type="button" aria-label={label} data-aa-tip={label} className={cx('aa-icon-btn', className)}
       data-variant={variant} data-shape={shape} aria-pressed={pressed} {...p}>{children}</button>
   );
 }
@@ -112,7 +112,7 @@ export function Materials({ label, items, value, onChange, size, names, name }) 
       {items.map(m => {
         const img = /^(https?:|data:|\/|\.)/.test(m.preview);
         return (
-          <label key={m.value} className="aa-material" data-tip={names ? undefined : m.name}>
+          <label key={m.value} className="aa-material" data-aa-tip={names ? undefined : m.name}>
             <input type="radio" name={name || auto} value={m.value} checked={value === m.value} onChange={() => onChange(m.value)} />
             <span className="aa-material-dot" style={img ? undefined : { '--m': m.preview }}>{img && <img src={m.preview} alt="" />}</span>
             <span className="aa-material-name">{m.name}</span>
@@ -323,9 +323,9 @@ export function InlineConfirm({ label, question, confirmLabel = label, onConfirm
 // Resize handle, drag to reorder and context menus use plain markup with aa.js; see SKILL.md.
 
 
-// Phosphor icon (needs icons.css). name is the Phosphor name, e.g. "gear-six" (browse at phosphoricons.com).
+// Lucide icon, drawn by icons.js. name is Lucide's name, e.g. "settings" (browse at lucide.dev).
 // fill only for play, pause and "on" states. label makes it announced; without one it's decorative.
 export const Icon = ({ name, fill, size, label, className, ...p }) => (
-  <i className={cx(fill ? 'ph-fill' : 'ph', `ph-${name}`, 'aa-icon', className)} data-size={size}
+  <i data-icon={name} data-icon-fill={fill ? '' : undefined} className={cx('aa-icon', className)} data-size={size}
     role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} {...p} />
 );

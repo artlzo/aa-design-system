@@ -10,7 +10,7 @@ One CSS file, plain HTML markup, data attributes for options. Works in plain HTM
 ## Load it
 
 - Paste `aa-controls.css` into a `<style>` tag (artifacts and one-file pages), or link it.
-- Add `icons.css` after it for icons (Phosphor), and `icons.js` so they draw as crisp SVG.
+- Add `icons.js` for icons (Lucide); the CSS for them is already in `aa-controls.css`.
 - Add `aa.js` when the page has sliders, knobs, an XY pad, a waveform region, a custom select, popovers, toasts, a command palette or a drop zone.
 - Set the look once on `<html>` or the panel: `data-aa-style="line" data-aa-density="regular"`. Theming works like Ritmo: `data-aa-theme` (light or dark, leave off for system), `data-aa-palette` (neutral by default; warm, slate, contrast) and `data-aa-accent` (mono by default, which follows primary content; red, orange, yellow, green, cyan, blue, purple, magenta only on purpose). Set palette and accent on the same element.
 - When a project has a settings screen, offer the same three rows Ritmo has: Appearance as a full-width `.aa-seg`, Theme as `.aa-theme-cards` with `.aa-theme-prev[data-aa-palette]` previews, Accent as `.aa-swatches`.
@@ -122,10 +122,11 @@ Safe pairs (checked in every palette, light and dark): content-primary on surfac
 
 ## Icons
 
-- Use Phosphor only (phosphoricons.com), loaded by `icons.css`. No other icon sets, no hand-drawn SVGs.
-- One weight per page, Regular by default: `<i class="ph ph-gear-six" aria-hidden="true"></i>`. Change it only with `data-aa-icon-weight="bold|light"` on `<html>` or a container, never per icon. Fill (`ph-fill`) only for play, pause and "on" states.
-- Inside controls the icon takes the control's size; don't size it by hand. On its own, add `aa-icon` (`data-size="sm|lg"`).
-- React: `<Icon name="gear-six" />`, `<Icon name="play" fill />`; pass `label` only when the icon stands alone and means something.
+- Use Lucide only (lucide.dev), drawn by `icons.js`. No other icon sets, no hand-drawn SVGs.
+- Markup: `<i data-icon="settings" aria-hidden="true"></i>`. Add `data-icon-fill` only for play, pause and "on" states.
+- One line thickness everywhere: the `--aa-icon-stroke` token (1.75). Don't set stroke-width per icon.
+- Inside controls the icon takes the control's size; don't size it by hand. On its own, add `class="aa-icon"` (`data-size="sm|lg"`).
+- React: `<Icon name="settings" />`, `<Icon name="play" fill />`; pass `label` only when the icon stands alone and means something.
 - The icon button carries the `aria-label`; the icon itself stays `aria-hidden`.
 
 ## Optional extras
@@ -159,7 +160,7 @@ Load `music.css` after the main file on audio pages, and `aa.js` for knob draggi
 - `.aa-slider[data-hue]`: a hue slider.
 - Theme switch: `.aa-seg` with System, Light, Dark (icons optional). Settings pages: `.aa-theme-cards`.
 - `.aa-tabs` (`role=tablist`, `aria-selected`): underline tabs. Use `.aa-seg` instead when the tabs sit inside a panel.
-- `data-tip="Undo"` + optional `data-tip-kbd="⌘Z"` on any control: tooltip on hover and focus. Give icon buttons one. Never also set `title` (two tooltips). An app with its own tooltips sets `data-aa-tips="off"` on `<html>`.
+- `data-aa-tip="Undo"` + optional `data-aa-tip-kbd="⌘Z"` on any control: tooltip on hover and focus. Give icon buttons one. Never also set `title` (two tooltips). An app with its own tooltips can set `data-aa-tips="off"` on `<html>`.
 - `.aa-field.aa-scrub` with a `[data-scrub]` letter: drag sideways to change the number (needs `aa.js`).
 
 ## Overlays, feedback and new inputs (core, need aa.js)

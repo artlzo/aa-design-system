@@ -9,7 +9,6 @@
 <link rel="stylesheet" href="aa-controls.css">
 <link rel="stylesheet" href="extras.css">
 <link rel="stylesheet" href="music.css">
-<link rel="stylesheet" href="icons.css">
 <style>
 :root{color-scheme:light dark;--bg:var(--aa-surface-raised);--ink:var(--aa-content-primary);--ink2:var(--aa-content-secondary);--ink3:var(--aa-content-tertiary);--line:var(--aa-border-primary);--code:color-mix(in srgb,var(--aa-surface-secondary) 55%,var(--aa-surface-raised));--mono:ui-monospace,'SF Mono',Menlo,monospace}
 html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}:root{--tk-v:#2d5f8a;--sel-blue:#2f7cf6}html[data-theme=dark]{--tk-v:#8db8e0;--sel-blue:#78aaff}
@@ -146,7 +145,7 @@ a{color:inherit}
 /* Icon gallery */
 .icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px;width:640px;max-width:100%}
 .icon-cell{display:grid;justify-items:center;gap:8px;padding:14px 6px 10px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer;font:12px Inter,sans-serif}
-.icon-cell svg,.icon-cell .ph,.icon-cell .ph-fill{width:20px;height:20px;font-size:20px}.icon-cell span{color:var(--ink3)}
+.icon-cell svg,.icon-cell [data-icon]{width:20px;height:20px}.icon-cell span{color:var(--ink3)}
 .icon-cell:hover{background:var(--aa-surface-secondary)}
 /* Pattern helpers */
 .savebar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 -24px -24px;padding:12px 24px;border-top:1px solid var(--aa-border-primary);background:var(--aa-surface-secondary)}
@@ -330,10 +329,10 @@ const I = {
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/>',
 };
-const PH = {"grip": "dots-six-vertical", "check": "check", "warn": "warning", "alert": "warning-circle", "arrow": "arrow-right", "undo": "arrow-counter-clockwise", "redo": "arrow-clockwise", "hand": "hand", "grid": "grid-four", "sliders": "sliders-horizontal", "search": "magnifying-glass", "gear": "gear-six", "info": "info", "back": "arrow-left", "left": "caret-left", "right": "caret-right", "minus": "minus", "plus": "plus", "play": "play", "pause": "pause", "download": "download-simple", "upload": "upload-simple", "x": "x", "mic": "microphone", "file": "file", "music": "music-notes", "chev": "caret-down", "drum": "cylinder", "layers": "stack", "trash": "trash", "more": "dots-three", "loop": "repeat", "metro": "metronome", "volume": "speaker-high", "zin": "magnifying-glass-plus", "zout": "magnifying-glass-minus", "pointer": "cursor", "pen": "pen-nib", "square": "square", "type": "text-t", "share": "share-network", "copy": "copy", "list": "list", "edit": "pencil-simple", "palette": "palette", "clip": "paperclip", "scissors": "scissors", "monitor": "monitor", "moon": "moon", "boxes": "squares-four", "sun": "sun", "help": "question"};
+const PH = {"grip": "grip-vertical", "check": "check", "warn": "triangle-alert", "alert": "circle-alert", "arrow": "arrow-right", "undo": "undo-2", "redo": "redo-2", "hand": "hand", "grid": "grid-2x2", "sliders": "sliders-horizontal", "search": "search", "gear": "settings", "info": "info", "back": "arrow-left", "left": "chevron-left", "right": "chevron-right", "minus": "minus", "plus": "plus", "play": "play", "pause": "pause", "download": "download", "upload": "upload", "x": "x", "mic": "mic", "file": "file", "music": "music", "chev": "chevron-down", "drum": "drum", "layers": "layers", "trash": "trash-2", "more": "ellipsis", "loop": "repeat", "metro": "metronome", "volume": "volume-2", "zin": "zoom-in", "zout": "zoom-out", "pointer": "mouse-pointer-2", "pen": "pen-tool", "square": "square", "type": "type", "share": "share", "copy": "copy", "list": "list", "edit": "pencil", "palette": "palette", "clip": "paperclip", "scissors": "scissors", "monitor": "monitor", "moon": "moon", "boxes": "boxes", "sun": "sun", "help": "circle-help"};
 const PH_FILL = new Set(['play','pause']);
-const ICON_SET = ["play", "pause", "stop", "skip-back", "skip-forward", "repeat", "shuffle", "speaker-high", "speaker-slash", "metronome", "hand-tap", "music-notes", "microphone", "waveform", "plus", "minus", "x", "check", "trash", "copy", "pencil-simple", "export", "download-simple", "upload-simple", "share-network", "link", "arrow-counter-clockwise", "arrow-clockwise", "magnifying-glass", "magnifying-glass-plus", "magnifying-glass-minus", "funnel", "sliders-horizontal", "gear-six", "dots-three", "list", "sidebar-simple", "caret-down", "caret-left", "caret-right", "caret-up", "arrow-right", "arrow-up-right", "info", "warning", "question", "eye", "eye-slash", "lock-simple", "bookmark-simple", "star", "heart", "image", "file-text", "folder", "cards", "graduation-cap", "monitor-play", "sun", "moon", "circle-half", "bell", "user", "house", "calendar", "clock", "chat-circle", "envelope-simple"];
-const svg = k => PH[k] ? `<i class="${PH_FILL.has(k) ? 'ph-fill' : 'ph'} ph-${PH[k]}" aria-hidden="true"></i>` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k] || ''}</svg>`;
+const ICON_SET = ["play", "pause", "square", "skip-back", "skip-forward", "repeat", "shuffle", "volume-2", "volume-x", "metronome", "hand", "drum", "music", "mic", "audio-waveform", "plus", "minus", "x", "check", "trash-2", "copy", "pencil", "share", "download", "upload", "share-2", "link", "undo-2", "redo-2", "search", "zoom-in", "zoom-out", "funnel", "sliders-horizontal", "settings", "ellipsis", "menu", "panel-left", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "arrow-right", "external-link", "info", "triangle-alert", "circle-help", "eye", "eye-off", "lock", "bookmark", "star", "heart", "image", "file-text", "folder", "layers", "graduation-cap", "monitor-play", "sun", "moon", "sun-moon", "bell", "user", "house", "calendar", "clock", "message-circle", "mail"];
+const svg = k => PH[k] ? `<i data-icon="${PH[k]}"${PH_FILL.has(k) ? ' data-icon-fill' : ''} aria-hidden="true"></i>` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k] || ''}</svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const at = (k, v) => v ? ` ${k}="${v}"` : '';
 const ib = (k, label, extra='') => `<button class="aa-icon-btn" aria-label="${label}" title="${label}" ${extra}>${svg(k)}</button>`;
@@ -359,7 +358,7 @@ const MATS = [
   ['pearl','Pearl','radial-gradient(circle at 32% 26%, #fff 0 10%, #f4ecf6 36%, #dce7f0 64%, #c9c2d8)'],
   ['matte','Matte','radial-gradient(circle at 35% 30%, #4a4a4a, #262626 70%)'],
 ];
-const mats = (label, on = 'chrome', o = {}) => { const n = nm('mat'); return `<div class="aa-materials" role="radiogroup" aria-label="${label}"${o.size ? ` data-size="${o.size}"` : ''}${o.names ? ' data-names' : ''}>${MATS.map(([k,l,m]) => `<label class="aa-material"${o.names ? '' : ` data-tip="${l}"`}><input type="radio" name="${n}" value="${k}" data-mat ${k===on?'checked':''}><span class="aa-material-dot" style="--m:${m}"></span><span class="aa-material-name">${l}</span></label>`).join('')}</div>`; };
+const mats = (label, on = 'chrome', o = {}) => { const n = nm('mat'); return `<div class="aa-materials" role="radiogroup" aria-label="${label}"${o.size ? ` data-size="${o.size}"` : ''}${o.names ? ' data-names' : ''}>${MATS.map(([k,l,m]) => `<label class="aa-material"${o.names ? '' : ` data-aa-tip="${l}"`}><input type="radio" name="${n}" value="${k}" data-mat ${k===on?'checked':''}><span class="aa-material-dot" style="--m:${m}"></span><span class="aa-material-name">${l}</span></label>`).join('')}</div>`; };
 const sw = (label, on=true, x='') => `<label class="aa-switch"${x}><input type="checkbox" role="switch" ${on?'checked':''}><span class="aa-switch-track"></span>${label}</label>`;
 const slider = (label, v, unit='', min=0, max=100) => { const id = nm('r'); return `<div style="display:flex;gap:8px;align-items:center"><input type="range" class="aa-slider" id="${id}" min="${min}" max="${max}" value="${v}" aria-label="${label}"><span class="aa-value" data-aa-for="${id}"${at('data-aa-unit', unit)}>${v}${unit}</span></div>`; };
 const stepper = (label, v, x='') => `<div class="aa-stepper" ${x}><button aria-label="Less" data-step="-1">${svg('minus')}</button><input value="${v}" aria-label="${label}" inputmode="numeric" data-min="1" data-max="300"><button aria-label="More" data-step="1">${svg('plus')}</button></div>`;
@@ -519,7 +518,7 @@ add({ id:'theme', name:'Theme switch', group:'Selection', file:'theme.html',
     if (v.kind==='Themes') return `<div style="width:min(360px,100%)">${pals}</div>`;
     if (v.kind==='Accents') return accs;
     if (v.kind==='Cards') return `<div class="aa-theme-cards" role="radiogroup" aria-label="Appearance" style="width:min(360px,100%)">${o.map(([k,,l]) => `<label><input type="radio" name="${n}" value="${k}" data-thm ${k===G.mode?'checked':''}><span class="aa-theme-card"><span class="aa-theme-prev" data-t="${k}"></span>${l}</span></label>`).join('')}</div>`;
-    return `<div class="aa-seg" role="radiogroup" aria-label="Appearance">${o.map(([k,i,l]) => `<label${v.kind==='Icons'?` data-tip="${l}"`:''}><input type="radio" name="${n}" value="${k}" data-thm ${k===G.mode?'checked':''}${v.kind==='Icons'?` aria-label="${l}"`:''}><span>${svg(i)}${v.kind==='Icons'?'':l}</span></label>`).join('')}</div>`; } });
+    return `<div class="aa-seg" role="radiogroup" aria-label="Appearance">${o.map(([k,i,l]) => `<label${v.kind==='Icons'?` data-aa-tip="${l}"`:''}><input type="radio" name="${n}" value="${k}" data-thm ${k===G.mode?'checked':''}${v.kind==='Icons'?` aria-label="${l}"`:''}><span>${svg(i)}${v.kind==='Icons'?'':l}</span></label>`).join('')}</div>`; } });
 
 /* Inputs */
 add({ id:'text-field', name:'Text field', group:'Inputs', file:'text-field.html',
@@ -582,9 +581,9 @@ add({ id:'xy-pad', name:'XY pad', group:'Inputs', file:'xy-pad.html',
 add({ id:'tooltip', name:'Tooltip', group:'Inputs', file:'tooltip.html',
   desc:'Hover or tab to an icon to see its name and shortcut.',
   ctl:[['side','Side',['Top','Bottom'],'Top'],['kbd','Shortcut','bool',true]],
-  attrs:[['data-tip','text','—','On any control.'],['data-tip-kbd','text','—','A shortcut after the name.'],['data-tip-side','bottom','top','']],
+  attrs:[['data-aa-tip','text','—','On any control.'],['data-aa-tip-kbd','text','—','A shortcut after the name.'],['data-aa-tip-side','bottom','top','']],
   rel:['icon-button','toolbar'],
-  render:v => { const t = (k, l, kb) => `<button class="aa-icon-btn" data-variant="ghost" aria-label="${l}" data-tip="${l}"${v.kbd?` data-tip-kbd="${kb}"`:''}${v.side==='Bottom'?' data-tip-side="bottom"':''}>${svg(k)}</button>`;
+  render:v => { const t = (k, l, kb) => `<button class="aa-icon-btn" data-variant="ghost" aria-label="${l}" data-aa-tip="${l}"${v.kbd?` data-aa-tip-kbd="${kb}"`:''}${v.side==='Bottom'?' data-aa-tip-side="bottom"':''}>${svg(k)}</button>`;
     return TB(`${t('undo','Undo','⌘Z')}${t('redo','Redo','⇧⌘Z')}${SEP}${t('copy','Copy','⌘C')}${t('trash','Delete','⌫')}`, 'data-contained'); } });
 
 /* Layout */
@@ -810,11 +809,11 @@ add({ id:'empty', name:'Empty state', group:'Content', file:'empty.html',
   rel:['drop-zone','card'],
   render:v => `<div class="aa-card" style="width:min(420px,100%);padding:0"><div class="aa-empty">${svg('music')}<h3>No takes yet</h3><p>Record a groove or drop audio files to start a library.</p><div>${B('primary','Record','mic')}${v.second?B('','Import','upload'):''}</div></div></div>` });
 add({ id:'icons', name:'Icons', group:'Content', file:'icons.html',
-  desc:'Phosphor (phosphoricons.com), loaded by icons.css. Regular by default; data-aa-icon-weight="bold|light" on the page changes every icon. Fill only for play, pause and "on" states. Inside a control the icon takes the control\'s size. Click one to copy its markup.',
-  ctl:[['weight','Weight','select',['Regular','Bold','Light','Fill'],'Regular']],
-  attrs:[['class','ph ph-<name>','—','The page weight (Regular by default). ph-fill ph-<name> for Fill.'],['data-aa-icon-weight','bold, light','regular','On <html> or a container, never per icon.'],['aa-icon','data-size sm | lg','—','Size an icon that sits on its own.'],['aria-hidden','true','—','The button carries the label, not the icon.']],
+  desc:'Lucide (lucide.dev), drawn by icons.js. One line thickness everywhere, the --aa-icon-stroke token (1.75). Fill only for play, pause and "on" states. Inside a control the icon takes the control\'s size. Click one to copy its markup.',
+  ctl:[['stroke','Line',['1.5','1.75','2'],'1.75'],['fill','Filled','bool',false]],
+  attrs:[['data-icon','a Lucide name','—','The icon. Browse names at lucide.dev.'],['data-icon-fill','boolean','false','Play, pause and on states only.'],['--aa-icon-stroke','number','1.75','Line thickness, set once for the whole page.'],['aria-hidden','true','—','The button carries the label, not the icon.']],
   rel:['icon-button'],
-  render:v => `<div class="icon-grid"${v.weight==='Bold'||v.weight==='Light' ? ` data-aa-icon-weight="${v.weight.toLowerCase()}"` : ''}>${ICON_SET.map(k => `<button class="icon-cell" data-icon="<i class=&quot;${v.weight==='Fill'?'ph-fill':'ph'} ph-${k}&quot; aria-hidden=&quot;true&quot;></i>" title="Copy ${k}"><i class="${v.weight==='Fill'?'ph-fill':'ph'} ph-${k}" aria-hidden="true"></i><span>${k}</span></button>`).join('')}</div>` });
+  render:v => `<div class="icon-grid" style="--aa-icon-stroke:${v.stroke}">${ICON_SET.map(k => `<button class="icon-cell" data-icon-copy="<i data-icon=&quot;${k}&quot;${v.fill?' data-icon-fill':''} aria-hidden=&quot;true&quot;></i>" title="Copy ${k}"><i data-icon="${k}"${v.fill?' data-icon-fill':''} aria-hidden="true"></i><span>${k}</span></button>`).join('')}</div>` });
 
 /* Patterns */
 const P = (inner, w=720) => `<div class="pattern" style="width:min(${w}px,100%)">${inner}</div>`;
@@ -955,6 +954,7 @@ const rules = [
   ['Every control', ['Build from tokens only. Don\'t hard-code a color.', 'Keep the focus ring. Don\'t remove outlines.', 'Use sentence case. No uppercase, no letter-spacing.']]
 ];
 const log = [
+  ['v0.25 · Dec 20, 2026', 'Icons are Lucide now, the friendlier line icons Ritmo used before, with one line thickness for everything (--aa-icon-stroke, 1.75). Markup: <i data-icon="settings">, drawn by icons.js; icons.css is no longer needed. Tooltips use data-aa-tip, so an app with its own data-tip tooltips never shows two.'],
   ['v0.24 · Dec 19, 2026', 'Icons are back to Regular by default, and drawn as SVG (icons.js), crisper than the icon font on every screen. Button groups get their colors on their own. data-aa-tips="off" turns off the kit tooltips for apps with their own; React IconButton no longer adds a native title tooltip.'],
   ['v0.23 · Dec 19, 2026', 'Icons are Bold by default, a 1.5px line at 16px. One setting changes the weight: data-aa-icon-weight on the page or any part of it (Regular, Light or Bold). The Icons page has a weight switch.'],
   ['v0.22 · Dec 19, 2026', 'Colors, from moving Ritmo over. Neutral\'s page is a light gray (#F8F8F8) so white panels and paper stand out, and a sidebar can use it. New border-subtle token for light dividers. Accents are Ritmo\'s picks (blue, green, orange, purple, magenta) plus red, yellow and cyan from the same family, replacing Flexoki\'s, each checked for contrast in light and dark.'],
@@ -1331,7 +1331,7 @@ pv.addEventListener('aa-change', e => { const orb = pv.querySelector('.orb'); if
   if (e.target.matches('[data-macro]')) { orb.style.setProperty('--sc', .6 + e.detail.x / 125); orb.style.setProperty('--sat', 1 + e.detail.y / 25); }
   if (e.target.getAttribute?.('aria-label') === 'Pitch') orb.style.setProperty('--hue', (e.detail - 50) * 2 + 'deg');
 });
-document.addEventListener('click', async e => { const ic = e.target.closest('[data-icon]'); if (!ic) return; try { await navigator.clipboard.writeText(ic.dataset.icon); AA.toast(ic.dataset.icon.startsWith('<') ? 'Copied' : 'Copied ' + ic.dataset.icon); } catch { AA.toast(ic.dataset.icon); } });
+document.addEventListener('click', async e => { const ic = e.target.closest('[data-icon-copy]'); if (!ic) return; try { await navigator.clipboard.writeText(ic.dataset.iconCopy); AA.toast('Copied'); } catch { AA.toast(ic.dataset.iconCopy); } });
 document.addEventListener('aa-command', e => AA.toast('Ran ' + (e.target.querySelector(`[data-value="${e.detail}"]`)?.childNodes[1]?.textContent || e.detail).toLowerCase()));
 
 applyTheme();

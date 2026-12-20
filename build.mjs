@@ -63,7 +63,7 @@ export const tokens = {
   space:  { 1: '4px', 2: '8px', 3: '12px', 4: '16px', 5: '24px', 6: '32px', 7: '48px' },
   radius: { sm: '6px', md: '8px', lg: '12px', full: '999px' },
   height: { sm: '28px', md: '32px', lg: '36px' },   // control heights; density picks one
-  icon:   { sm: '14px', md: '16px', lg: '18px' },
+  icon:   { sm: '14px', md: '16px', lg: '18px', stroke: '1.75' },   // stroke: icon line thickness, in 24-grid units
   font: {
     family: "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
     mono: "ui-monospace, 'SF Mono', Menlo, monospace",

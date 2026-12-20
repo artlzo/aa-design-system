@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.0
+- Icons are Lucide (lucide.dev), the line icons Ritmo used before. Markup: `<i data-icon="settings">`, drawn by `icons.js`; `data-icon-fill` for play, pause and "on" states. One line thickness for everything: the new `--aa-icon-stroke` token (1.75). The icon CSS lives in `aa-controls.css`, so `icons.css` is no longer needed (it stays, empty, so old links load). Phosphor and the icon weight setting are gone.
+- Tooltips are `data-aa-tip` (was `data-tip`), so an app with its own `data-tip` tooltips never shows a second one.
+
 ## 0.24.0
 - Icons are back to Regular by default (Bold read heavy on screen). `data-aa-icon-weight="bold"` still switches a page to Bold.
 - Icons can be drawn as SVG: add `icons.js` after `icons.css`. Same markup; crisper than the icon font on every screen and at small sizes. The font still shows until the SVG lands.

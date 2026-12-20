@@ -10,7 +10,7 @@ function IconButton({ label, variant, shape, pressed, className, children, ...p 
     {
       type: "button",
       "aria-label": label,
-      "data-tip": label,
+      "data-aa-tip": label,
       className: cx("aa-icon-btn", className),
       "data-variant": variant,
       "data-shape": shape,
@@ -98,7 +98,7 @@ function Materials({ label, items, value, onChange, size, names, name }) {
   const auto = useId();
   return /* @__PURE__ */ jsx("div", { role: "radiogroup", "aria-label": label, className: "aa-materials", "data-size": size, "data-names": names || void 0, children: items.map((m) => {
     const img = /^(https?:|data:|\/|\.)/.test(m.preview);
-    return /* @__PURE__ */ jsxs("label", { className: "aa-material", "data-tip": names ? void 0 : m.name, children: [
+    return /* @__PURE__ */ jsxs("label", { className: "aa-material", "data-aa-tip": names ? void 0 : m.name, children: [
       /* @__PURE__ */ jsx("input", { type: "radio", name: name || auto, value: m.value, checked: value === m.value, onChange: () => onChange(m.value) }),
       /* @__PURE__ */ jsx("span", { className: "aa-material-dot", style: img ? void 0 : { "--m": m.preview }, children: img && /* @__PURE__ */ jsx("img", { src: m.preview, alt: "" }) }),
       /* @__PURE__ */ jsx("span", { className: "aa-material-name", children: m.name })
@@ -353,7 +353,9 @@ function InlineConfirm({ label, question, confirmLabel = label, onConfirm, icon 
 const Icon = ({ name, fill, size, label, className, ...p }) => /* @__PURE__ */ jsx(
   "i",
   {
-    className: cx(fill ? "ph-fill" : "ph", `ph-${name}`, "aa-icon", className),
+    "data-icon": name,
+    "data-icon-fill": fill ? "" : void 0,
+    className: cx("aa-icon", className),
     "data-size": size,
     role: label ? "img" : void 0,
     "aria-label": label,
