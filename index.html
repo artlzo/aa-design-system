@@ -196,6 +196,7 @@ a{color:inherit}
   .ps-row.ps-den{display:grid}
   .jumpwrap{flex:0 1 auto;min-width:0}
   #jump{font-weight:500;text-overflow:ellipsis}
+  .prop .aa-select select{font-size:16px}
   .bar-l{flex:1;min-width:0}
   #jump{max-width:100%}
   .bar-r{gap:2px}
@@ -1230,7 +1231,7 @@ function show(rerenderInfo = true) {
   document.title = `${c.name} · Shared controls`;
   nav.querySelectorAll('a[aria-current]').forEach(a => a.removeAttribute('aria-current'));
   const na = nav.querySelector(`a[data-id="${c.id}"]`); if (na) { na.setAttribute('aria-current', 'page'); na.scrollIntoView?.({ block: 'nearest' }); }
-  $('#jump').value = c.id;
+  $('#jump').value = c.id; if (window.AA) requestAnimationFrame(() => AA.init());
   $('#prev').href = `#/${C[(i - 1 + C.length) % C.length].id}`; $('#next').href = `#/${C[(i + 1) % C.length].id}`;
   app.classList.toggle('is-doc', !!c.doc); app.classList.toggle('is-lab', !!c.lab);
   if (c.doc) { pv.innerHTML = `<article class="doc">${docs[c.id]()}</article>`; pv.scrollTop = 0; if (c.id === 'tokens') fillTokens(); if (c.id === 'shadow') fillShadows(); return; }

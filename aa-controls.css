@@ -1049,7 +1049,7 @@
 .aa-field .aa-input:focus-visible { outline: none; }
 
 .aa-select { position: relative; display: inline-flex; }
-.aa-select select { appearance: none; height: var(--aa-h); padding: 0 calc(var(--aa-pad) + 20px) 0 var(--aa-pad); width: 100%;
+.aa-select select { appearance: none; line-height: 1.4; height: var(--aa-h); padding: 0 calc(var(--aa-pad) + 20px) 0 var(--aa-pad); width: 100%;
   border: 1px solid var(--c-field-border); border-radius: var(--aa-r); background: var(--c-field); font-weight: var(--aa-font-weight-regular); cursor: pointer; }
 .aa-select::after { content: ""; position: absolute; right: var(--aa-pad); top: 50%; width: 6px; height: 6px; margin-top: -5px;
   border: solid var(--aa-content-secondary); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
@@ -1075,7 +1075,8 @@
 .aa-stepper[data-variant="ghost"] button { width: var(--aa-h); height: var(--aa-h); border-radius: var(--aa-r); }
 /* Ghost select and field: text with a chevron, for dense property lists. A fill shows on hover. */
 .aa-select[data-variant="ghost"] select, .aa-field[data-variant="ghost"] { border-color: transparent; background: transparent; }
-.aa-select[data-variant="ghost"] select { padding-left: 6px; padding-right: 26px; }
+/* It is only as wide as the picked option, so the chevron stays next to the text (aa.js does this where field-sizing is missing) */
+.aa-select[data-variant="ghost"] select { padding-left: 6px; padding-right: 26px; field-sizing: content; }
 .aa-select[data-variant="ghost"]::after { right: 10px; }
 @media (hover: hover) { .aa-select[data-variant="ghost"] select:is(:hover, .is-hover), .aa-field[data-variant="ghost"]:is(:hover, .is-hover) { background: var(--aa-surface-secondary); border-color: transparent; } }
 

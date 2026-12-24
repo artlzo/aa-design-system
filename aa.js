@@ -370,6 +370,17 @@
   }
   document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('textarea[data-count]')) countSet(e.target); });
 
+  // Ghost select: as wide as the picked option. Browsers with field-sizing do it in CSS; this covers the rest.
+  // After setting a select's value from code, call AA.init() to size it again.
+  var GHOST = '.aa-select[data-variant="ghost"] select', ruler;
+  function hug(s) {
+    if (window.CSS && CSS.supports('field-sizing', 'content')) return;
+    var o = s.options[s.selectedIndex], cs = getComputedStyle(s); if (!o || !s.offsetWidth) return;
+    ruler = ruler || document.createElement('canvas').getContext('2d'); ruler.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    s.style.width = Math.ceil(ruler.measureText(o.text).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4) + 'px';
+  }
+  document.addEventListener('change', function (e) { if (e.target.matches && e.target.matches(GHOST)) hug(e.target); });
+
   function init(root) {
     root = root || document;
     root.querySelectorAll('input.aa-slider, input.aa-fader').forEach(paint);
@@ -377,6 +388,7 @@
     root.querySelectorAll('.aa-xy').forEach(function (p) { xySet(p, +(p.dataset.x || 50), +(p.dataset.y || 50), true); });
     root.querySelectorAll('.aa-wave').forEach(waveInit);
     root.querySelectorAll(FLOATS).forEach(fit);
+    root.querySelectorAll(GHOST).forEach(hug);
     root.querySelectorAll('.aa-resize').forEach(function (h) { splitSet(h, +(h.getAttribute('aria-valuenow') || 40), true); });
     root.querySelectorAll('textarea[data-count]').forEach(countSet);
   }

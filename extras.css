@@ -26,7 +26,7 @@
   font: var(--aa-font-weight-regular) var(--aa-text)/1 var(--aa-font-family); color: var(--aa-content-secondary); }
 @media (hover: hover) { .aa-pick:hover { border-color: var(--aa-border-strong); } }
 .aa-pick select { appearance: none; flex: 1; height: 100%; border: 0; background: transparent; text-align: right; text-align-last: right;
-  padding: 0 calc(var(--aa-pad) + 16px) 0 var(--aa-space-2); font: var(--aa-font-weight-medium) var(--aa-text)/1 var(--aa-font-family); color: var(--aa-content-primary); cursor: pointer; outline: none; }
+  padding: 0 calc(var(--aa-pad) + 16px) 0 var(--aa-space-2); font: var(--aa-font-weight-medium) var(--aa-text)/1.4 var(--aa-font-family); color: var(--aa-content-primary); cursor: pointer; outline: none; }
 .aa-pick::after { content: ""; position: absolute; right: var(--aa-pad); top: 50%; width: 5px; height: 5px; margin-top: -4px;
   border: solid var(--aa-content-secondary); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
 .aa-pick:has(select:focus-visible) { outline: var(--aa-focus-width) solid var(--aa-focus-color, var(--aa-accent)); outline-offset: var(--aa-focus-offset); }
