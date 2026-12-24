@@ -329,6 +329,27 @@
   document.addEventListener('click', function (e) { var b = ctxOpen && e.target.closest && e.target.closest('.aa-menu[data-context] button'); if (b) { fire(ctxOpen, 'aa-command', b.dataset.value || b.textContent.trim()); ctxClose(); } });
   window.addEventListener('scroll', ctxClose, true); window.addEventListener('resize', ctxClose);
 
+  // Phones: iOS never sends contextmenu, so holding a finger still for half a second opens it too.
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.pointerType === 'touch' && e.isPrimary && e.target.closest && e.target.closest('[data-aa-context]'); if (!t) return;
+    var x = e.clientX, y = e.clientY, timer = setTimeout(function () { stop(); ctxShow(t, x, y); }, 500);
+    function move(ev) { if (Math.abs(ev.clientX - x) > 10 || Math.abs(ev.clientY - y) > 10) stop(); }
+    function stop() { clearTimeout(timer); document.removeEventListener('pointermove', move); ['pointerup', 'pointercancel', 'contextmenu'].forEach(function (n) { document.removeEventListener(n, stop); }); }
+    document.addEventListener('pointermove', move); ['pointerup', 'pointercancel', 'contextmenu'].forEach(function (n) { document.addEventListener(n, stop); });
+  });
+
+  // Keep an opened menu, popover or select list on screen: if it would run past the left or right edge, slide it back in.
+  var FLOATS = '.aa-menu:not([data-context]), .aa-popover, .aa-combo-pop';
+  function fit(el) {
+    el.style.transform = ''; if (el.hidden) return;
+    var r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth; if (!r.width) return;
+    var dx = r.right > vw - 8 ? vw - 8 - r.right : 0; if (r.left + dx < 8) dx = 8 - r.left;
+    if (dx) el.style.transform = 'translateX(' + Math.round(dx) + 'px)';
+  }
+  if (window.MutationObserver) new MutationObserver(function (list) {
+    list.forEach(function (m) { if (m.target.matches(FLOATS)) fit(m.target); });
+  }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+
   // Inline confirm: the button swaps for a short ask in place. Yes fires aa-confirm on .aa-confirm; Cancel or Escape puts the button back.
   function confirmShow(c, on) {
     var btn = c.querySelector('[data-aa-confirm]'), ask = c.querySelector('.aa-confirm-ask'); if (!btn || !ask) return;
@@ -355,6 +376,7 @@
     root.querySelectorAll('.aa-knob').forEach(function (k) { knobSet(k, knobVal(k)); });
     root.querySelectorAll('.aa-xy').forEach(function (p) { xySet(p, +(p.dataset.x || 50), +(p.dataset.y || 50), true); });
     root.querySelectorAll('.aa-wave').forEach(waveInit);
+    root.querySelectorAll(FLOATS).forEach(fit);
     root.querySelectorAll('.aa-resize').forEach(function (h) { splitSet(h, +(h.getAttribute('aria-valuenow') || 40), true); });
     root.querySelectorAll('textarea[data-count]').forEach(countSet);
   }

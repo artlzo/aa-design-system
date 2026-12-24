@@ -96,6 +96,12 @@
   --aa-pad: 12px;
   --aa-gap: var(--aa-space-1);
 }
+@media (pointer: coarse) {
+  :root { --aa-h-sm: 36px; --aa-h-md: 44px; --aa-h-lg: 48px; --aa-icon-sm: 18px; --aa-icon-md: 20px; --aa-icon-lg: 22px; --aa-font-size-sm: 13px; --aa-font-size-md: 16px; --aa-font-size-lg: 17px; --aa-radius-sm: 8px; --aa-radius-md: 10px; --aa-radius-lg: 14px; }
+  [data-aa-density="compact"] { --aa-text: 14px; --aa-pad: 10px; }
+  :root, [data-aa-density="regular"], [data-aa-density="default"] { --aa-pad: 14px; }
+  [data-aa-density="roomy"], [data-aa-density="comfortable"] { --aa-pad: 16px; }
+}
 [data-aa-palette="neutral"] {
   --aa-surface-primary: light-dark(#f8f8f8, #0b0b0b);
   --aa-surface-raised: light-dark(#ffffff, #141414);
