@@ -983,8 +983,8 @@
   .aa-cmd { margin-top: max(16px, env(safe-area-inset-top)); }
   .aa-cmd-foot { display: none; }
   /* Toasts span the screen above the home bar */
-  .aa-toasts:not([data-static]) { left: var(--aa-space-4); bottom: max(var(--aa-space-4), env(safe-area-inset-bottom)); justify-items: stretch; }
-  .aa-toasts:not([data-static]) .aa-toast { max-width: none; }
+  .aa-toasts:where(:not([data-static])) { left: var(--aa-space-4); bottom: max(var(--aa-space-4), env(safe-area-inset-bottom)); justify-items: stretch; }
+  .aa-toasts:where(:not([data-static])) .aa-toast { max-width: none; }
 }
 
 /* Bottom sheet: <dialog class="aa-dialog" data-sheet="bottom">. The phone version of a side sheet: it rises from the bottom,
