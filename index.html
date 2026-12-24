@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shared controls</title>
+<title>Art UI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="aa-controls.css">
@@ -223,7 +223,7 @@ a{color:inherit}
 <body>
 <div class="app">
   <aside class="side">
-    <a class="brand" href="#/overview">Shared controls</a>
+    <a class="brand" href="#/overview">Art UI</a>
     <nav id="nav" aria-label="Components"></nav>
     <div class="foot">
       <p class="ver">v0.20 · Art's control kit for HTML, React, Paper and Claude.</p>
@@ -1106,7 +1106,7 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
 const grade = r => r >= 7 ? ['AAA','positive'] : r >= 4.5 ? ['AA','positive'] : r >= 3 ? ['Large text',''] : ['Decorative',''];
 const palSeg = () => `<div class="aa-seg" role="radiogroup" aria-label="Palette">${PALS.map(([k,l]) => `<label><input type="radio" name="tokPal" value="${k}" data-pal ${k===G.palette?'checked':''}><span>${l}</span></label>`).join('')}</div>`;
 const docs = {
-  overview: () => `<h1>Shared controls</h1><p class="lede">One kit for every side project, in plain HTML, React, Paper and Claude. Hairline controls on white, ink as the accent.</p>
+  overview: () => `<h1>Art UI</h1><p class="lede">One kit for every side project, in plain HTML, React, Paper and Claude. Hairline controls on white, ink as the accent.</p>
     <div class="doc-demo">${C.find(c => c.id==='panel').render({floating:false})}</div>
     <h2>Start here</h2><ul class="doc-list">${['button','toolbar','panel','collapse','custom-select','dialog','effect-module','lab-drum'].map(id => { const c = C.find(x => x.id===id); return `<li><a href="#/${id}">${c.name}</a><span>${c.desc}</span></li>`; }).join('')}</ul>`,
   install: () => `<h1>Install</h1><p class="lede">One source, four places.</p><pre class="doc-pre">${esc(files)}</pre>
@@ -1203,7 +1203,7 @@ function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = nul
 function show(rerenderInfo = true) {
   stopPlay();
   const c = cur(), v = vals(c), i = C.indexOf(c);
-  document.title = `${c.name} · Shared controls`;
+  document.title = `${c.name} · Art UI`;
   nav.querySelectorAll('a[aria-current]').forEach(a => a.removeAttribute('aria-current'));
   const na = nav.querySelector(`a[data-id="${c.id}"]`); if (na) { na.setAttribute('aria-current', 'page'); na.scrollIntoView?.({ block: 'nearest' }); }
   $('#jump').value = c.id;
