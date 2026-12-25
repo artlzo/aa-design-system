@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.27.0
+- Text links (`.aa-link`): the underline is a clear mid gray (half the text color) instead of a very pale one, so links are easy to spot. On large text the line also sits lower, in step with the size. Same shape and same class.
+
 ## 0.26.0
 Phones and touch screens. Mouse and trackpad sizes are unchanged.
 - Touch sizes: on `(pointer: coarse)` the size tokens step up, so compact is 36px, regular 44px and roomy 48px (was 28, 36 and 36). Icons, text, radii and padding step up with them. The values are in `build.mjs` under `tokens.touch`. An app that sets `--aa-h` itself keeps its own size.
