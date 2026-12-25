@@ -833,7 +833,7 @@
 .aa-btn[data-variant="secondary"], .aa-icon-btn[data-variant="secondary"] { background: var(--aa-surface-secondary); border-color: transparent; }
 @media (hover: hover) { .aa-btn[data-variant="secondary"]:is(:hover, .is-hover), .aa-icon-btn[data-variant="secondary"]:is(:hover, .is-hover) { background: var(--aa-surface-secondary-hover); } }
 .aa-btn[data-variant="secondary"]:is(:active, .is-press), .aa-icon-btn[data-variant="secondary"]:is(:active, .is-press) { background: var(--aa-surface-secondary-press); }
-.aa-btn[data-variant="link"] { background: transparent; border-color: transparent; padding: 0 2px; color: var(--aa-content-primary); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color var(--aa-motion-fast) var(--aa-motion-ease); }
+.aa-btn[data-variant="link"] { background: transparent; border-color: transparent; padding: 0 2px; color: var(--aa-content-primary); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .12em; transition: text-decoration-color var(--aa-motion-fast) var(--aa-motion-ease); }
 @media (hover: hover) { .aa-btn[data-variant="link"]:is(:hover, .is-hover) { background: transparent; text-decoration-color: currentColor; } }
 .aa-btn[data-variant="link"]:is(:active, .is-press) { background: transparent; transform: none; color: var(--aa-content-secondary); }
 .aa-btn[data-variant="destructive"] { background: var(--aa-danger); border-color: transparent; color: var(--aa-knob); }
@@ -1428,7 +1428,9 @@
 .aa-text[data-role="caption"] { font-size: 11px; line-height: 1.35; font-weight: var(--aa-font-weight-medium); color: var(--aa-content-tertiary); }
 .aa-text[data-role="code"] { font: 12px/1.5 var(--aa-font-mono); }
 .aa-text[data-tone="muted"] { color: var(--aa-content-secondary); } .aa-text[data-tone="faint"] { color: var(--aa-content-tertiary); }
-.aa-link { color: var(--aa-content-primary); text-decoration: underline; text-decoration-color: var(--aa-border-strong); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color var(--aa-motion-fast); cursor: pointer; }
+/* Inline link. The line sits close under the text so tails (g, y, p) cross it and the browser leaves a gap around them.
+   Lower than about .15em it only grazes the tails: no gap, and it looks like a clash. */
+.aa-link { color: var(--aa-content-primary); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); text-underline-offset: .12em; text-decoration-skip-ink: auto; text-decoration-thickness: 1px; transition: text-decoration-color var(--aa-motion-fast); cursor: pointer; }
 @media (hover: hover) { .aa-link:hover { text-decoration-color: currentColor; } }
 .aa-link:focus-visible { outline: var(--aa-focus-width) solid var(--aa-focus-color, var(--aa-accent)); outline-offset: var(--aa-focus-offset); border-radius: 2px; }
 .aa-kbd { display: inline-flex; align-items: center; min-width: 18px; height: 18px; padding: 0 5px; border: 1px solid var(--aa-border-primary); border-bottom-width: 2px; border-radius: 5px;

@@ -106,7 +106,7 @@ a{color:inherit}
 .attrs small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--ink3)}
 .rel h3{margin:28px 0 6px;font-size:15px;font-weight:500}
 .rel ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
-.rel a{color:var(--ink2);text-underline-offset:3px;text-decoration-color:var(--line)}
+.rel a{color:var(--ink2);text-underline-offset:.12em;text-decoration-color:var(--line)}
 .rel a:hover{color:var(--ink);text-decoration-color:currentColor}
 /* Doc pages span the work area and the info panel */
 .app.is-doc .work{grid-column:2/-1;grid-template-rows:auto minmax(0,1fr);border-right:0}
@@ -122,7 +122,7 @@ a{color:inherit}
 .doc-demo{display:grid;place-items:center;padding:40px 16px;border:1px solid var(--line);border-radius:12px}
 .doc-list{margin:0;padding:0;list-style:none;display:grid}
 .doc-list li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
-.doc-list a{color:var(--ink);text-underline-offset:3px}.doc-list span{color:var(--ink2)}
+.doc-list a{color:var(--ink);text-underline-offset:.12em}.doc-list span{color:var(--ink2)}
 .doc-pre{margin:0;padding:16px 20px;border-radius:12px;background:var(--code);font:12.5px/1.7 var(--mono);overflow:auto}
 .doc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin-top:32px}
 .doc-copy{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
@@ -764,9 +764,9 @@ add({ id:'text', name:'Text', group:'Content', file:'text.html',
 add({ id:'link', name:'Link', group:'Content', file:'link.html',
   desc:'Inline text that goes somewhere. The underline darkens on hover.',
   ctl:[],
-  attrs:[['.aa-link','a','—','A quiet underline, full on hover.']],
+  attrs:[['.aa-link','a','—','A mid-gray underline, full on hover.']],
   rel:['text','button'],
-  render:() => `<p class="aa-text" style="max-width:340px">Read the <a class="aa-link" href="#/rules">control rules</a> before adding a new pattern, or <a class="aa-link" href="#/install">copy the files</a>.</p>` });
+  render:() => `<p class="aa-text" style="max-width:340px">Read the <a class="aa-link" href="#/rules">control rules</a> before adding a new pattern, or <a class="aa-link" href="#/install">copy the files you may need</a>.</p>` });
 add({ id:'kbd', name:'Keyboard key', group:'Content', file:'kbd.html',
   desc:'A shortcut in running text or a menu.',
   ctl:[],

@@ -9,9 +9,9 @@ Open `index.html` in a browser to see every component (this is the demo and docs
 Load it by link, pinned to a version. To update, change the version.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.26.0/aa-controls.css">
-<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.26.0/icons.js" defer></script>   <!-- draws the icons -->
-<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.26.0/aa.js" defer></script>   <!-- only for sliders, knobs, menus, dialogs, toasts and the like -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.27.0/aa-controls.css">
+<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.27.0/icons.js" defer></script>   <!-- draws the icons -->
+<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.27.0/aa.js" defer></script>   <!-- only for sliders, knobs, menus, dialogs, toasts and the like -->
 <html data-aa-theme="light" data-aa-palette="neutral" data-aa-accent="blue">
 ```
 
