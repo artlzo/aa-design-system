@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.27.0
-- Text links (`.aa-link`): the underline is a clear mid gray (half the text color) instead of a very pale one, so links are easy to spot. On large text the line also sits lower, in step with the size. Same shape and same class.
+- Text links (`.aa-link`): the underline is a clear mid gray (half the text color) instead of a very pale one, so links are easy to spot. The line sits a little closer to the text, so it always breaks cleanly around the tails of g, y and p, at every size. Same class. Link buttons follow on hover.
 
 ## 0.26.0
 Phones and touch screens. Mouse and trackpad sizes are unchanged.
