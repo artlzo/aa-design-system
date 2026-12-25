@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.26.0
+Phones and touch screens. Mouse and trackpad sizes are unchanged.
+- Touch sizes: on `(pointer: coarse)` the size tokens step up, so compact is 36px, regular 44px and roomy 48px (was 28, 36 and 36). Icons, text, radii and padding step up with them. The values are in `build.mjs` under `tokens.touch`. An app that sets `--aa-h` itself keeps its own size.
+- Fixed-size parts grow on touch too: switch, checkbox, swatches, small material dots, slider and fader thumbs, tags, drag grips, section actions, toast and alert buttons.
+- Narrow screens: toolbars and tabs scroll sideways instead of widening the page (a toolbar with a menu in it wraps), dialog buttons share the width, side sheets leave a strip to tap closed, toasts span the screen above the home bar.
+- Ghost selects are as wide as the picked option, so the chevron sits next to the text. Letters like y and g no longer get clipped in a select on iOS.
+- New: `data-sheet="bottom"`, a bottom sheet.
+- Hover styles only apply where there is a real pointer, so nothing stays highlighted after a tap. Tooltips don't show on touch.
+- `aa.js`: menus, popovers and select lists slide back on screen when they would run past an edge; holding a finger on `data-aa-context` opens its menu (iOS never did).
+
 ## 0.25.0
 - Icons are Lucide (lucide.dev), the line icons Ritmo used before. Markup: `<i data-icon="settings">`, drawn by `icons.js`; `data-icon-fill` for play, pause and "on" states. One line thickness for everything: the new `--aa-icon-stroke` token (1.75). The icon CSS lives in `aa-controls.css`, so `icons.css` is no longer needed (it stays, empty, so old links load). Phosphor and the icon weight setting are gone.
 - Tooltips are `data-aa-tip` (was `data-tip`), so an app with its own `data-tip` tooltips never shows a second one.

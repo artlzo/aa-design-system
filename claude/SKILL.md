@@ -35,7 +35,9 @@ One CSS file, plain HTML markup, data attributes for options. Works in plain HTM
 - Keep every control in a panel row the same height. Segmented, stepper and tray groups are already built to match a button. The stepper uses the field look, not the gray track, so it never reads as options. In `.aa-row`, box controls fill the control column; add `data-hug` to the row only when a control should keep its own width.
 - Put a set of buttons in `.aa-actions` (one 8px gap); `data-align="end"` for a panel or dialog footer.
 - Use the color tokens for every color, including `--aa-danger`, `--aa-success`, `--aa-warning`, `--aa-knob`, `--aa-scrim` and the shadows `--aa-shadow-ledge | raise | knob | float | overlay`. Shadows only on what floats or moves (pads, thumbs, menus, the dock, dialogs); controls on the page get a hairline. One level per element, y offset only. Never write a hex in component CSS.
-- On touch screens the kit steps the regular density up to 36px and sets every control's text to 16px; don't override it.
+- Touch screens get their own sizes automatically: compact 36, regular 44, roomy 48px, with 16px text. Don't override `--aa-h` for phones, and don't write fixed pixel heights around controls: use `var(--aa-h)` so the layout grows with them. Leave a phone page on regular; use compact only for dense editor panels.
+- On phones, use `data-sheet="bottom"` instead of a side sheet, keep every action reachable without hover (tooltips don't show on touch), and let long toolbars scroll sideways (built in) or move extra tools into a menu.
+- Every page needs `<meta name="viewport" content="width=device-width, initial-scale=1">`. Test at 390px wide with touch emulation on, not just a narrow desktop window: the touch sizes follow the input, not the width.
 - Use `.aa-collapse` sections inside `.aa-panel[data-sections]` for editor panels. Put header actions in `.aa-collapse-actions`.
 - Toolbars: ghost icon buttons inside, `.aa-sep` between groups, `.aa-spacer` to push a group to the end. Use `data-docked` for a bar under a canvas, `data-contained data-floating` over content, `data-orientation="vertical"` for a side rail.
 - Show 3 or 4 common tools; put the rest in an overflow menu (`.aa-menu-wrap` + `.aa-menu`).
@@ -118,7 +120,7 @@ Colors are named by job:
 
 Safe pairs (checked in every palette, light and dark): content-primary on surface-primary, surface-raised or surface-accent-soft; content-secondary on surface-raised or surface-secondary; content-on-accent on accent; content-accent on surface-accent-soft; content-inverse on content-primary. Don't put content-tertiary on anything people need to read. Old names (`--aa-ink`, `--aa-surface`, `--aa-line`, `--aa-fill`, `--aa-bg`) still work as aliases; don't use them in new code.
 
- Colors use `light-dark()`, so they follow `color-scheme`; force one with `data-aa-theme="light|dark"`. Sizes: controls by density name, `compact` / `regular` / `roomy` (28 / 32 / 36px), radius 6 / 8 / 12, spacing on a 4px step (8px grid).
+ Colors use `light-dark()`, so they follow `color-scheme`; force one with `data-aa-theme="light|dark"`. Sizes: controls by density name, `compact` / `regular` / `roomy` (28 / 32 / 36px, or 36 / 44 / 48px on touch), radius 6 / 8 / 12, spacing on a 4px step (8px grid).
 
 ## Icons
 

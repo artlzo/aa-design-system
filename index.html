@@ -33,7 +33,7 @@ a{color:inherit}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
 .bar-l,.bar-r{display:flex;align-items:center;gap:6px}
 .bar .aa-switch{font-size:15px}
-.jumpwrap{display:none}
+.jumpwrap,.ps-row.ps-den{display:none}
 .preview{position:relative;min-height:0;overflow:auto;display:grid;border-radius:12px;background:var(--aa-surface-primary)}
 .pv-in{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;align-self:safe center;justify-self:safe center;max-width:100%;padding:32px 16px}
 /* Token docs */
@@ -137,7 +137,7 @@ a{color:inherit}
 .app.is-lab .code{display:none}
 .app.is-lab .pv-in{align-self:stretch;justify-self:stretch;padding:0}
 .app.is-lab .pv-in>.stage{flex:1;align-self:stretch}
-.pattern{display:grid}
+.pattern,.pattern>div{min-width:0}.pattern{display:grid;grid-template-columns:minmax(0,1fr)}
 /* Static overlays shown in the preview */
 .pv-in .aa-dialog[data-static]{position:relative;display:block;inset:auto;margin:0;opacity:1;translate:none;scale:none;transition:none}
 .pv-in .aa-dialog[data-static][data-sheet]{display:flex;flex-direction:column;width:340px;height:420px;border-width:1px;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 18px 40px -18px rgba(0,0,0,.25)}
@@ -187,14 +187,21 @@ a{color:inherit}
   .doc-cards,.doc-rules{grid-template-columns:minmax(0,1fr)}
   .doc-list li,.doc-log>div{grid-template-columns:minmax(0,1fr);gap:4px}
   .stage .wavebox{right:14px;top:8%;height:18%}
-  .stage .word{max-width:none;top:20%;font-size:48px}
+  .stage .word{max-width:none;top:16%;font-size:min(var(--fs,96px),72px)}
   /* Phone spacing: one 16px gutter everywhere, 12px between blocks */
-  .work{gap:12px;padding:12px 16px 16px}
-  .bar{gap:8px}
+  .work{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 16px 16px}
+  /* The bar stays put while the page scrolls; density moves into Settings so the page name has room */
+  .bar{gap:8px;position:sticky;top:0;z-index:30;margin:-12px -16px 0;padding:6px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .bar .denwrap{display:none}
+  .ps-row.ps-den{display:grid}
+  .jumpwrap{flex:0 1 auto;min-width:0}
+  #jump{font-weight:500;text-overflow:ellipsis}
+  .prop .aa-select select{font-size:16px}
   .bar-l{flex:1;min-width:0}
   #jump{max-width:100%}
   .bar-r{gap:2px}
-  .pv-in{padding:24px 12px;gap:10px}
+  .preview{grid-template-columns:minmax(0,1fr)}
+  .pv-in{justify-self:stretch;padding:24px 12px;gap:10px}
   .preview{min-height:320px}
   .code{height:180px}
   .code .ln::before{width:32px;padding-right:12px}
@@ -217,6 +224,16 @@ a{color:inherit}
   .sc-space div .muted{grid-column:1/-1}
   .sc-space .sc-bar{max-width:90px}
   .dec div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .nav-link,.rel li a{display:inline-flex;align-items:center;min-height:36px}
+  /* Lab: the subject on top, its panel below it like a sheet, the dock at the thumb */
+  .app.is-lab .preview{min-height:640px}
+  .stage .float,.stage .float-r{left:12px;right:12px;top:auto;bottom:76px;width:auto;max-height:52%;overflow:auto}
+  .stage .obj,.stage .orb{top:23%;left:50%}
+  .stage .obj{--s:150px}
+  .stage .dock{max-width:calc(100% - 24px);bottom:12px}
+  .sc-row{grid-template-columns:minmax(0,1fr)}
+  .app.is-doc .preview{overflow:visible}
+  .cf-art{left:34%;top:52%;width:150px;height:110px}
 }
 </style>
 </head>
@@ -226,7 +243,7 @@ a{color:inherit}
     <a class="brand" href="#/overview">Art UI</a>
     <nav id="nav" aria-label="Components"></nav>
     <div class="foot">
-      <p class="ver">v0.20 · Art's control kit for HTML, React, Paper and Claude.</p>
+      <p class="ver">v0.26 · Controls for HTML and React.</p>
     </div>
   </aside>
   <main class="work">
@@ -257,6 +274,12 @@ a{color:inherit}
         <label><input type="radio" name="psMode" value="system" data-ps="mode"><span>System</span></label>
         <label><input type="radio" name="psMode" value="light" data-ps="mode"><span>Light</span></label>
         <label><input type="radio" name="psMode" value="dark" data-ps="mode"><span>Dark</span></label>
+      </div></div>
+    <div class="ps-row ps-den"><span class="aa-label">Density</span>
+      <div class="aa-seg" role="radiogroup" aria-label="Density" data-fill>
+        <label><input type="radio" name="psDen" value="compact" data-ps="den"><span>Compact</span></label>
+        <label><input type="radio" name="psDen" value="regular" data-ps="den"><span>Regular</span></label>
+        <label><input type="radio" name="psDen" value="roomy" data-ps="den"><span>Roomy</span></label>
       </div></div>
     <div class="ps-row"><span class="aa-label">Theme</span>
       <div class="aa-theme-cards" role="radiogroup" aria-label="Theme" style="grid-template-columns:repeat(4,minmax(0,1fr))">
@@ -402,7 +425,7 @@ add({ id:'changelog', name:'Changelog', group:'Start', doc:true });
 add({ id:'button', name:'Button', group:'Actions', file:'button.html',
   desc:'One action, at five weights and three sizes. Use one primary per view.',
   ctl:[['variant','Variant',['Primary','Outline','Secondary','Ghost','Link','Destructive'],'Primary'],['size','Size',['Small','Default','Large'],'Default'],['icon','Icon',['None','Leading','Trailing'],'None'],['disabled','Disabled','bool',false]],
-  attrs:[['data-variant','primary, secondary, ghost, link, destructive','outline','Leave it off for the outline button.'],['data-size','sm, lg','32px','28px or 36px, whatever the page size.'],['<svg> first or last','element','—','An icon before the label leads, after it trails. That side gets 2px less padding so the icon looks centered.'],['aria-pressed','true, false','—','Makes it a toggle.'],['disabled','boolean','false','']],
+  attrs:[['data-variant','primary, secondary, ghost, link, destructive','outline','Leave it off for the outline button.'],['data-size','sm, lg','32px','28px or 36px, whatever the page size. On touch: 36, 44 and 48px.'],['<svg> first or last','element','—','An icon before the label leads, after it trails. That side gets 2px less padding so the icon looks centered.'],['aria-pressed','true, false','—','Makes it a toggle.'],['disabled','boolean','false','']],
   rel:['icon-button','button-group','split-button'],
   render:v => `<button class="aa-btn"${at('data-variant', V({Primary:'primary',Secondary:'secondary',Ghost:'ghost',Link:'link',Destructive:'destructive'}, v.variant))}${at('data-size', V({Small:'sm',Large:'lg'}, v.size))}${v.disabled?' disabled':''}>${v.icon==='Leading'?svg('download')+'Export':v.icon==='Trailing'?'Continue'+svg('arrow'):'Export'}</button>` });
 add({ id:'icon-button', name:'Icon button', group:'Actions', file:'icon-button.html',
@@ -629,8 +652,8 @@ add({ id:'dialog', name:'Dialog', group:'Overlays', file:'dialog.html',
 const sheetBody = () => `<header class="aa-dialog-head"><h2>Settings</h2><button class="aa-icon-btn" data-variant="ghost" data-aa-close aria-label="Close">${X}</button></header><div class="aa-dialog-body"><div class="aa-sections">${sec('Audio', row('Input', `<div class="aa-select" style="width:100%"><select aria-label="Input"><option>USB interface</option><option>Built-in mic</option></select></div>`, true)+row('Buffer', seg(['64','128','256'],'128','Buffer')))}${sec('Metronome', row('Click', sw('On'))+row('Level', slider('Click level', 60), true))}${sec('Appearance', row('Theme', seg(['Light','Dark'],'Light','Theme')), false)}</div></div><footer class="aa-dialog-foot"><button class="aa-btn" data-aa-close>Cancel</button><button class="aa-btn" data-variant="primary" data-aa-close="save">Done</button></footer>`;
 add({ id:'side-sheet', name:'Side sheet', group:'Overlays', file:'side-sheet.html',
   desc:'Settings that need room. It slides in on a long ease-out and leaves faster.',
-  ctl:[['side','Side',['Right','Left'],'Right']],
-  attrs:[['data-sheet','right, left','—','On dialog.aa-dialog.'],['.aa-sections','wrapper','—','Lines sections up with the header.']],
+  ctl:[['side','Side',['Right','Left','Bottom'],'Right']],
+  attrs:[['data-sheet','right, left, bottom','—','On dialog.aa-dialog. Use bottom for phones.'],['.aa-sections','wrapper','—','Lines sections up with the header.']],
   rel:['dialog','collapse'],
   render:v => `<button class="aa-btn" data-aa-open="pvSheet">Open sheet</button><dialog class="aa-dialog" id="pvSheet" data-sheet="${v.side.toLowerCase()}" aria-label="Settings">${sheetBody()}</dialog>`,
   code:v => `<dialog class="aa-dialog" id="settings" data-sheet="${v.side.toLowerCase()}">${sheetBody()}</dialog>` });
@@ -737,7 +760,7 @@ add({ id:'text', name:'Text', group:'Content', file:'text.html',
   ctl:[['tone','Tone',['Default','Muted','Faint'],'Default']],
   attrs:[['data-role','display, title, heading, body, small, caption, code','body',''],['data-tone','muted, faint','—','Ink 2 or ink 3.']],
   rel:['link','kbd'],
-  render:v => { const t = at('data-tone', V({Muted:'muted',Faint:'faint'}, v.tone)); return `<div style="display:grid;gap:10px;width:min(460px,100%)">${[['display','Groove library'],['title','Practice set'],['heading','Section heading'],['body','Body copy reads at 13px with room to breathe.'],['small','Small text for notes and meta.'],['caption','Caption'],['code','data-aa-style="line"']].map(([r,s]) => `<p class="aa-text" data-role="${r}"${t}>${s}</p>`).join('')}</div>`; } });
+  render:v => { const t = at('data-tone', V({Muted:'muted',Faint:'faint'}, v.tone)); return `<div style="display:grid;gap:10px;width:min(460px,100%)">${[['display','Groove library'],['title','Practice set'],['heading','Section heading'],['body','Body copy reads with room to breathe.'],['small','Small text for notes and meta.'],['caption','Caption'],['code','data-aa-style="line"']].map(([r,s]) => `<p class="aa-text" data-role="${r}"${t}>${s}</p>`).join('')}</div>`; } });
 add({ id:'link', name:'Link', group:'Content', file:'link.html',
   desc:'Inline text that goes somewhere. The underline darkens on hover.',
   ctl:[],
@@ -832,10 +855,10 @@ add({ id:'p-inspector', name:'Inspector', group:'Patterns', file:'inspector.html
   ctl:[],
   attrs:[],
   rel:['tabs','collapse','button-group'],
-  render:() => P(`<div class="aa-panel" data-sections data-aa-density="compact" style="width:280px"><div style="padding:8px 12px 0"><div class="aa-tabs" role="tablist" aria-label="Inspector"><button role="tab" aria-selected="true" id="it0">Design</button><button role="tab" aria-selected="false" id="it1" tabindex="-1">Motion</button></div></div>
+  render:() => P(`<div class="aa-panel" data-sections data-aa-density="compact"><div style="padding:8px 12px 0"><div class="aa-tabs" role="tablist" aria-label="Inspector"><button role="tab" aria-selected="true" id="it0">Design</button><button role="tab" aria-selected="false" id="it1" tabindex="-1">Motion</button></div></div>
     ${sec('Layout', row('Direction', seg(['Row','Column'],'Row','Direction'))+row('Gap', steps('Gap',['0','XS','S','M','L'],'S'), true)+row('Align', GR(IB('','list','Start','aria-pressed="true"')+IB('','boxes','Center','aria-pressed="false"')+IB('','layers','End','aria-pressed="false"'),'data-single aria-label="Align"')))}
     ${sec('Fill', row('Color', GR(`<label class="aa-color-chip" style="--c:#1a1a1a"><input type="color" value="#1a1a1a" aria-label="Fill"></label><div class="aa-field" style="flex:1"><input class="aa-input" data-mono value="1A1A1A" aria-label="Hex"></div><div class="aa-field" style="width:56px"><input class="aa-input" value="100%" aria-label="Opacity"></div>`,'style="width:100%"'), true), true, ga('plus','Add fill'))}
-    ${sec('Effects', chk('Shadow','checked')+chk('Blur'), false, ga('plus','Add effect'))}</div>`, 280) });
+    ${sec('Effects', chk('Shadow','checked')+chk('Blur'), false, ga('plus','Add effect'))}</div>`, 340) });
 add({ id:'p-canvas', name:'Canvas editor', group:'Patterns', file:'canvas.html', wide:true,
   desc:'A tool rail on the left, a floating panel on the right, zoom in the corner.',
   ctl:[['panel','Panel','bool',true]],
@@ -850,7 +873,7 @@ add({ id:'p-list', name:'Item list', group:'Patterns', file:'item-list.html', wi
   ctl:[['picked','Rows picked','bool',true]],
   attrs:[],
   rel:['list-rows','chips','toolbar'],
-  render:v => P(`<div style="display:grid;gap:12px">
+  render:v => P(`<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:12px">
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div class="aa-field" style="flex:1;min-width:200px">${svg('search')}<input class="aa-input" placeholder="Search takes" aria-label="Search takes"></div>${seg(['All','Drafts','Live'],'All','Filter')}</div>
     ${v.picked?`<div class="bulk">${TB(`<span class="aa-toolbar-text">2 picked</span>${SEP}${lb('copy','Duplicate')}${lb('share','Share')}${lb('trash','Delete')}<span class="aa-spacer"></span>${gh('x','Clear selection')}`, 'data-contained')}</div>`:''}
     <ul class="aa-rows">${[['Funk 01','96 BPM · 4 bars · today','<span class="aa-tag">Draft</span>',v.picked],['Half-time shuffle','70 BPM · 8 bars · Monday','<span class="aa-tag" data-dot="live">Live</span>',v.picked],['Ghost notes','110 BPM · 2 bars · Dec 12','',false],['Linear fill','128 BPM · 1 bar · Dec 9','<span class="aa-tag" data-dot="busy">Rendering</span>',false]].map(([t,m,g,s]) => `<li${s?' aria-selected="true"':''}>${chk('',s?'checked':'','','aria-label="Select"')}<span class="aa-rows-main"><b>${t}</b><small>${m}</small></span>${g}${ib('more','More','data-variant="ghost"')}</li>`).join('')}</ul></div>`, 600) });
@@ -914,11 +937,11 @@ add({ id:'reorder', name:'Drag to reorder', group:'Layout', file:'reorder.html',
   rel:['list-rows','panel'],
   render:() => `<ul class="aa-rows" data-aa-sortable style="width:min(420px,100%)">${[['Kick','Close mic'],['Snare','Top and bottom'],['Hi-hat','Room'],['Overheads','Stereo pair']].map(([t,m]) => `<li><button class="aa-drag" aria-label="Move ${t}">${svg('grip')}</button><span class="aa-rows-main"><b>${t}</b><small>${m}</small></span>${ib('more','More','data-variant="ghost" data-size="sm"')}</li>`).join('')}</ul>` });
 add({ id:'context-menu', name:'Context menu', group:'Overlays', file:'context-menu.html',
-  desc:'The menu that opens on right-click, at the pointer. Shift+F10 opens it from the keyboard.',
+  desc:'The menu that opens on right-click, or when you hold a finger down. Shift+F10 opens it from the keyboard.',
   ctl:[],
   attrs:[['data-aa-context','menu id','—','On the area that takes the right-click.'],['.aa-menu[data-context]','menu','hidden','Same items as the menu button. Fires aa-command.']],
   rel:['menu','command-palette'],
-  render:() => `<div class="cm-area" data-aa-context="cm1" tabindex="0">Right-click the clip</div><div class="aa-menu" id="cm1" role="menu" data-context hidden><button role="menuitem">${svg('copy')}Duplicate<kbd>⌘D</kbd></button><button role="menuitem">${svg('scissors')}Split at playhead<kbd>S</kbd></button><button role="menuitem">${svg('edit')}Rename</button><hr><button role="menuitem" data-danger>${svg('trash')}Delete<kbd>⌫</kbd></button></div>` });
+  render:() => `<div class="cm-area" data-aa-context="cm1" tabindex="0">Right-click or hold the clip</div><div class="aa-menu" id="cm1" role="menu" data-context hidden><button role="menuitem">${svg('copy')}Duplicate<kbd>⌘D</kbd></button><button role="menuitem">${svg('scissors')}Split at playhead<kbd>S</kbd></button><button role="menuitem">${svg('edit')}Rename</button><hr><button role="menuitem" data-danger>${svg('trash')}Delete<kbd>⌫</kbd></button></div>` });
 add({ id:'alert', name:'Alert', group:'Feedback', file:'alert.html',
   desc:'A message that stays on the page until it no longer applies. Toasts come and go; alerts stay.',
   ctl:[['tone','Tone',['Neutral','Info','Success','Warning','Danger'],'Warning'],['action','Action','bool',true],['inline','Inline','bool',false]],
@@ -951,9 +974,11 @@ const rules = [
   ['Slider', ['Show the current value next to the track, in tabular numbers.', 'Fill the track with the accent from the start to the thumb.', 'Use a stepper or field when the exact number matters more than the feel.']],
   ['Panel and rows', ['Put the label left and the control right, 38 percent label column.', 'Group rows under a section title; split sections with a divider.', 'Let a slider or select stretch to the row\'s end; everything else sizes to fit.']],
   ['Writing', ['Label a button with what it does: "Export", not "OK".', 'Use sentence case and no end period in labels.', 'Put units after the number: 96 BPM, 2 bars.', 'Say what to do in an error: "Trim it and try again", not "Invalid file".', 'Name the action in an aria-label, not the icon: "Delete take", not "Trash".', 'Keep helper text to one line under the field.']],
+  ['Phones', ['Leave the density alone: touch screens get 44px controls on their own. Use compact only for dense editor panels.', 'Turn a side sheet into a bottom sheet: data-sheet="bottom".', 'Keep every action reachable without hover. Tooltips don\'t show on touch.', 'Let a long toolbar scroll sideways, or move the extra tools into a menu.']],
   ['Every control', ['Build from tokens only. Don\'t hard-code a color.', 'Keep the focus ring. Don\'t remove outlines.', 'Use sentence case. No uppercase, no letter-spacing.']]
 ];
 const log = [
+  ['v0.26 · Dec 24, 2026', 'Phones. Touch screens get real touch sizes: compact 36, regular 44, roomy 48px, with bigger icons, text, switches, checkboxes, swatches, slider and fader thumbs. Toolbars and tabs scroll sideways instead of running off the page, menus and popovers stay on screen, toasts span the width, and a new bottom sheet (data-sheet="bottom") rises from the thumb. Hover styles and tooltips no longer stick after a tap, and a long press opens a context menu. Desktop sizes are unchanged.'],
   ['v0.25 · Dec 20, 2026', 'Icons are Lucide now, the friendlier line icons Ritmo used before, with one line thickness for everything (--aa-icon-stroke, 1.75). Markup: <i data-icon="settings">, drawn by icons.js; icons.css is no longer needed. Tooltips use data-aa-tip, so an app with its own data-tip tooltips never shows two.'],
   ['v0.24 · Dec 19, 2026', 'Icons are back to Regular by default, and drawn as SVG (icons.js), crisper than the icon font on every screen. Button groups get their colors on their own. data-aa-tips="off" turns off the kit tooltips for apps with their own; React IconButton no longer adds a native title tooltip.'],
   ['v0.23 · Dec 19, 2026', 'Icons are Bold by default, a 1.5px line at 16px. One setting changes the weight: data-aa-icon-weight on the page or any part of it (Regular, Light or Bold). The Icons page has a weight switch.'],
@@ -1123,11 +1148,11 @@ const docs = {
     <h2>Accents</h2><p class="tok-note">Mono follows primary content. The rest are set per project with data-aa-accent.</p>
     <div class="tok-accs">${ACCS.map(([k,l]) => `<div class="tok-acc" data-aa-accent="${k}" data-aa-palette="${G.palette}"><span class="tok-dot"></span><b>${l}</b><span class="hx" data-acc-m="0"></span><span class="hx" data-acc-m="1"></span><span class="tok-try"><button class="aa-btn" data-variant="primary" data-size="sm">Save</button><label class="aa-switch" aria-label="${l} switch"><input type="checkbox" role="switch" checked><span class="aa-switch-track"></span></label></span></div>`).join('')}</div>`,
   scales: () => `<h1>Size and space</h1><p class="lede">Three control heights, a 4px spacing step, three radii. Everything else is built from these. Shadows have their own page.</p>
-    <h2>Density</h2><p class="tok-note">Set data-aa-density on a page or panel. The names are the tokens; the sizes live here.</p><div class="sc-row">${[['compact','28','Dense editors and toolbars.'],['regular','32','Everything else. Steps up to 36 on touch screens.'],['roomy','36','Touch screens and forms.']].map(([d,h,u]) => `<div class="sc-cell" data-aa-density="${d}"><div class="sc-demo"><button class="aa-btn">Export</button>${stepper('Beats',4)}<div class="aa-seg" role="radiogroup" aria-label="Feel"><label><input type="radio" name="sc${d}" checked><span>Straight</span></label><label><input type="radio" name="sc${d}"><span>Triplets</span></label></div></div><b>${d[0].toUpperCase()+d.slice(1)} · ${h}px</b><p>${u}</p></div>`).join('')}</div>
+    <h2>Density</h2><p class="tok-note">Set data-aa-density on a page or panel. The names are the tokens; the sizes live here. On a touch screen every size steps up on its own, so controls are easy to hit; you don't set anything.</p><div class="sc-row">${[['compact','28 · 36 on touch','Dense editors and toolbars.'],['regular','32 · 44 on touch','Everything else.'],['roomy','36 · 48 on touch','Forms and big, calm pages.']].map(([d,h,u]) => `<div class="sc-cell" data-aa-density="${d}"><div class="sc-demo"><button class="aa-btn">Export</button>${stepper('Beats',4)}<div class="aa-seg" role="radiogroup" aria-label="Feel"><label><input type="radio" name="sc${d}" checked><span>Straight</span></label><label><input type="radio" name="sc${d}"><span>Triplets</span></label></div></div><b>${d[0].toUpperCase()+d.slice(1)} · ${h}</b><p>${u}</p></div>`).join('')}</div>
     <h2>Radius</h2><div class="sc-row">${[['sm','6px','Inner tiles, tags.'],['md','8px','Controls.'],['lg','12px','Panels and cards.'],['full','999px','Round chrome, switches.']].map(([k,v,u]) => `<div class="sc-cell"><span class="sc-box" style="border-radius:var(--aa-radius-${k})"></span><b>${v}</b><p>${u}</p></div>`).join('')}</div>
     <div class="sc-nest"><div class="sc-tray"><span class="sc-tile">6</span></div><p><b>8 outside, 2 inset, 6 inside.</b> Trays, segmented controls and steppers all nest this way.</p></div>
     <h2>Spacing</h2><div class="sc-space">${[[1,4,'Inside a control: icon to label.'],[2,8,'Between controls in a row.'],[3,12,'Inside a panel.'],[4,16,'Page gutter on phones.'],[5,24,'Between sections.'],[6,32,'Page gutter on desktop.'],[7,48,'Between page blocks.']].map(([k,v,u]) => `<div><code>space-${k}</code><span class="sc-bar" style="width:${v * 3}px"></span><b>${v}</b><span class="muted">${u}</span></div>`).join('')}</div>
-    <h2>Type</h2><div class="sc-type">${[['display','Display'],['title','Title'],['heading','Heading'],['body','Body copy at 13px'],['small','Small, 12px'],['caption','Caption']].map(([r,t]) => `<div><p class="aa-text" data-role="${r}">${t}</p><code>${r}</code></div>`).join('')}</div>
+    <h2>Type</h2><div class="sc-type">${[['display','Display'],['title','Title'],['heading','Heading'],['body','Body copy, 13px (16 on touch)'],['small','Small, 12px (13 on touch)'],['caption','Caption']].map(([r,t]) => `<div><p class="aa-text" data-role="${r}">${t}</p><code>${r}</code></div>`).join('')}</div>
     <h2>Focus</h2><p class="tok-note">One ring for every control: the accent, outside the edge, only for keyboard focus.</p><table class="attrs"><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody>${[['focus-width','2px','Ring thickness.'],['focus-offset','2px','Gap between the control and the ring.'],['focus-color','accent','Not set by default. Set it to change the ring color for a page.']].map(([k,v,u]) => `<tr><td><code>--aa-${k}</code></td><td>${v}</td><td>${u}</td></tr>`).join('')}</tbody></table>
     <h2>Motion</h2><table class="attrs"><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody>${[['motion-fast','120ms','Hover, press, check.'],['motion-base','180ms','Moves and fades.'],['sheet','320ms in, 200ms out','Sheets and dialogs.'],['motion-ease','cubic-bezier(.2,0,0,1)','Every transition.']].map(r => `<tr>${r.map((x,i) => `<td>${i ? x : `<code>${x}</code>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
   shadow: () => `<h1>Shadow</h1><p class="lede">Five levels and one light, straight above. B · Line keeps controls on the page flat, so a shadow always means this sits above.</p>
@@ -1139,7 +1164,7 @@ const docs = {
 .dialog { box-shadow: var(--aa-shadow-overlay); }
 .aa-pad { box-shadow: var(--aa-shadow-ledge); }  /* sinks to none on press */</pre>`,
   decisions: () => `<h1>Decisions</h1><p class="lede">The calls behind the tokens, with the reason for each. Change a token only if its reason no longer holds.</p>${DECISIONS.map(([g, list]) => `<h2>${g}</h2><dl class="dec">${list.map(([r, w]) => `<div><dt>${r}</dt><dd>${w}</dd></div>`).join('')}</dl>`).join('')}`,
-  changelog: () => `<h1>Changelog</h1><div class="doc-log">${log.map(([v, d]) => `<div><b>${v}</b><p>${d}</p></div>`).join('')}</div>`
+  changelog: () => `<h1>Changelog</h1><div class="doc-log">${log.map(([v, d]) => `<div><b>${v}</b><p>${esc(d)}</p></div>`).join('')}</div>`
 };
 
 /* ---------- App ---------- */
@@ -1206,7 +1231,7 @@ function show(rerenderInfo = true) {
   document.title = `${c.name} · Art UI`;
   nav.querySelectorAll('a[aria-current]').forEach(a => a.removeAttribute('aria-current'));
   const na = nav.querySelector(`a[data-id="${c.id}"]`); if (na) { na.setAttribute('aria-current', 'page'); na.scrollIntoView?.({ block: 'nearest' }); }
-  $('#jump').value = c.id;
+  $('#jump').value = c.id; if (window.AA) requestAnimationFrame(() => AA.init());
   $('#prev').href = `#/${C[(i - 1 + C.length) % C.length].id}`; $('#next').href = `#/${C[(i + 1) % C.length].id}`;
   app.classList.toggle('is-doc', !!c.doc); app.classList.toggle('is-lab', !!c.lab);
   if (c.doc) { pv.innerHTML = `<article class="doc">${docs[c.id]()}</article>`; pv.scrollTop = 0; if (c.id === 'tokens') fillTokens(); if (c.id === 'shadow') fillShadows(); return; }
@@ -1245,10 +1270,10 @@ function fillTokens() {
 info.addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; const c = cur(); vals(c)[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; show(false); });
 window.addEventListener('hashchange', () => show());
 $('#jump').addEventListener('change', e => { location.hash = '#/' + e.target.value; });
-$('#pageSettings').addEventListener('change', e => { const k = e.target.dataset.ps; if (!k) return; G[k] = e.target.value; save(); applyTheme(); if (['theme','tokens'].includes(cur().id)) show(false); });
+$('#pageSettings').addEventListener('change', e => { const k = e.target.dataset.ps; if (!k) return; G[k] = e.target.value; save(); applyTheme(); if (k === 'den') $('#den').value = G.den; if (k === 'den' || ['theme','tokens'].includes(cur().id)) show(false); });
 sysDark.addEventListener?.('change', () => { if (G.mode === 'system') { applyTheme(); if (cur().id === 'theme') show(false); } });
 $('#den').value = G.den;
-$('#den').addEventListener('change', e => { G.den = e.target.value; save(); show(false); });
+$('#den').addEventListener('change', e => { G.den = e.target.value; save(); applyTheme(); show(false); });
 document.addEventListener('keydown', e => {
   if (e.target !== document.body || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowRight' || e.key === ']') { location.hash = $('#next').getAttribute('href'); e.preventDefault(); }

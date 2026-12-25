@@ -9,9 +9,9 @@ Open `index.html` in a browser to see every component (this is the demo and docs
 Load it by link, pinned to a version. To update, change the version.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.25.0/aa-controls.css">
-<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.25.0/icons.js" defer></script>   <!-- draws the icons -->
-<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.25.0/aa.js" defer></script>   <!-- only for sliders, knobs, menus, dialogs, toasts and the like -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.26.0/aa-controls.css">
+<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.26.0/icons.js" defer></script>   <!-- draws the icons -->
+<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.26.0/aa.js" defer></script>   <!-- only for sliders, knobs, menus, dialogs, toasts and the like -->
 <html data-aa-theme="light" data-aa-palette="neutral" data-aa-accent="blue">
 ```
 
@@ -42,6 +42,10 @@ Icons come from [Lucide](https://lucide.dev) (ISC), drawn by `icons.js`. One lin
 ```
 
 In React: `<Icon name="settings" />`, `<Icon name="play" fill />`. Inside controls, icons take the control's size; on their own, `aa-icon` (with `data-size="sm|lg"`) sets it.
+
+## Phones
+
+Nothing to set. On a touch screen every density steps up: compact 36px, regular 44px, roomy 48px. The page needs `<meta name="viewport" content="width=device-width, initial-scale=1">`. Use `data-sheet="bottom"` on a dialog for a bottom sheet.
 
 ## Tooltips
 
