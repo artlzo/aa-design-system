@@ -130,7 +130,6 @@ a{color:inherit}
 .doc-pre{margin:0;padding:16px 20px;border-radius:12px;background:var(--code);font:12.5px/1.7 var(--mono);overflow:auto}
 .doc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin-top:32px}
 .doc-copy{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
-.doc .gr-h{margin:32px 0 8px;font-size:var(--aa-font-size-md);font-weight:var(--aa-font-weight-medium)}.gr{list-style:none;margin:0;padding:0}.gr li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 24px;padding:12px 0;border-top:1px solid var(--aa-border-subtle);font-size:var(--aa-font-size-md)}.gr b{font-weight:var(--aa-font-weight-regular)}.gr li>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;align-content:start;gap:4px 8px}.gr-ex{display:grid;gap:4px}.gr-ex span{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:baseline}.gr-ex small{font-size:var(--aa-font-size-sm);color:var(--aa-content-secondary)}.gr-ex code{overflow-wrap:anywhere}
 .doc-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
 .doc-rules ul{margin:0;padding-left:18px;color:var(--ink2);display:grid;gap:4px;font-size:14px}
 .doc-log{display:grid}
@@ -189,7 +188,7 @@ a{color:inherit}
   .work{height:auto;min-height:70vh;padding:16px}
   .preview{min-height:360px}
   .info{padding:20px 16px 40px}
-  .doc-cards,.doc-rules,.gr li{grid-template-columns:minmax(0,1fr)}
+  .doc-cards,.doc-rules{grid-template-columns:minmax(0,1fr)}
   .doc-list li,.doc-log>div{grid-template-columns:minmax(0,1fr);gap:4px}
   .stage .wavebox{right:14px;top:8%;height:18%}
   .stage .word{max-width:none;top:16%;font-size:min(var(--fs,96px),72px)}
@@ -241,6 +240,7 @@ a{color:inherit}
   .cf-art{left:34%;top:52%;width:150px;height:110px}
 }
 </style>
+<link rel="stylesheet" href="guardrails/examples.css">
 </head>
 <body>
 <div class="app">
@@ -318,6 +318,7 @@ a{color:inherit}
 <script src="aa.js"></script>
 <script src="icons.js"></script>
 <script src="guardrails/rules.js"></script>
+<script src="guardrails/examples.js"></script>
 <script>
 {
 const I = {
@@ -1168,12 +1169,14 @@ const docs = {
     <div class="doc-cards">${[['Plain HTML','Link or paste aa-controls.css. Add music.css or extras.css when the page needs them, and aa.js for anything that drags or opens.'],['React','Import the same CSS once, then use react/index.jsx. The wrappers only map props to attributes.'],['Claude','Add claude/SKILL.md as a skill. Every artifact then uses the kit instead of inventing controls.'],['Paper','Make variables from tokens.json, light and dark as modes.']].map(([t,d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
     <h2>Files</h2><div class="doc-copy">${['aa-controls.css','music.css','extras.css','aa.js','tokens.json','react/index.jsx','claude/SKILL.md'].map(f => `<button class="aa-btn" data-copy="${f}">${svg('copy')}${f}</button>`).join('')}</div>`,
   rules: () => `<h1>Rules</h1><p class="lede">Direct, per control.</p><div class="doc-rules">${rules.map(([t, l]) => `<div><h3>${t}</h3><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`,
-  guardrails: () => { const R = window.AA_GUARDRAILS || [], must = R.filter(r => r.level === 'must').length; return `<h1>Guardrails</h1><p class="lede">${R.length} rules, checked automatically each time Claude edits a page. Claude sees what broke a rule and fixes it before you look.</p>
-    <h2>Turn it on</h2><p class="tok-note">Do this once per project. Copy the prompt and paste it to Claude Code in that project.</p>
-    <button class="aa-btn" data-variant="primary" data-copy-prompt>${svg('copy')}Copy prompt</button>
-    <h2>The rules</h2><p class="tok-note">${must} must be fixed. The other ${R.length - must} are notes: advice that never blocks.</p>
-    ${[...new Set(R.map(r => r.group))].map(g => `<h3 class="gr-h">${g}</h3><ul class="gr">${R.filter(r => r.group === g).map(r => `<li><div><b>${esc(r.title)}</b>${r.level === 'should' ? '<span class="aa-tag">Note</span>' : ''}</div><div class="gr-ex"><span><small>Instead of</small><code>${esc(r.bad)}</code></span><span><small>Use</small><code>${esc(r.good)}</code></span></div></li>`).join('')}</ul>`).join('')}
-    <h2>When a rule is wrong for you</h2><p class="tok-note">Tell Claude, for example "allow this color, it's album art" or "turn the spacing rule off in this project". It allows one line, one file or the whole project.</p>
+  guardrails: () => { const { rules: R, groups: Gs } = window.AA_GUARDRAILS, E = window.AA_EXAMPLES, slug = g => 'g-' + g.toLowerCase().replace(/\W+/g, '-');
+    const pic = (html, ok, cap) => `<figure${ok ? ' data-ok' : ''}><div class="gx" inert>${html}</div><figcaption><i data-icon="${ok ? 'check' : 'x'}" class="aa-icon" data-size="sm" aria-hidden="true"></i><span><b>${ok ? 'Do' : 'Don\'t'}</b>${cap ? `<br>${cap}` : ''}</span></figcaption></figure>`;
+    return `<h1>Guardrails</h1><p class="lede">${R.length} rules, checked automatically each time Claude edits a page. Claude fixes what breaks one before you look.</p>
+    <button class="aa-btn" data-variant="primary" data-copy-prompt>${svg('copy')}Copy prompt</button><p class="tok-note" style="margin:12px 0 0">Paste it to Claude Code in a project, once, to turn the rules on there.</p>
+    <nav class="gr-jump" aria-label="Rule groups">${Object.entries(Gs).map(([g, [ic]]) => `<button class="aa-btn" data-gr="${slug(g)}"><i data-icon="${ic}" aria-hidden="true"></i>${g}</button>`).join('')}</nav>
+    ${Object.entries(Gs).map(([g, [ic, line]]) => `<section><header class="gr-head" id="${slug(g)}"><span><i data-icon="${ic}" class="aa-icon" data-size="lg" aria-hidden="true"></i></span><div><h2>${g}</h2><p>${line}</p></div></header>
+      <ul class="gr">${R.filter(r => r.group === g).map(r => { const [bad, good, no = '', yes = ''] = E[r.id]; return `<li><h3>${esc(r.title)}${r.level === 'should' ? '<span class="aa-tag">Advice</span>' : ''}</h3><p class="gr-why">${esc(r.why)}</p><div class="gr-pair">${pic(bad, false, no)}${pic(good, true, yes)}</div></li>`; }).join('')}</ul></section>`).join('')}
+    <h2>When a rule is wrong for you</h2><p class="tok-note">Tell Claude, for example "allow this color, it's album art" or "turn the spacing rule off in this project". Rules marked Advice never block.</p>
     <p class="tok-note">The idea comes from <a class="aa-link" href="https://www.fluidfunctionalism.com/docs/guardrails" target="_blank" rel="noopener">Fluid Functionalism</a>.</p>`; },
   tokens: () => `<h1>Color</h1><p class="lede">Colors are named by job: surface for what sits behind, content for what sits on top, border for edges. Ask for a job and the palette and appearance decide the hex.</p>
     <h2>Palettes</h2><p class="tok-note">Each palette carries a light and a dark value for every role. Swatches run from the page surface to primary content.</p>
@@ -1336,6 +1339,7 @@ const GUARD_PROMPT = `Turn on the aa-controls guardrails in this project.
 If aa-controls is installed with npm, update it (npm install github:artlzo/aa-design-system), then run: npx aa-check init
 If this is a plain HTML project, run: curl -fsSLO https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.31.0/aa-check.mjs && node aa-check.mjs init && rm aa-check.mjs
 Then run the checker on the whole project and tell me in a few lines what it found. Don't fix old code yet.`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-gr]'); if (b) document.getElementById(b.dataset.gr).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 document.addEventListener('click', async e => {
   if (!e.target.closest('[data-copy-prompt]')) return;
   try { await navigator.clipboard.writeText(GUARD_PROMPT); AA.toast('Prompt copied'); } catch { AA.toast('Copy didn\'t work here'); }

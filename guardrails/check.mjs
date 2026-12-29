@@ -388,7 +388,7 @@ function init() {
 function main(args) {
   if (args[0] === 'init') return init();
   if (args.includes('--hook')) return runHook();
-  if (args.includes('--list')) { for (const r of rules) console.log(`${r.level === 'must' ? 'fix ' : 'note'}  ${r.id.padEnd(16)} ${r.title}`); return 0; }
+  if (args.includes('--list')) { for (const r of rules) console.log(`${r.level === 'must' ? 'fix ' : 'note'}  ${r.id.padEnd(16)} ${r.title}. Not ${r.bad} but ${r.good}`); return 0; }
   const changed = args.includes('--changed'), paths = args.filter(a => !a.startsWith('--'));
   const cfg = config('.'), files = [];
   for (const p of paths.length ? paths : ['.']) {

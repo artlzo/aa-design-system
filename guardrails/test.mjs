@@ -43,6 +43,10 @@ for (const r of rules) {
   assert.deepEqual([...new Set(ids(bad, file))], [r.id], `${r.id} should catch: ${bad}`);
   assert.deepEqual(ids(good, file), [], `${r.id} should allow: ${good}`);
 }
+// Every rule has a pair of pictures on the docs page.
+globalThis.window = {};
+new Function(readFileSync(new URL('./examples.js', import.meta.url), 'utf8'))();
+assert.deepEqual(Object.keys(window.AA_EXAMPLES).sort(), rules.map(r => r.id).sort());
 // The markup we tell Claude to write has to pass its own check.
 const skill = readFileSync(new URL('../claude/SKILL.md', import.meta.url), 'utf8');
 for (const [, html] of skill.matchAll(/```html\n([\s\S]*?)```/g)) assert.deepEqual(check(html, 'skill.html'), []);
