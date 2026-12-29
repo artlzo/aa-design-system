@@ -42,6 +42,7 @@
   --aa-motion-press: 60ms;
   --aa-motion-fast: 120ms;
   --aa-motion-base: 180ms;
+  --aa-motion-slide: 220ms;
   --aa-motion-ease: cubic-bezier(.2,0,0,1);
   --aa-press-scale: .97;
   --aa-press-scale-sm: .92;
@@ -50,6 +51,7 @@
   --aa-focus-offset: 2px;
   --aa-shadow-ledge: 0 var(--aa-press-depth) 0 light-dark(rgb(0 0 0 / .1), rgb(0 0 0 / .5));
   --aa-shadow-raise: 0 1px 2px light-dark(rgb(0 0 0 / .06), rgb(0 0 0 / .45)), 0 0 0 .5px light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .06));
+  --aa-shadow-tile: 0 1px 2px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .5)), 0 0 0 .5px light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .06));
   --aa-shadow-knob: 0 1px 3px light-dark(rgb(0 0 0 / .2), rgb(0 0 0 / .55)), 0 0 0 .5px light-dark(rgb(0 0 0 / .06), rgb(0 0 0 / .3));
   --aa-shadow-float: 0 1px 2px light-dark(rgb(0 0 0 / .05), rgb(0 0 0 / .35)), 0 8px 20px -8px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .55));
   --aa-shadow-overlay: 0 1px 2px light-dark(rgb(0 0 0 / .05), rgb(0 0 0 / .35)), 0 14px 36px -12px light-dark(rgb(0 0 0 / .22), rgb(0 0 0 / .65));
@@ -250,6 +252,7 @@
   --aa-scrim: rgb(0 0 0 / .32);
   --aa-shadow-ledge: 0 var(--aa-press-depth) 0 rgb(0 0 0 / .1);
   --aa-shadow-raise: 0 1px 2px rgb(0 0 0 / .06), 0 0 0 .5px rgb(0 0 0 / .06);
+  --aa-shadow-tile: 0 1px 2px rgb(0 0 0 / .14), 0 0 0 .5px rgb(0 0 0 / .06);
   --aa-shadow-knob: 0 1px 3px rgb(0 0 0 / .2), 0 0 0 .5px rgb(0 0 0 / .06);
   --aa-shadow-float: 0 1px 2px rgb(0 0 0 / .05), 0 8px 20px -8px rgb(0 0 0 / .16);
   --aa-shadow-overlay: 0 1px 2px rgb(0 0 0 / .05), 0 14px 36px -12px rgb(0 0 0 / .22);
@@ -288,6 +291,7 @@
   --aa-scrim: rgb(0 0 0 / .56);
   --aa-shadow-ledge: 0 var(--aa-press-depth) 0 rgb(0 0 0 / .5);
   --aa-shadow-raise: 0 1px 2px rgb(0 0 0 / .45), 0 0 0 .5px rgb(255 255 255 / .06);
+  --aa-shadow-tile: 0 1px 2px rgb(0 0 0 / .5), 0 0 0 .5px rgb(255 255 255 / .06);
   --aa-shadow-knob: 0 1px 3px rgb(0 0 0 / .55), 0 0 0 .5px rgb(0 0 0 / .3);
   --aa-shadow-float: 0 1px 2px rgb(0 0 0 / .35), 0 8px 20px -8px rgb(0 0 0 / .55);
   --aa-shadow-overlay: 0 1px 2px rgb(0 0 0 / .35), 0 14px 36px -12px rgb(0 0 0 / .65);

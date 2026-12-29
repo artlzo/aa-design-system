@@ -13,14 +13,16 @@
 /* ---------- Direction ----------
    Declared on each control, not the container, so a data-aa-accent set anywhere above still reaches it.
    Use one data-aa-style per page or panel; don't nest two different ones. */
-/* B · Line is the default: hairline controls on white. Trays get a hairline edge, the selected item a quiet fill. */
+/* B · Line is the default: hairline controls on white. Segmented controls and tray groups are the exception: a gray tray with the pick on a raised tile. */
 :where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu, .aa-group),
 [data-aa-style="line"] :where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu, .aa-group), [data-aa-style="line"]:where(.aa-btn, .aa-icon-btn, .aa-toolbar, .aa-seg, .aa-chip, .aa-switch, .aa-field, .aa-select, .aa-stepper, .aa-slider, .aa-panel, .aa-menu, .aa-group) {
   --c-bg: var(--aa-surface-raised); --c-border: var(--aa-border-primary);
   --c-hover: var(--aa-surface-secondary); --c-press: var(--aa-surface-secondary-hover);
   --c-field: var(--aa-surface-raised); --c-field-border: var(--aa-border-primary);
-  --c-track: var(--aa-surface-raised); --c-track-border: var(--aa-border-primary);
-  --c-sel: var(--aa-surface-secondary-hover); --c-sel-ink: var(--aa-content-primary); --c-sel-shadow: none;
+  --c-track: var(--aa-surface-secondary-hover); --c-track-border: transparent;
+  --c-sel: light-dark(var(--aa-surface-raised), color-mix(in srgb, var(--aa-surface-tertiary) 92%, var(--aa-content-primary))); --c-sel-ink: var(--aa-content-primary); --c-sel-shadow: var(--aa-shadow-tile);
+  --c-bar: var(--aa-surface-raised); --c-bar-border: var(--aa-border-primary);
+  --c-bar-sel: var(--aa-surface-secondary-hover); --c-bar-sel-ink: var(--aa-content-primary);
   --c-pressed: var(--aa-surface-accent-soft); --c-pressed-ink: var(--aa-accent);
   --c-on: var(--aa-accent); --c-thumb: var(--aa-knob); --c-value: var(--aa-accent);
 }
@@ -31,6 +33,7 @@
   --c-field: var(--aa-surface-secondary); --c-field-border: transparent;
   --c-track: var(--aa-surface-secondary); --c-track-border: transparent;
   --c-sel: var(--aa-surface-tertiary); --c-sel-ink: var(--aa-content-primary); --c-sel-shadow: none;
+  --c-bar: var(--c-track); --c-bar-border: transparent; --c-bar-sel: var(--c-sel); --c-bar-sel-ink: var(--c-sel-ink);
   --c-pressed: var(--aa-surface-tertiary); --c-pressed-ink: var(--aa-content-primary);
   --c-on: var(--aa-accent); --c-thumb: var(--aa-knob); --c-value: var(--aa-accent);
 }
@@ -41,9 +44,15 @@
   --c-field: var(--aa-surface-raised); --c-field-border: var(--aa-border-primary);
   --c-track: var(--aa-surface-raised); --c-track-border: var(--aa-border-primary);
   --c-sel: var(--aa-content-primary); --c-sel-ink: var(--aa-content-inverse); --c-sel-shadow: none;
+  --c-bar: var(--c-track); --c-bar-border: var(--c-track-border); --c-bar-sel: var(--c-sel); --c-bar-sel-ink: var(--c-sel-ink);
   --c-pressed: var(--aa-content-primary); --c-pressed-ink: var(--aa-content-inverse);
   --c-on: var(--aa-content-primary); --c-thumb: var(--aa-surface-raised); --c-value: var(--aa-accent);
 }
+
+/* Labels on a tray sit a touch darker than secondary text, to stay easy to read (4.5:1) on the gray. */
+:where(.aa-seg, .aa-group) { --c-tray-ink: color-mix(in srgb, var(--aa-content-secondary) 88%, var(--aa-content-primary)); }
+/* The Contrast palette keeps an edge on every tray */
+[data-aa-palette="contrast"] :is(.aa-seg, .aa-group) { --c-track-border: var(--aa-border-primary); }
 
 /* ---------- Shared base ---------- */
 .aa-btn, .aa-icon-btn, .aa-seg label, .aa-chip, .aa-input, .aa-select select, .aa-stepper {
@@ -131,11 +140,11 @@
 .aa-group.aa-group[data-gap] > * { border-radius: 3px; }
 /* Tray: the segmented look for actions. Buttons sit on the track; a pressed one lifts onto the tile.
    Same 2px inset and outer height as .aa-seg. */
-.aa-group[data-variant="tray"] { gap: 2px; padding: 2px; height: var(--aa-h); align-items: center; border: 1px solid var(--c-track-border); border-radius: var(--aa-r); background: var(--c-track); }
+.aa-group[data-variant="tray"] { box-sizing: border-box; gap: 2px; padding: 2px; height: var(--aa-h); align-items: center; border: 1px solid var(--c-track-border); border-radius: var(--aa-r); background: var(--c-track); }
 .aa-group.aa-group[data-variant="tray"] > * { margin: 0; border-radius: calc(var(--aa-r) - 2px); }
-.aa-group[data-variant="tray"] > :is(.aa-btn, .aa-icon-btn) { height: calc(var(--aa-h) - 6px); border-color: transparent; background: transparent; color: var(--aa-content-secondary); padding: 0 calc(var(--aa-pad) - 2px); }
+.aa-group[data-variant="tray"] > :is(.aa-btn, .aa-icon-btn) { height: calc(var(--aa-h) - 6px); border-color: transparent; background: transparent; color: var(--c-tray-ink); padding: 0 calc(var(--aa-pad) - 2px); }
 .aa-group[data-variant="tray"] > .aa-icon-btn { width: calc(var(--aa-h) - 6px); padding: 0; }
-@media (hover: hover) { .aa-group[data-variant="tray"] > :is(.aa-btn, .aa-icon-btn):is(:hover, .is-hover) { background: var(--aa-surface-secondary); color: var(--aa-content-primary); } }
+@media (hover: hover) { .aa-group[data-variant="tray"] > :is(.aa-btn, .aa-icon-btn):is(:hover, .is-hover) { background: transparent; color: var(--aa-content-primary); } }
 .aa-group[data-variant="tray"] > :is(.aa-btn, .aa-icon-btn)[aria-pressed="true"] { background: var(--c-sel); color: var(--c-sel-ink); box-shadow: var(--c-sel-shadow); }
 .aa-group[data-variant="tray"] > .aa-group-sep { align-self: center; height: calc(var(--aa-h) - 14px); background: var(--aa-border-strong); }
 .aa-group[data-variant="tray"][data-orientation="vertical"] { height: auto; }
@@ -161,10 +170,10 @@
 
 /* ---------- Toolbar ---------- */
 .aa-toolbar { display: inline-flex; align-items: center; gap: var(--aa-gap); }
-.aa-toolbar[data-contained] { padding: 2px; border: 1px solid var(--c-track-border); border-radius: calc(var(--aa-r) + 2px); background: var(--c-track); }
+.aa-toolbar[data-contained] { padding: 2px; border: 1px solid var(--c-bar-border); border-radius: calc(var(--aa-r) + 2px); background: var(--c-bar); }
 .aa-toolbar[data-contained] :is(.aa-btn, .aa-icon-btn) { border-color: transparent; background: transparent; }
 @media (hover: hover) { .aa-toolbar[data-contained] :is(.aa-btn, .aa-icon-btn):is(:hover, .is-hover) { background: var(--c-hover); } }
-.aa-toolbar[data-contained] :is(.aa-btn, .aa-icon-btn)[aria-pressed="true"] { background: var(--c-sel); color: var(--c-sel-ink); box-shadow: var(--c-sel-shadow); }
+.aa-toolbar[data-contained] :is(.aa-btn, .aa-icon-btn)[aria-pressed="true"] { background: var(--c-bar-sel); color: var(--c-bar-sel-ink); }
 .aa-toolbar[data-contained] .aa-group { gap: var(--aa-gap); }
 .aa-toolbar[data-contained] .aa-group > * { margin-left: 0; border-radius: calc(var(--aa-r) - 2px) !important; }
 .aa-toolbar[data-contained] .aa-icon-btn[data-variant="primary"] { background: var(--aa-accent); color: var(--aa-content-on-accent); }
@@ -212,12 +221,31 @@
 .aa-seg span {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   height: calc(var(--aa-h) - 6px); padding: 0 calc(var(--aa-pad) - 2px); min-width: calc(var(--aa-h) - 6px);
-  border-radius: calc(var(--aa-r) - 2px); color: var(--aa-content-secondary); cursor: pointer; white-space: nowrap;
+  border-radius: calc(var(--aa-r) - 2px); color: var(--c-tray-ink); cursor: pointer; white-space: nowrap;
   transition: background var(--aa-motion-fast) var(--aa-motion-ease), color var(--aa-motion-fast) var(--aa-motion-ease);
 }
 .aa-seg span :is(svg, [data-icon]) { width: var(--aa-icon); font-size: var(--aa-icon); height: var(--aa-icon); }
 @media (hover: hover) { .aa-seg span:is(:hover, .is-hover) { color: var(--aa-content-primary); } }
 .aa-seg input:checked + span { background: var(--c-sel); color: var(--c-sel-ink); box-shadow: var(--c-sel-shadow); }
+/* The tile slides to the new pick. One tile per control, pinned to the picked label with CSS anchors, so nothing is measured.
+   The tile is a real <i class="aa-seg-tile">: React renders it and aa.js adds it on first touch, so markup stays the same.
+   Until it exists ::before stands in (it slides too, except in Safari). Browsers without anchors keep the rule above and the tile simply switches. */
+.aa-seg-tile { display: none; }
+@supports (anchor-scope: --aa-seg) {
+  .aa-seg { position: relative; isolation: isolate; anchor-scope: --aa-seg; }
+  .aa-seg label:has(input:checked) { anchor-name: --aa-seg; }
+  .aa-seg input:checked + span { background: none; box-shadow: none; }
+  .aa-seg:has(input:checked) > .aa-seg-tile, .aa-seg:has(input:checked):not(:has(> .aa-seg-tile))::before {
+    content: ""; display: block; position: absolute; z-index: -1; pointer-events: none; position-anchor: --aa-seg;
+    top: anchor(top); right: anchor(right); bottom: anchor(bottom); left: anchor(left);
+    border-radius: calc(var(--aa-r) - 2px); background: var(--c-sel); box-shadow: var(--c-sel-shadow);
+    transition: left var(--aa-motion-slide) var(--aa-motion-ease), right var(--aa-motion-slide) var(--aa-motion-ease);
+  }
+  .aa-seg:has(input:checked:disabled) > .aa-seg-tile { opacity: .4; }
+  @media (prefers-reduced-motion: reduce) {
+    .aa-seg:has(input:checked) > .aa-seg-tile, .aa-seg:has(input:checked):not(:has(> .aa-seg-tile))::before { transition: none; }
+  }
+}
 .aa-seg[data-fill] { display: flex; } .aa-seg[data-fill] label { flex: 1; } .aa-seg[data-fill] span { width: 100%; }
 
 /* ---------- Chips (many of many, or one of many when there are lots) ---------- */
