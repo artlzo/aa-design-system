@@ -44,6 +44,16 @@ One CSS file, plain HTML markup, data attributes for options. Works in plain HTM
 - Use `.aa-group` for a value and its modifier too (color + opacity, zoom out / level / zoom in).
 - Use `data-shape="round"` icon buttons and `.aa-panel[data-floating]` for chrome that floats over a stage or canvas.
 
+## Guardrails
+
+`aa-check.mjs` checks your work against these rules. Use it on every page you build with the kit.
+
+- In a project where it is on, it runs by itself after each edit and tells you what to fix. Fix every `fix` line before going on. A `note` is advice: follow it unless there is a reason not to.
+- If a project uses the kit but its `.claude/settings.json` doesn't mention `aa-check.mjs`, offer to turn it on. With a yes, run `npx aa-check init` (npm install of `aa-controls`), or in a plain HTML project get the file as the README shows and run `node aa-check.mjs init`.
+- Without the hook (an artifact, another tool), run it once before you hand the page over: `node aa-check.mjs page.html`. In an old project use `--changed`, so only your own lines count.
+- When a raw value is the point (artwork, a brand color, a canvas), keep it and add a comment on the line: `aa-ignore color: album art`. Don't use it to skip a rule that applies. Don't turn a rule off for a whole project unless the user asks; that goes in `.aa-guardrails.json` as `{ "off": ["spacing"], "ignore": ["src/art/"] }`.
+- It can't judge taste. Passing means the page follows the kit, not that it looks right: still look at it.
+
 ## Markup
 
 ```html
@@ -68,9 +78,9 @@ One CSS file, plain HTML markup, data attributes for options. Works in plain HTM
   <div class="aa-collapse-body">…rows…</div>
 </details>
 
-<button class="aa-icon-btn" aria-label="Undo"><svg>…</svg></button>
-<button class="aa-icon-btn" data-variant="ghost" aria-label="Grid" aria-pressed="true"><svg>…</svg></button>
-<button class="aa-icon-btn" data-shape="round" aria-label="Settings"><svg>…</svg></button>
+<button class="aa-icon-btn" aria-label="Undo"><i data-icon="undo-2" aria-hidden="true"></i></button>
+<button class="aa-icon-btn" data-variant="ghost" aria-label="Grid" aria-pressed="true"><i data-icon="grid-3x3" aria-hidden="true"></i></button>
+<button class="aa-icon-btn" data-shape="round" aria-label="Settings"><i data-icon="settings" aria-hidden="true"></i></button>
 
 <div class="aa-toolbar" role="toolbar" aria-label="Edit" data-contained>
   <button class="aa-icon-btn" aria-label="Undo">…</button>
@@ -90,11 +100,11 @@ One CSS file, plain HTML markup, data attributes for options. Works in plain HTM
 <label class="aa-check"><input type="checkbox" checked><span class="aa-check-box"></span>Accent beat 1</label>  <!-- square only; data-card for a full-row target -->
 <label class="aa-switch"><input type="checkbox" role="switch" checked><span class="aa-switch-track"></span>Enabled</label>
 
-<div class="aa-field"><input class="aa-input" placeholder="Preset name"></div>
+<div class="aa-field"><input class="aa-input" placeholder="Preset name" aria-label="Preset name"></div>
 <div class="aa-field aa-search"><i data-icon="search" aria-hidden="true"></i><input class="aa-input" type="search" placeholder="Search takes" aria-label="Search takes" data-aa-filter="takes"><button class="aa-search-clear" type="button" aria-label="Clear search"><i data-icon="x" aria-hidden="true"></i></button></div>
 <ul class="aa-rows" id="takes">…</ul><p class="aa-text" data-tone="muted" data-aa-filter-empty hidden>No takes match</p>
 <button class="aa-btn aa-search-btn" data-aa-open="cmd"><i data-icon="search" aria-hidden="true"></i><span>Search</span><kbd data-aa-mod="K">⌘K</kbd></button>
-<div class="aa-select"><select><option>Turntable</option></select></div>
+<div class="aa-select"><select aria-label="Motion"><option>Turntable</option></select></div>
 <div class="aa-stepper"><button aria-label="Fewer beats">−</button><input value="4" aria-label="Beats"><button aria-label="More beats">+</button></div>
 
 <div class="aa-toolbar" role="toolbar" aria-label="Canvas" data-docked>…<span class="aa-spacer"></span>…</div>
@@ -102,7 +112,7 @@ One CSS file, plain HTML markup, data attributes for options. Works in plain HTM
   <div class="aa-menu" role="menu" hidden><button role="menuitem">Duplicate</button><hr><button role="menuitem" data-danger>Delete</button></div></span>
 <div class="aa-join"><button class="aa-btn" aria-pressed="true">In</button><button class="aa-btn">Out</button></div>
 
-<input type="range" class="aa-slider" id="swing" min="0" max="100" value="40">
+<input type="range" class="aa-slider" id="swing" aria-label="Swing" min="0" max="100" value="40">
 <span class="aa-value" data-aa-for="swing" data-aa-unit="%">40%</span>
 
 <div class="aa-panel" data-floating>

@@ -9,9 +9,9 @@ Open `index.html` in a browser to see every component (this is the demo and docs
 Load it by link, pinned to a version. To update, change the version.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.30.0/aa-controls.css">
-<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.30.0/icons.js" defer></script>   <!-- draws the icons -->
-<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.30.0/aa.js" defer></script>   <!-- only for sliders, knobs, menus, dialogs, toasts and the like -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.31.0/aa-controls.css">
+<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.31.0/icons.js" defer></script>   <!-- draws the icons -->
+<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.31.0/aa.js" defer></script>   <!-- only for sliders, knobs, menus, dialogs, toasts and the like -->
 <html data-aa-theme="light" data-aa-palette="neutral" data-aa-accent="blue">
 ```
 
@@ -55,13 +55,29 @@ Nothing to set. On a touch screen every density steps up: compact 36px, regular 
 
 `data-aa-tip="Undo"` on any control shows a tooltip. It never reacts to an app's own `data-tip` or `title`, so you won't get two; `data-aa-tips="off"` on `<html>` turns the kit's tooltips off entirely.
 
+## Guardrails
+
+`aa-check.mjs` checks HTML, CSS and React files against the kit's rules: made-up classes and tokens, hand-written colors, icon buttons with no name, and so on. Turned on in a project, it runs after each edit Claude Code makes and hands back what to fix. It needs Node 18 and nothing else.
+
+```sh
+npx aa-check init            # React project with aa-controls installed
+
+curl -fsSLO https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.31.0/aa-check.mjs   # plain HTML project
+node aa-check.mjs init && rm aa-check.mjs
+```
+
+`init` adds a hook to the project's `.claude/settings.json` (and, without npm, keeps a copy of the checker in `.claude/`). By hand: `node aa-check.mjs` checks the folder, `--changed` only lines changed since the last commit, `--list` prints the rules.
+
+A `fix` fails the check, a `note` doesn't. Allow one line with a comment, `aa-ignore color: album art`; a file with `aa-ignore-file color`; a project with `.aa-guardrails.json`: `{ "off": ["spacing"], "ignore": ["src/art/"] }`.
+
 ## Change it
 
 - Tokens (colors, spacing, radius, type, motion): edit `build.mjs`, then run `npm run build`.
 - Components: edit `components.css` (or `extras.css`, `music.css`), then run `npm run build`.
+- Guardrails: edit `guardrails/rules.mjs` (the list) and `guardrails/check.mjs` (how each is found), then run `npm run build` and `npm test`.
 - React wrappers: edit `react/index.jsx`, then run `npm run build`.
 
-Never edit `tokens.css`, `tokens.json`, `aa-controls.css` or `react/index.js` by hand: the build writes them.
+Never edit `tokens.css`, `tokens.json`, `aa-controls.css`, `aa-check.mjs`, `guardrails/rules.js` or `react/index.js` by hand: the build writes them.
 
 ## For Claude
 
