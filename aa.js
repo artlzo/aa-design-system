@@ -10,6 +10,15 @@
     if (out) out.textContent = v + (out.dataset.aaUnit || '');
   }
 
+  // Segmented control: the sliding tile. Added on first touch or key press, just before the pick changes.
+  function segTile(e) {
+    var s = e.target.closest && e.target.closest('.aa-seg'); if (!s || s.querySelector(':scope > .aa-seg-tile')) return;
+    var t = document.createElement('i'); t.className = 'aa-seg-tile'; t.setAttribute('aria-hidden', 'true');
+    s.appendChild(t); t.offsetWidth; // place it on the current pick first, so it has somewhere to slide from
+  }
+  document.addEventListener('pointerdown', segTile, true);
+  document.addEventListener('keydown', segTile, true);
+
   // Knob: drag up or down, arrow keys, Shift for bigger steps, double-click to reset.
   function knobSet(k, v) {
     var min = +k.getAttribute('aria-valuemin') || 0, max = +(k.getAttribute('aria-valuemax') || 100);

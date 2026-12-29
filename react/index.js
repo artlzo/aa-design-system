@@ -26,13 +26,16 @@ function Toolbar({ label, contained, className, ...p }) {
 const Separator = () => /* @__PURE__ */ jsx("span", { className: "aa-sep", "aria-hidden": "true" });
 function Segmented({ label, options, value, onChange, fill, name }) {
   const auto = useId();
-  return /* @__PURE__ */ jsx("div", { role: "radiogroup", "aria-label": label, className: "aa-seg", "data-fill": fill || void 0, children: options.map((o) => /* @__PURE__ */ jsxs("label", { children: [
-    /* @__PURE__ */ jsx("input", { type: "radio", name: name || auto, value: o.value, checked: value === o.value, onChange: () => onChange(o.value) }),
-    /* @__PURE__ */ jsxs("span", { children: [
-      o.icon,
-      o.label
-    ] })
-  ] }, o.value)) });
+  return /* @__PURE__ */ jsxs("div", { role: "radiogroup", "aria-label": label, className: "aa-seg", "data-fill": fill || void 0, children: [
+    options.map((o) => /* @__PURE__ */ jsxs("label", { children: [
+      /* @__PURE__ */ jsx("input", { type: "radio", name: name || auto, value: o.value, checked: value === o.value, onChange: () => onChange(o.value) }),
+      /* @__PURE__ */ jsxs("span", { children: [
+        o.icon,
+        o.label
+      ] })
+    ] }, o.value)),
+    /* @__PURE__ */ jsx("i", { className: "aa-seg-tile", "aria-hidden": "true" })
+  ] });
 }
 function Chips({ label, options, value, onChange }) {
   const toggle = (v) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);

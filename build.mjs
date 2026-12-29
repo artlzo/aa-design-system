@@ -70,7 +70,7 @@ export const tokens = {
     'size-sm': '12px', 'size-md': '13px', 'size-lg': '14px',
     'weight-regular': '400', 'weight-medium': '500',
   },
-  motion: { press: '60ms', fast: '120ms', base: '180ms', ease: 'cubic-bezier(.2,0,0,1)' },
+  motion: { press: '60ms', fast: '120ms', base: '180ms', slide: '220ms', ease: 'cubic-bezier(.2,0,0,1)' },
   press: { scale: '.97', 'scale-sm': '.92', depth: '3px' },
   // Focus ring: width and gap. The color is the accent; set --aa-focus-color to override it.
   focus: { width: '2px', offset: '2px' },
@@ -80,6 +80,7 @@ export const tokens = {
   shadow: {
     ledge:   '0 var(--aa-press-depth) 0 light-dark(rgb(0 0 0 / .1), rgb(0 0 0 / .5))',   // drum pads at rest
     raise:   '0 1px 2px light-dark(rgb(0 0 0 / .06), rgb(0 0 0 / .45)), 0 0 0 .5px light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .06))',
+    tile:    '0 1px 2px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .5)), 0 0 0 .5px light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .06))',   // the pick in a segmented control
     knob:    '0 1px 3px light-dark(rgb(0 0 0 / .2), rgb(0 0 0 / .55)), 0 0 0 .5px light-dark(rgb(0 0 0 / .06), rgb(0 0 0 / .3))',
     float:   '0 1px 2px light-dark(rgb(0 0 0 / .05), rgb(0 0 0 / .35)), 0 8px 20px -8px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .55))',
     overlay: '0 1px 2px light-dark(rgb(0 0 0 / .05), rgb(0 0 0 / .35)), 0 14px 36px -12px light-dark(rgb(0 0 0 / .22), rgb(0 0 0 / .65))',
