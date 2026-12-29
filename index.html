@@ -62,8 +62,8 @@ a{color:inherit}
 .rz-demo{border:1px solid var(--line);border-radius:12px;overflow:hidden}.rz-pane{display:grid;place-items:center;font-size:13px;color:var(--ink2)}.rz-pane:last-child{background:var(--aa-surface-primary)}.cm-area{display:grid;place-items:center;width:min(360px,100%);height:160px;border:1px dashed var(--aa-border-strong);border-radius:12px;color:var(--ink2);font-size:13px;user-select:none}.cm-area:focus-visible{outline:var(--aa-focus-width) solid var(--aa-accent);outline-offset:2px}.sh-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:20px;padding:28px;margin:8px 0 8px;border-radius:12px;background:var(--aa-surface-primary);border:1px solid var(--line)}.sh-tile{display:grid;place-items:end start;height:72px;padding:10px;border-radius:var(--aa-radius-md);background:var(--aa-surface-raised);font-size:13px}.sh-tile b{font-weight:500}.tok-sh td.shv code{font-size:11.5px;white-space:normal}.sc-shadow{display:block;width:72px;height:48px;margin:8px 0 10px;border-radius:var(--aa-radius-md);background:var(--aa-surface-raised)}.sh-rules{margin-top:16px}.sc-box{width:56px;height:56px;background:var(--aa-surface-secondary);border:1px solid var(--aa-border-strong);margin-bottom:4px}
 .sc-nest{display:flex;align-items:center;gap:16px;margin-top:14px}
 .sc-nest p{font-size:14px;max-width:44ch}.sc-nest b{font-weight:500;color:var(--ink)}
-.sc-tray{flex:none;padding:2px;border:1px solid var(--aa-border-primary);border-radius:8px;background:var(--aa-surface-raised)}
-.sc-tile{display:grid;place-items:center;width:64px;height:30px;border-radius:6px;background:var(--aa-surface-secondary-hover);font:12px var(--mono)}
+.sc-tray{flex:none;padding:3px;border-radius:8px;background:light-dark(var(--aa-surface-secondary),var(--aa-surface-secondary-hover))}
+.sc-tile{display:grid;place-items:center;width:64px;height:30px;border-radius:6px;background:light-dark(var(--aa-surface-raised),var(--aa-surface-tertiary));box-shadow:var(--aa-shadow-tile);font:12px var(--mono)}
 .sc-space{display:grid;gap:8px}
 .sc-space div{display:grid;grid-template-columns:72px 150px 28px minmax(0,1fr);align-items:center;gap:12px;font-size:13px}
 .sc-space code{font:12.5px var(--mono)}.sc-space b{font-weight:500}
@@ -474,7 +474,7 @@ add({ id:'toolbar', name:'Toolbar', group:'Actions', file:'toolbar.html',
 
 /* Selection */
 add({ id:'segmented', name:'Segmented control', group:'Selection', file:'segmented.html',
-  desc:'Two to four short options, one at a time. The pick lifts onto a raised tile.',
+  desc:'Two to four short options, one at a time. The pick sits on a raised tile that slides to the next one.',
   ctl:[['count','Options',['2','3','4'],'3'],['icons','Icons','bool',false],['fill','Full width','bool',false]],
   attrs:[['role="radiogroup"','—','required','With an aria-label.'],['input[type=radio]','one per option','—','The label wraps it, the span shows it.'],['data-fill','boolean','false','Stretch to the container.']],
   rel:['tabs','chips','button-group'],
@@ -978,6 +978,7 @@ const rules = [
   ['Every control', ['Build from tokens only. Don\'t hard-code a color.', 'Keep the focus ring. Don\'t remove outlines.', 'Use sentence case. No uppercase, no letter-spacing.']]
 ];
 const log = [
+  ['v0.29 · Dec 29, 2026', 'Segmented controls are raised: a gray tray, with the pick on a white tile that slides to the next option. Tray button groups match. Toolbars keep the hairline look. Same markup and sizes.'],
   ['v0.26 · Dec 24, 2026', 'Phones. Touch screens get real touch sizes: compact 36, regular 44, roomy 48px, with bigger icons, text, switches, checkboxes, swatches, slider and fader thumbs. Toolbars and tabs scroll sideways instead of running off the page, menus and popovers stay on screen, toasts span the width, and a new bottom sheet (data-sheet="bottom") rises from the thumb. Hover styles and tooltips no longer stick after a tap, and a long press opens a context menu. Desktop sizes are unchanged.'],
   ['v0.25 · Dec 20, 2026', 'Icons are Lucide now, the friendlier line icons Ritmo used before, with one line thickness for everything (--aa-icon-stroke, 1.75). Markup: <i data-icon="settings">, drawn by icons.js; icons.css is no longer needed. Tooltips use data-aa-tip, so an app with its own data-tip tooltips never shows two.'],
   ['v0.24 · Dec 19, 2026', 'Icons are back to Regular by default, and drawn as SVG (icons.js), crisper than the icon font on every screen. Button groups get their colors on their own. data-aa-tips="off" turns off the kit tooltips for apps with their own; React IconButton no longer adds a native title tooltip.'],
@@ -1071,7 +1072,7 @@ const PAIRS = [
   ['content-danger','surface-danger-soft','Text in a danger alert, inline errors.'],
   ['content-tertiary','surface-raised','Placeholders and disabled only.']];
 const SPEC = ['surface-primary','surface-raised','surface-secondary','border-primary','border-strong','content-tertiary','content-secondary','content-primary'];
-const SHADOWS = [['ledge','Drum pads at rest. Goes to zero on press.'],['raise','Knob caps, round buttons.'],['knob','Slider and switch thumbs.'],['float','Menus, popovers, the dock, floating toolbars.'],['overlay','Dialogs and side sheets.']];
+const SHADOWS = [['ledge','Drum pads at rest. Goes to zero on press.'],['raise','Knob caps, round buttons.'],['tile','The pick in a segmented control or tray.'],['knob','Slider and switch thumbs.'],['float','Menus, popovers, the dock, floating toolbars.'],['overlay','Dialogs and side sheets.']];
 const DECISIONS = [
   ['Color', [
     ['Ask for a token, never a hex.', 'Controls use --aa-surface-raised or --aa-content-primary, so one kit works in every palette and in dark mode.'],
@@ -1154,8 +1155,8 @@ const docs = {
     <h2>Spacing</h2><div class="sc-space">${[[1,4,'Inside a control: icon to label.'],[2,8,'Between controls in a row.'],[3,12,'Inside a panel.'],[4,16,'Page gutter on phones.'],[5,24,'Between sections.'],[6,32,'Page gutter on desktop.'],[7,48,'Between page blocks.']].map(([k,v,u]) => `<div><code>space-${k}</code><span class="sc-bar" style="width:${v * 3}px"></span><b>${v}</b><span class="muted">${u}</span></div>`).join('')}</div>
     <h2>Type</h2><div class="sc-type">${[['display','Display'],['title','Title'],['heading','Heading'],['body','Body copy, 13px (16 on touch)'],['small','Small, 12px (13 on touch)'],['caption','Caption']].map(([r,t]) => `<div><p class="aa-text" data-role="${r}">${t}</p><code>${r}</code></div>`).join('')}</div>
     <h2>Focus</h2><p class="tok-note">One ring for every control: the accent, outside the edge, only for keyboard focus.</p><table class="attrs"><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody>${[['focus-width','2px','Ring thickness.'],['focus-offset','2px','Gap between the control and the ring.'],['focus-color','accent','Not set by default. Set it to change the ring color for a page.']].map(([k,v,u]) => `<tr><td><code>--aa-${k}</code></td><td>${v}</td><td>${u}</td></tr>`).join('')}</tbody></table>
-    <h2>Motion</h2><table class="attrs"><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody>${[['motion-fast','120ms','Hover, press, check.'],['motion-base','180ms','Moves and fades.'],['sheet','320ms in, 200ms out','Sheets and dialogs.'],['motion-ease','cubic-bezier(.2,0,0,1)','Every transition.']].map(r => `<tr>${r.map((x,i) => `<td>${i ? x : `<code>${x}</code>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
-  shadow: () => `<h1>Shadow</h1><p class="lede">Five levels and one light, straight above. B · Line keeps controls on the page flat, so a shadow always means this sits above.</p>
+    <h2>Motion</h2><table class="attrs"><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody>${[['motion-fast','120ms','Hover, press, check.'],['motion-base','180ms','Moves and fades.'],['motion-slide','220ms','The tile in a segmented control.'],['sheet','320ms in, 200ms out','Sheets and dialogs.'],['motion-ease','cubic-bezier(.2,0,0,1)','Every transition.']].map(r => `<tr>${r.map((x,i) => `<td>${i ? x : `<code>${x}</code>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
+  shadow: () => `<h1>Shadow</h1><p class="lede">Six levels and one light, straight above. B · Line keeps controls on the page flat, so a shadow always means this sits above.</p>
     <div class="sh-stage">${SHADOWS.map(([k]) => `<div class="sh-tile" style="box-shadow:var(--aa-shadow-${k})"><b>${k[0].toUpperCase()+k.slice(1)}</b></div>`).join('')}</div>
     <h2>Tokens</h2><p class="tok-note">Each level is one token. Light and dark carry their own opacity, and the values below follow the theme.</p>
     <div class="tok-scroll"><table class="attrs tok-sh"><thead><tr><th>Token</th><th>Use</th><th>Light</th><th>Dark</th></tr></thead><tbody>${SHADOWS.map(([k,u]) => `<tr data-sh="${k}"><td><code>--aa-shadow-${k}</code></td><td>${u}</td><td class="shv" data-m="0"></td><td class="shv" data-m="1"></td></tr>`).join('')}</tbody></table></div>

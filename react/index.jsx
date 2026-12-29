@@ -32,6 +32,7 @@ export function Segmented({ label, options, value, onChange, fill, name }) {
           <span>{o.icon}{o.label}</span>
         </label>
       ))}
+      <i className="aa-seg-tile" aria-hidden="true" />
     </div>
   );
 }

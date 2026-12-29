@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.0
+- Segmented control (`.aa-seg`): a gray tray with the pick on a raised white tile, instead of a hairline box with a gray fill. The tile slides to the new pick. Same markup. In Safari the slide needs `aa.js` (or the React component); Chrome and Edge slide with the CSS alone. Browsers without CSS anchor positioning get the new look without the slide, and so does anyone with reduced motion on.
+- Tray button groups match the new look. Contained toolbars and the stepper keep their hairline edge.
+- New tokens: `--aa-shadow-tile`, `--aa-motion-slide` (220ms).
+
 ## 0.27.0
 - Text links (`.aa-link`): the underline is a clear mid gray (half the text color) instead of a very pale one, so links are easy to spot. The line sits a little closer to the text, so it always breaks cleanly around the tails of g, y and p, at every size. Same class. Link buttons follow on hover.
 
