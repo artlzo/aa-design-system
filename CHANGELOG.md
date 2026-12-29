@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31.0
+- Guardrails: `aa-check.mjs` checks HTML, CSS and React files against 31 of the kit's rules. `init` turns it on in a project, so it runs after each edit Claude Code makes and hands back what to fix. 22 rules must be fixed, 9 are notes. One file, no dependencies, works without npm.
+- The token and class lists it uses are generated from the kit's CSS by `npm run build`. `npm test` checks every rule against a good and a bad example.
+- `claude/SKILL.md`: how to use the guardrails, and its own examples now have labels on fields and `data-icon` icons.
+- Docs site: a Guardrails page, with a wrong and a right picture for every rule.
+
 ## 0.30.0
 - Search field: `.aa-search` on `.aa-field` adds a clear button (Esc clears too). `data-aa-filter="listId"` on the input hides the items of a list that don't match, with a `data-aa-filter-empty` line for no results.
 - Search button: `.aa-search-btn` looks like the field and opens the command palette. Its key reads ⌘K on a Mac and Ctrl K elsewhere (`data-aa-mod`), and hides on touch.

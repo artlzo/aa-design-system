@@ -1,8 +1,11 @@
 {
   "name": "aa-controls",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "description": "A small design system for HTML and React: tokens, CSS components and React components.",
   "private": true,
+  "bin": {
+    "aa-check": "./aa-check.mjs"
+  },
   "type": "module",
   "files": [
     "*.css",
@@ -10,7 +13,8 @@
     "icons.js",
     "tokens.json",
     "react/",
-    "claude/"
+    "claude/",
+    "aa-check.mjs"
   ],
   "exports": {
     ".": "./react/index.js",
@@ -31,6 +35,7 @@
     "./icons.js"
   ],
   "scripts": {
+    "test": "node guardrails/test.mjs",
     "build": "node build.mjs && npm run build:react",
     "build:react": "esbuild react/index.jsx --format=esm --jsx=automatic --outfile=react/index.js"
   },

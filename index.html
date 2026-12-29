@@ -240,6 +240,7 @@ a{color:inherit}
   .cf-art{left:34%;top:52%;width:150px;height:110px}
 }
 </style>
+<link rel="stylesheet" href="guardrails/examples.css">
 </head>
 <body>
 <div class="app">
@@ -248,7 +249,7 @@ a{color:inherit}
     <button class="aa-btn aa-search-btn side-search" data-aa-open="siteCmd"><i data-icon="search" aria-hidden="true"></i><span>Search</span><kbd data-aa-mod="K">⌘K</kbd></button></div>
     <nav id="nav" aria-label="Components"></nav>
     <div class="foot">
-      <p class="ver">v0.30 · Controls for HTML and React.</p>
+      <p class="ver">v0.31 · Controls for HTML and React.</p>
     </div>
   </aside>
   <main class="work">
@@ -316,6 +317,8 @@ a{color:inherit}
 </dialog>
 <script src="aa.js"></script>
 <script src="icons.js"></script>
+<script src="guardrails/rules.js"></script>
+<script src="guardrails/examples.js"></script>
 <script>
 {
 const I = {
@@ -426,6 +429,7 @@ const V = (map, v) => map[v] ?? '';
 add({ id:'overview', name:'Overview', group:'Start', doc:true });
 add({ id:'install', name:'Install', group:'Start', doc:true });
 add({ id:'rules', name:'Rules', group:'Start', doc:true });
+add({ id:'guardrails', name:'Guardrails', group:'Start', doc:true, desc:'Rules checked automatically in the code Claude writes.' });
 add({ id:'tokens', name:'Color', group:'Start', doc:true });
 add({ id:'scales', name:'Size and space', group:'Start', doc:true });
 add({ id:'shadow', name:'Shadow', group:'Start', doc:true });
@@ -1001,6 +1005,7 @@ const rules = [
   ['Every control', ['Build from tokens only. Don\'t hard-code a color.', 'Keep the focus ring. Don\'t remove outlines.', 'Use sentence case. No uppercase, no letter-spacing.']]
 ];
 const log = [
+  ['v0.31 · Dec 29, 2026', 'Guardrails. A checker that reads the code Claude writes, catches what breaks the kit\'s rules and hands it back to be fixed, before you see the page. 31 rules, for HTML and React. See Guardrails under Start.'],
   ['v0.30 · Dec 29, 2026', 'Search. A search field with a clear button that can filter any list on the page, a search button that shows ⌘K, and a better command palette: best matches first, extra words to find things by, options that link to a page, and Ctrl K on Windows. This site has it too: press ⌘K.'],
   ['v0.29 · Dec 29, 2026', 'Segmented controls are raised: a gray tray, with the pick on a white tile that slides to the next option. Tray button groups match. Toolbars keep the hairline look. Same markup and sizes.'],
   ['v0.26 · Dec 24, 2026', 'Phones. Touch screens get real touch sizes: compact 36, regular 44, roomy 48px, with bigger icons, text, switches, checkboxes, swatches, slider and fader thumbs. Toolbars and tabs scroll sideways instead of running off the page, menus and popovers stay on screen, toasts span the width, and a new bottom sheet (data-sheet="bottom") rises from the thumb. Hover styles and tooltips no longer stick after a tap, and a long press opens a context menu. Desktop sizes are unchanged.'],
@@ -1060,6 +1065,7 @@ const files = `aa-controls/
   aa.js              optional: fills, knobs, XY pad, waveform, custom select,
                      popovers, toasts, command palette, drop zone
   react/index.jsx    thin wrappers, no styles
+  aa-check.mjs       generated: the guardrails checker, one file
   claude/SKILL.md    markup and rules for Claude`;
 const PALS = [['neutral','Neutral'],['warm','Warm'],['slate','Slate'],['contrast','Contrast']];
 const ACCS = [['mono','Mono'],['red','Red'],['orange','Orange'],['yellow','Yellow'],['green','Green'],['cyan','Cyan'],['blue','Blue'],['purple','Purple'],['magenta','Magenta']];
@@ -1163,6 +1169,15 @@ const docs = {
     <div class="doc-cards">${[['Plain HTML','Link or paste aa-controls.css. Add music.css or extras.css when the page needs them, and aa.js for anything that drags or opens.'],['React','Import the same CSS once, then use react/index.jsx. The wrappers only map props to attributes.'],['Claude','Add claude/SKILL.md as a skill. Every artifact then uses the kit instead of inventing controls.'],['Paper','Make variables from tokens.json, light and dark as modes.']].map(([t,d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
     <h2>Files</h2><div class="doc-copy">${['aa-controls.css','music.css','extras.css','aa.js','tokens.json','react/index.jsx','claude/SKILL.md'].map(f => `<button class="aa-btn" data-copy="${f}">${svg('copy')}${f}</button>`).join('')}</div>`,
   rules: () => `<h1>Rules</h1><p class="lede">Direct, per control.</p><div class="doc-rules">${rules.map(([t, l]) => `<div><h3>${t}</h3><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`,
+  guardrails: () => { const { rules: R, groups: Gs } = window.AA_GUARDRAILS, E = window.AA_EXAMPLES, slug = g => 'g-' + g.toLowerCase().replace(/\W+/g, '-');
+    const pic = (html, ok, cap) => `<figure${ok ? ' data-ok' : ''}><div class="gx" inert>${html}</div><figcaption><i data-icon="${ok ? 'check' : 'x'}" class="aa-icon" data-size="sm" aria-hidden="true"></i><span><b>${ok ? 'Do' : 'Don\'t'}</b>${cap ? `<br>${cap}` : ''}</span></figcaption></figure>`;
+    return `<h1>Guardrails</h1><p class="lede">${R.length} rules, checked automatically each time Claude edits a page. Claude fixes what breaks one before you look.</p>
+    <button class="aa-btn" data-variant="primary" data-copy-prompt>${svg('copy')}Copy prompt</button><p class="tok-note" style="margin:12px 0 0">Paste it to Claude Code in a project, once, to turn the rules on there.</p>
+    <nav class="gr-jump" aria-label="Rule groups">${Object.entries(Gs).map(([g, [ic]]) => `<button class="aa-btn" data-gr="${slug(g)}"><i data-icon="${ic}" aria-hidden="true"></i>${g}</button>`).join('')}</nav>
+    ${Object.entries(Gs).map(([g, [ic, line]]) => `<section><header class="gr-head" id="${slug(g)}"><span><i data-icon="${ic}" class="aa-icon" data-size="lg" aria-hidden="true"></i></span><div><h2>${g}</h2><p>${line}</p></div></header>
+      <ul class="gr">${R.filter(r => r.group === g).map(r => { const [bad, good, no = '', yes = ''] = E[r.id]; return `<li><h3>${esc(r.title)}${r.level === 'should' ? '<span class="aa-tag">Advice</span>' : ''}</h3><p class="gr-why">${esc(r.why)}</p><div class="gr-pair">${pic(bad, false, no)}${pic(good, true, yes)}</div></li>`; }).join('')}</ul></section>`).join('')}
+    <h2>When a rule is wrong for you</h2><p class="tok-note">Tell Claude, for example "allow this color, it's album art" or "turn the spacing rule off in this project". Rules marked Advice never block.</p>
+    <p class="tok-note">The idea comes from <a class="aa-link" href="https://www.fluidfunctionalism.com/docs/guardrails" target="_blank" rel="noopener">Fluid Functionalism</a>.</p>`; },
   tokens: () => `<h1>Color</h1><p class="lede">Colors are named by job: surface for what sits behind, content for what sits on top, border for edges. Ask for a job and the palette and appearance decide the hex.</p>
     <h2>Palettes</h2><p class="tok-note">Each palette carries a light and a dark value for every role. Swatches run from the page surface to primary content.</p>
     <div class="tok-pals">${PALS.map(([k,l]) => `<div class="tok-pal${k===G.palette?' is-on':''}"><b>${l}</b>${['light','dark'].map(m => `<div class="tok-strip" data-aa-palette="${k}" data-aa-theme="${m}"><span>${m === 'light' ? 'Light' : 'Dark'}</span>${SPEC.map(r => `<i style="background:var(--aa-${r})" title="${r}"></i>`).join('')}</div>`).join('')}</div>`).join('')}</div>
@@ -1319,6 +1334,15 @@ document.addEventListener('keydown', e => {
 });
 $('#copySnippet').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(codeEl.dataset.src || ''); AA.toast('Snippet copied'); } catch { AA.toast('Copy didn\'t work here'); }
+});
+const GUARD_PROMPT = `Turn on the aa-controls guardrails in this project.
+If aa-controls is installed with npm, update it (npm install github:artlzo/aa-design-system), then run: npx aa-check init
+If this is a plain HTML project, run: curl -fsSLO https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.31.0/aa-check.mjs && node aa-check.mjs init && rm aa-check.mjs
+Then run the checker on the whole project and tell me in a few lines what it found. Don't fix old code yet.`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-gr]'); if (b) document.getElementById(b.dataset.gr).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+document.addEventListener('click', async e => {
+  if (!e.target.closest('[data-copy-prompt]')) return;
+  try { await navigator.clipboard.writeText(GUARD_PROMPT); AA.toast('Prompt copied'); } catch { AA.toast('Copy didn\'t work here'); }
 });
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
