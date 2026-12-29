@@ -9,9 +9,9 @@ Open `index.html` in a browser to see every component (this is the demo and docs
 Load it by link, pinned to a version. To update, change the version.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.29.0/aa-controls.css">
-<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.29.0/icons.js" defer></script>   <!-- draws the icons -->
-<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.29.0/aa.js" defer></script>   <!-- only for sliders, knobs, menus, dialogs, toasts and the like -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.30.0/aa-controls.css">
+<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.30.0/icons.js" defer></script>   <!-- draws the icons -->
+<script src="https://cdn.jsdelivr.net/gh/artlzo/aa-design-system@v0.30.0/aa.js" defer></script>   <!-- only for sliders, knobs, menus, dialogs, toasts and the like -->
 <html data-aa-theme="light" data-aa-palette="neutral" data-aa-accent="blue">
 ```
 
@@ -42,6 +42,10 @@ Icons come from [Lucide](https://lucide.dev) (ISC), drawn by `icons.js`. One lin
 ```
 
 In React: `<Icon name="settings" />`, `<Icon name="play" fill />`. Inside controls, icons take the control's size; on their own, `aa-icon` (with `data-size="sm|lg"`) sets it.
+
+## Search and ⌘K
+
+A search field filters a list on the page with `data-aa-filter="listId"`. A command palette is a `<dialog class="aa-dialog aa-cmd" data-aa-hotkey="k">` with a list of options; `data-href` on an option makes it a link. Copy the markup from the Search and Command palette pages of the docs. In React: `<SearchField>`, `<SearchButton palette="cmd">` and `<CommandPalette id="cmd" commands={…} onRun={…}>`. All of them need `aa.js`.
 
 ## Phones
 

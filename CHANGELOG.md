@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.30.0
+- Search field: `.aa-search` on `.aa-field` adds a clear button (Esc clears too). `data-aa-filter="listId"` on the input hides the items of a list that don't match, with a `data-aa-filter-empty` line for no results.
+- Search button: `.aa-search-btn` looks like the field and opens the command palette. Its key reads ⌘K on a Mac and Ctrl K elsewhere (`data-aa-mod`), and hides on touch.
+- Command palette: best matches come first, every typed word counts in any order, accents don't matter. New on an option: `data-keywords` and `data-href`. The palette now closes before `aa-command` fires. On a Mac only ⌘K opens it, because Ctrl K deletes text there.
+- React: `SearchField` and `SearchButton`; `CommandPalette` takes `href`, `keywords` and `hint` per command, and has its search icon and key hints.
+- Fixed: `icons.js` was missing from the npm install, so React projects couldn't import it.
+- Docs site: search with ⌘K, or the button in the sidebar and the phone's top bar.
+
 ## 0.29.0
 - Segmented control (`.aa-seg`): a gray tray with the pick on a raised white tile, instead of a hairline box with a gray fill. The tile slides to the new pick. Same markup. In Safari the slide needs `aa.js` (or the React component); Chrome and Edge slide with the CSS alone. Browsers without CSS anchor positioning get the new look without the slide, and so does anyone with reduced motion on.
 - Tray button groups match the new look. Contained toolbars and the stepper keep their hairline edge.

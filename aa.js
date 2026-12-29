@@ -1,5 +1,5 @@
 // aa-controls helper. Optional for most controls. Needed for slider and fader fills, knobs, XY pad, waveform region,
-// custom select, command palette, popovers, toasts and the drop zone list. Dialogs open and close on their own with showModal().
+// custom select, search field, command palette, popovers, toasts and the drop zone list. Dialogs open and close on their own with showModal().
 // Also: resize handles, drag to reorder, context menus, inline confirm and the text area counter.
 // Load once with a script tag (src="aa.js", defer) or paste it inline, or call AA.init(root) after you add controls.
 (function () {
@@ -139,19 +139,48 @@
     [lb, inp].forEach(function (el) { if (el) { if (o) el.setAttribute('aria-activedescendant', o.id); else el.removeAttribute('aria-activedescendant'); } });
     if (o && o.scrollIntoView) o.scrollIntoView({ block: 'nearest' });
   }
-  function filter(s, q) {
-    q = (q || '').trim().toLowerCase();
-    opts(s, true).forEach(function (o) { o.hidden = !!q && o.textContent.toLowerCase().indexOf(q) < 0; });
-    s.querySelectorAll('.aa-listbox-label').forEach(function (l) {
-      var n = l.nextElementSibling, any = false;
-      while (n && !n.classList.contains('aa-listbox-label')) { if (n.getAttribute('role') === 'option' && !n.hidden) any = true; n = n.nextElementSibling; }
-      l.hidden = !any;
-    });
-    var v = opts(s), empty = s.querySelector('.aa-listbox-empty'); if (empty) empty.hidden = v.length > 0;
-    setActive(s, v[0] || null);
+  // How well a text matches what was typed: 0 no match, higher is better. Every typed word has to be found somewhere.
+  function plain(t) { t = (t || '').toLowerCase(); return (t.normalize ? t.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : t).replace(/\s+/g, ' ').trim(); }
+  function score(q, name, more) {
+    if (!q) return 1;
+    if (name === q) return 100;
+    if (name.indexOf(q) === 0) return 80;
+    var words = q.split(' '), total = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i], at = name.indexOf(w), s = 0;
+      if (at === 0 || (at > 0 && /[^a-z0-9]/.test(name[at - 1])) || (at > 0 && name.indexOf(' ' + w) >= 0)) s = 60;
+      else if (at > 0) s = 40;
+      else { at = more.indexOf(w); if (at >= 0) s = (' ' + more).indexOf(' ' + w) >= 0 ? 20 : 10; }
+      if (!s) return 0;
+      total += s;
+    }
+    return total / words.length;
   }
-  function step(s, d) { var v = opts(s), i = v.indexOf(s.querySelector('[role="option"].is-active')); if (v.length) setActive(s, v[(i + d + v.length) % v.length]); }
+  function optName(o) { var t = ''; o.childNodes.forEach(function (n) { if (n.nodeName !== 'KBD' && n.nodeName !== 'SMALL') t += n.textContent; }); return plain(t); }
+  function optMore(o) { var t = o.dataset.keywords || ''; o.querySelectorAll('small').forEach(function (n) { t += ' ' + n.textContent; }); return plain(t); }
+  function filter(s, q) {
+    q = plain(q);
+    var lb = s.querySelector('[role="listbox"]'), groups = [], g = null; if (!lb) return;
+    lb.querySelectorAll('.aa-listbox-label, [role="option"]').forEach(function (n) {
+      if (!g || n.classList.contains('aa-listbox-label')) groups.push(g = { label: n.classList.contains('aa-listbox-label') ? n : null, items: [], best: 0, i: groups.length });
+      if (n === g.label) return;
+      var sc = score(q, optName(n), optMore(n)); n.hidden = !sc;
+      g.items.push({ el: n, s: sc, i: g.items.length }); g.best = Math.max(g.best, sc);
+    });
+    groups.forEach(function (x) { if (x.label) x.label.hidden = !x.best; });
+    // The palette puts the best group and the best option first. A custom select keeps its own order.
+    if (s.classList.contains('aa-cmd')) {
+      var k = 0, rank = function (a, b) { return (b.best || b.s || 0) - (a.best || a.s || 0) || a.i - b.i; };
+      if (q) groups.sort(rank);
+      groups.forEach(function (x) { if (x.label) x.label.style.order = k++; if (q) x.items.sort(rank); x.items.forEach(function (o) { o.el.style.order = k++; }); });
+    }
+    var v = shown(s), empty = s.querySelector('.aa-listbox-empty'); if (empty) empty.hidden = v.length > 0;
+    setActive(s, v[0] || null); lb.scrollTop = 0;
+  }
+  function shown(s) { return opts(s).map(function (o, i) { return { o: o, k: +o.style.order || 0, i: i }; }).sort(function (a, b) { return a.k - b.k || a.i - b.i; }).map(function (x) { return x.o; }); }
+  function step(s, d) { var v = shown(s), i = v.indexOf(s.querySelector('[role="option"].is-active')); if (v.length) setActive(s, v[(i + d + v.length) % v.length]); }
   function prep(s) { opts(s, true).forEach(function (o) { if (!o.id) o.id = 'aa-opt-' + (++uid); }); }
+  var MAC = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '');
 
   // Custom select
   function comboOpen(c, open) {
@@ -173,8 +202,42 @@
   }
 
   // Command palette
-  function cmdOpen(d) { prep(d); var inp = d.querySelector('.aa-cmd-search input'); if (!d.open) d.showModal(); if (inp) { inp.value = ''; inp.focus(); } filter(d, ''); }
-  function cmdRun(d, o) { if (!o) return; fire(d, 'aa-command', o.dataset.value != null ? o.dataset.value : o.textContent.trim()); d.close(); }
+  function cmdOpen(d) {
+    prep(d); var inp = d.querySelector('.aa-cmd-search input'), lb = d.querySelector('[role="listbox"]'); if (!d.open) d.showModal();
+    if (inp) {
+      if (lb) { if (!lb.id) lb.id = 'aa-list-' + (++uid); inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-expanded', 'true'); inp.setAttribute('aria-controls', lb.id); inp.setAttribute('aria-autocomplete', 'list'); }
+      inp.autocomplete = 'off'; inp.spellcheck = false; inp.value = ''; inp.focus();
+    }
+    filter(d, '');
+  }
+  // Call after changing the options of an open palette (new results, a changed list).
+  function cmdRefresh(d) { if (!d || !d.open) return; prep(d); var inp = d.querySelector('.aa-cmd-search input'), a = d.querySelector('[role="option"].is-active'); filter(d, inp ? inp.value : ''); if (a && !a.hidden) setActive(d, a); }
+  // Closes first, so focus is back on the page before the app reacts. The event can be cancelled to stop data-href.
+  function cmdRun(d, o, tab) {
+    if (!o) return; var href = o.dataset.href; d.close();
+    var go = d.dispatchEvent(new CustomEvent('aa-command', { bubbles: true, cancelable: true, detail: o.dataset.value != null ? o.dataset.value : href || o.textContent.trim() }));
+    if (go && href) { if (tab) window.open(href, '_blank', 'noopener'); else window.location.href = href; }
+  }
+
+  // Search field: clear button and Esc, and data-aa-filter="listId" to hide the items of a list that don't match.
+  function searchClear(inp) {
+    // The prototype setter, so a React-controlled input hears about it too
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(inp, '');
+    inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus();
+  }
+  function listFilter(inp) {
+    var list = document.getElementById(inp.dataset.aaFilter); if (!list) return;
+    var q = plain(inp.value), n = 0, empty = list.nextElementSibling;
+    Array.prototype.forEach.call(list.children, function (c) { var hit = score(q, plain(c.textContent), plain(c.dataset.keywords)) > 0; c.toggleAttribute('data-aa-out', !hit); if (hit) n++; });
+    list.toggleAttribute('data-aa-out', !n);
+    if (empty && empty.hasAttribute('data-aa-filter-empty')) empty.hidden = n > 0;
+  }
+  document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('input[data-aa-filter]')) listFilter(e.target); });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.aa-search-clear'), inp = b && b.parentElement.querySelector('input'); if (inp) searchClear(inp); });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target; if (e.key !== 'Escape' || e.isComposing || !t.matches || !t.matches('.aa-search input') || !t.value) return;
+    e.preventDefault(); searchClear(t);
+  });
 
   function closePops(except) {
     document.querySelectorAll('.aa-popover:not([hidden])').forEach(function (p) { if (except && p.closest('.aa-pop-wrap') === except) return; p.hidden = true; var b = p.parentElement.querySelector('[data-aa-pop]'); if (b) b.setAttribute('aria-expanded', 'false'); });
@@ -194,10 +257,13 @@
     var cb = t.closest('.aa-combo-btn');
     if (cb) { var c = cb.closest('.aa-combo'), isOpen = !c.querySelector('.aa-combo-pop').hidden; closePops(c); comboOpen(c, !isOpen); return; }
     var op = t.closest('.aa-listbox [role="option"]');
-    if (op) { var cc = op.closest('.aa-combo'); if (cc) { comboPick(cc, op); return; } var cd = op.closest('dialog.aa-cmd'); if (cd) { cmdRun(cd, op); return; } }
+    if (op) { var cc = op.closest('.aa-combo'); if (cc) { comboPick(cc, op); return; } var cd = op.closest('dialog.aa-cmd'); if (cd) { cmdRun(cd, op, e.metaKey || e.ctrlKey); return; } }
     if (!t.closest('.aa-popover, .aa-combo-pop')) closePops(null);
   });
+  var mx = -1, my = -1;
   document.addEventListener('mousemove', function (e) {
+    // Scrolling with the arrow keys slides rows under a still pointer; only a real move changes the highlight.
+    if (e.clientX === mx && e.clientY === my) return; mx = e.clientX; my = e.clientY;
     var op = e.target.closest && e.target.closest('.aa-listbox [role="option"]'); if (!op || op.classList.contains('is-active')) return;
     var s = op.closest('.aa-combo, dialog.aa-cmd'); if (s) setActive(s, op);
   });
@@ -206,11 +272,12 @@
     var s = t.closest('.aa-combo-search, .aa-cmd-search'); if (s) filter(s.closest('.aa-combo, dialog.aa-cmd'), t.value);
   });
   document.addEventListener('keydown', function (e) {
-    var t = e.target;
-    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { var hk = document.querySelector('dialog.aa-cmd[data-aa-hotkey="k"]'); if (hk) { e.preventDefault(); if (hk.open) hk.close(); else cmdOpen(hk); return; } }
+    var t = e.target; if (e.isComposing) return;
+    // Mac keeps Ctrl K for its own "delete to end of line", so only ⌘K counts there. An editor that already used the key wins.
+    if ((MAC ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey) && !e.shiftKey && !e.altKey && !e.defaultPrevented && (e.key === 'k' || e.key === 'K')) { var hk = document.querySelector('dialog.aa-cmd[data-aa-hotkey="k"]'); if (hk) { e.preventDefault(); if (hk.open) hk.close(); else cmdOpen(hk); return; } }
     if (!t.closest) return;
     var cmd = t.closest('dialog.aa-cmd');
-    if (cmd) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(cmd, e.key === 'ArrowDown' ? 1 : -1); } else if (e.key === 'Enter') { e.preventDefault(); cmdRun(cmd, cmd.querySelector('[role="option"].is-active:not([hidden])')); } return; }
+    if (cmd) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(cmd, e.key === 'ArrowDown' ? 1 : -1); } else if (e.key === 'Enter') { e.preventDefault(); cmdRun(cmd, cmd.querySelector('[role="option"].is-active:not([hidden])'), e.metaKey || e.ctrlKey); } return; }
     var c = t.closest('.aa-combo'); if (!c) { if (e.key === 'Escape') closePops(null); return; }
     var open = !c.querySelector('.aa-combo-pop').hidden;
     if (!open) { if (t.closest('.aa-combo-btn') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); comboOpen(c, true); } return; }
@@ -400,10 +467,12 @@
     root.querySelectorAll(GHOST).forEach(hug);
     root.querySelectorAll('.aa-resize').forEach(function (h) { splitSet(h, +(h.getAttribute('aria-valuenow') || 40), true); });
     root.querySelectorAll('textarea[data-count]').forEach(countSet);
+    root.querySelectorAll('input[data-aa-filter]').forEach(function (i) { if (i.value) listFilter(i); });
+    if (!MAC) root.querySelectorAll('kbd[data-aa-mod]').forEach(function (k) { k.textContent = 'Ctrl ' + k.dataset.aaMod; });
   }
   document.addEventListener('input', function (e) {
     if (e.target.matches && e.target.matches('input.aa-slider, input.aa-fader')) paint(e.target);
   });
-  window.AA = { init: init, paint: paint, knob: knobSet, xy: xySet, region: waveSet, toast: toast, progress: progress, openCommand: cmdOpen };
+  window.AA = { init: init, paint: paint, knob: knobSet, xy: xySet, region: waveSet, toast: toast, progress: progress, openCommand: cmdOpen, refreshCommand: cmdRefresh };
   if (document.readyState !== 'loading') init(); else document.addEventListener('DOMContentLoaded', function () { init(); });
 })();

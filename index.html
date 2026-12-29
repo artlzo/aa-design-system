@@ -28,6 +28,10 @@ a{color:inherit}
 .foot{margin-top:auto;display:grid;gap:12px;padding-top:8px}
 .foot .aa-switch{font-size:15px}
 .ver{margin:0;font-size:13px;line-height:1.45;color:var(--ink2)}
+/* Name and search stay put while the list scrolls under them */
+.side{padding-top:0;gap:10px}.side-top{position:sticky;top:0;z-index:1;display:grid;gap:20px;padding:26px 0 10px;background:var(--bg)}
+.side-search{min-width:0;width:100%}#nav a{scroll-margin:130px 0 24px}
+.bar-search{display:none}
 /* Work area */
 .work{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;min-width:0;min-height:0;padding:22px 28px 28px;border-right:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
@@ -180,7 +184,7 @@ a{color:inherit}
 @media(max-width:760px){
   .app{display:block}
   .side{display:none}
-  .jumpwrap{display:inline-flex}
+  .jumpwrap,.bar-search{display:inline-flex}
   .work{height:auto;min-height:70vh;padding:16px}
   .preview{min-height:360px}
   .info{padding:20px 16px 40px}
@@ -240,10 +244,11 @@ a{color:inherit}
 <body>
 <div class="app">
   <aside class="side">
-    <a class="brand" href="#/overview">Art UI</a>
+    <div class="side-top"><a class="brand" href="#/overview">Art UI</a>
+    <button class="aa-btn aa-search-btn side-search" data-aa-open="siteCmd"><i data-icon="search" aria-hidden="true"></i><span>Search</span><kbd data-aa-mod="K">⌘K</kbd></button></div>
     <nav id="nav" aria-label="Components"></nav>
     <div class="foot">
-      <p class="ver">v0.26 · Controls for HTML and React.</p>
+      <p class="ver">v0.30 · Controls for HTML and React.</p>
     </div>
   </aside>
   <main class="work">
@@ -252,6 +257,7 @@ a{color:inherit}
         <div class="aa-select jumpwrap" data-variant="ghost"><select id="jump" aria-label="Go to"></select></div>
       </div>
       <div class="bar-r">
+        <button class="aa-icon-btn bar-search" data-variant="ghost" data-aa-open="siteCmd" aria-label="Search"><i data-icon="search" aria-hidden="true"></i></button>
         <button class="aa-icon-btn" data-variant="ghost" id="settingsBtn" data-aa-open="pageSettings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
         <div class="aa-select denwrap" data-variant="ghost"><select id="den" aria-label="Density"><option value="compact">Compact</option><option value="regular">Regular</option><option value="roomy">Roomy</option></select></div>
         <a class="aa-icon-btn" data-variant="ghost" id="prev" href="#/" aria-label="Previous" title="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
@@ -302,6 +308,11 @@ a{color:inherit}
       </div></div>
   </div>
   <footer class="aa-dialog-foot"><button class="aa-btn" data-variant="primary" data-aa-close>Done</button></footer>
+</dialog>
+<dialog class="aa-dialog aa-cmd" id="siteCmd" data-aa-hotkey="k" aria-label="Search">
+  <label class="aa-cmd-search"><i data-icon="search" aria-hidden="true"></i><input placeholder="Search components and pages" aria-label="Search components and pages"></label>
+  <ul class="aa-listbox" role="listbox" aria-label="Results"></ul>
+  <div class="aa-cmd-foot"><span><kbd>↑↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
 </dialog>
 <script src="aa.js"></script>
 <script src="icons.js"></script>
@@ -550,6 +561,17 @@ add({ id:'text-field', name:'Text field', group:'Inputs', file:'text-field.html'
   attrs:[['.aa-field','wrapper','—','Holds the icon and the input.'],['.aa-input','input','—','Fills the field.'],['data-variant','ghost','outline','For dense property lists.'],['data-invalid','boolean','false','A red border.']],
   rel:['select','stepper','scrub'],
   render:v => `<div class="aa-field"${v.variant==='Ghost'?' data-variant="ghost"':''}${v.invalid?' data-invalid':''} style="width:min(280px,100%)">${v.icon?svg('search'):''}<input class="aa-input" placeholder="Search presets" aria-label="Search presets"></div>` });
+const TAKES = [['Funk 01','96 BPM · 4 bars'],['Half-time shuffle','70 BPM · 8 bars'],['Ghost notes','110 BPM · 2 bars'],['Linear fill','128 BPM · 1 bar']];
+const search = (label, x='', style='') => `<div class="aa-field aa-search"${at('style', style)}>${svg('search')}<input class="aa-input" type="search" placeholder="${label}" aria-label="${label}"${x}><button class="aa-search-clear" type="button" aria-label="Clear search">${svg('x')}</button></div>`;
+const searchBtn = id => `<button class="aa-btn aa-search-btn" data-aa-open="${id}">${svg('search')}<span>Search</span><kbd data-aa-mod="K">⌘K</kbd></button>`;
+const takeList = id => `<ul class="aa-rows" id="${id}">${TAKES.map(([t,m]) => `<li><span class="aa-rows-main"><b>${t}</b><small>${m}</small></span></li>`).join('')}</ul><p class="aa-text" data-tone="muted" data-aa-filter-empty hidden>No takes match</p>`;
+add({ id:'search', name:'Search', group:'Inputs', file:'search.html',
+  desc:'A field that filters what is on the page, or a button that opens the command palette.',
+  ctl:[['kind','Kind',['Field','Button'],'Field']],
+  attrs:[['.aa-search','on .aa-field','—','Adds the clear button. Esc clears too.'],['data-aa-filter','list id','—','On the input. Hides the items that don\'t match.'],['data-aa-filter-empty','element','—','Right after the list. Shows when nothing matches.'],['data-keywords','text','—','On an item. More words to find it by.'],['.aa-search-btn','on .aa-btn','—','Looks like the field, opens the palette named in data-aa-open.'],['data-aa-mod','K','—','On its kbd. ⌘K on a Mac, Ctrl K elsewhere, hidden on touch.']],
+  rel:['command-palette','text-field','list-rows'],
+  render:v => v.kind === 'Button' ? searchBtn('siteCmd') : `<div style="display:grid;gap:12px;width:min(320px,100%)">${search('Search takes', ' data-aa-filter="pvTakes"')}<div style="min-height:220px">${takeList('pvTakes')}</div></div>`,
+  code:v => v.kind === 'Button' ? searchBtn('cmd') : search('Search takes', ' data-aa-filter="takes"') + takeList('takes') });
 add({ id:'select', name:'Select', group:'Inputs', file:'select.html',
   desc:'The native dropdown, styled. Use it when options need no icons, groups or search.',
   ctl:[['variant','Variant',['Outline','Ghost'],'Outline'],['disabled','Disabled','bool',false]],
@@ -678,13 +700,13 @@ add({ id:'popover', name:'Popover', group:'Overlays', file:'popover.html',
   render:v => { v = {...v, open: false}; return `<div style="height:240px;padding-top:20px">${v.kind==='Hint'
     ? `<span class="aa-pop-wrap"><button class="aa-icon-btn" data-variant="ghost" data-aa-pop aria-expanded="${v.open}" aria-label="About transient">${svg('info')}</button><div class="aa-popover" ${v.open?'':'hidden'} role="dialog" aria-label="About transient"><h3>Transient</h3><p>Shapes the hit. Attack sharpens it, sustain lets the room ring.</p></div></span>`
     : `<span class="aa-pop-wrap"><button class="aa-btn" data-aa-pop aria-expanded="${v.open}">${svg('metro')}Swing 58%</button><div class="aa-popover" ${v.open?'':'hidden'} role="dialog" aria-label="Swing" style="width:250px">${row('Swing', slider('Swing', 58, '%', 50, 75), true)}${row('Grid', seg(['8th','16th'],'16th','Grid'))}</div></span>`}</div>`; } });
-const cmdBody = () => `<label class="aa-cmd-search">${svg('search')}<input placeholder="Type a command" aria-label="Command"></label><ul class="aa-listbox" role="listbox" aria-label="Commands">${grp('Transport')}${opt('play','play','Play',false,'<kbd>Space</kbd>')}${opt('loop','loop','Loop',false,'<kbd>L</kbd>')}${opt('tap','metro','Tap tempo',false,'<kbd>T</kbd>')}${grp('Edit')}${opt('undo','undo','Undo',false,'<kbd>⌘Z</kbd>')}${opt('dup','copy','Duplicate pattern',false,'<kbd>⌘D</kbd>')}${grp('View')}${opt('theme','moon','Toggle theme')}<li class="aa-listbox-empty" hidden>No commands match</li></ul><div class="aa-cmd-foot"><span><kbd>↑↓</kbd> move</span><span><kbd>Enter</kbd> run</span><span><kbd>Esc</kbd> close</span></div>`;
+const cmdBody = () => `<label class="aa-cmd-search">${svg('search')}<input placeholder="Type a command" aria-label="Command"></label><ul class="aa-listbox" role="listbox" aria-label="Commands">${grp('Transport')}${opt('play','play','Play',false,'<kbd>Space</kbd>')}${opt('loop','loop','Loop',false,'<kbd>L</kbd>')}${opt('tap','metro','Tap tempo',false,'<kbd>T</kbd>')}${grp('Edit')}${opt('undo','undo','Undo',false,'<kbd>⌘Z</kbd>')}${`<li role="option" data-value="dup" data-keywords="copy clone" aria-selected="false">${svg('copy')}Duplicate pattern<kbd>⌘D</kbd></li>`}${grp('View')}${opt('theme','moon','Toggle theme')}<li class="aa-listbox-empty" hidden>No commands match</li></ul><div class="aa-cmd-foot"><span><kbd>↑↓</kbd> move</span><span><kbd>Enter</kbd> run</span><span><kbd>Esc</kbd> close</span></div>`;
 add({ id:'command-palette', name:'Command palette', group:'Overlays', file:'command-palette.html',
-  desc:'Every action by name. ⌘K opens it, Enter runs the highlighted command.',
+  desc:'Every action by name, best match first. ⌘K opens it, Enter runs the highlighted command.',
   ctl:[],
-  attrs:[['data-aa-hotkey','k','—','⌘K or Ctrl K opens it.'],['aa-command','event','—','Fires with the command value.'],['<kbd>','element','—','Shortcut on each option.']],
-  rel:['custom-select','dialog'],
-  render:() => `<button class="aa-btn" data-aa-open="pvCmd">${svg('search')}Open commands<kbd style="font:inherit;color:var(--aa-content-tertiary);margin-left:6px">⌘K</kbd></button><dialog class="aa-dialog aa-cmd" id="pvCmd" data-aa-hotkey="k" aria-label="Commands">${cmdBody()}</dialog>`,
+  attrs:[['data-aa-hotkey','k','—','⌘K opens it, Ctrl K away from a Mac. On this site that opens the site search.'],['aa-command','event','—','Fires with the command value.'],['data-keywords','text','—','On an option. More words to find it by.'],['data-href','url','—','On an option. Goes there; ⌘ or Ctrl + Enter opens a new tab.'],['<kbd>','element','—','Shortcut on each option.']],
+  rel:['search','custom-select','dialog'],
+  render:() => `<button class="aa-btn" data-aa-open="pvCmd">${svg('search')}Open commands</button><dialog class="aa-dialog aa-cmd" id="pvCmd" aria-label="Commands">${cmdBody()}</dialog>`,
   code:() => `<dialog class="aa-dialog aa-cmd" id="cmd" data-aa-hotkey="k" aria-label="Commands">${cmdBody()}</dialog>` });
 
 /* Feedback */
@@ -874,9 +896,9 @@ add({ id:'p-list', name:'Item list', group:'Patterns', file:'item-list.html', wi
   attrs:[],
   rel:['list-rows','chips','toolbar'],
   render:v => P(`<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:12px">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div class="aa-field" style="flex:1;min-width:200px">${svg('search')}<input class="aa-input" placeholder="Search takes" aria-label="Search takes"></div>${seg(['All','Drafts','Live'],'All','Filter')}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${search('Search takes', ' data-aa-filter="plTakes"', 'flex:1;min-width:200px')}${seg(['All','Drafts','Live'],'All','Filter')}</div>
     ${v.picked?`<div class="bulk">${TB(`<span class="aa-toolbar-text">2 picked</span>${SEP}${lb('copy','Duplicate')}${lb('share','Share')}${lb('trash','Delete')}<span class="aa-spacer"></span>${gh('x','Clear selection')}`, 'data-contained')}</div>`:''}
-    <ul class="aa-rows">${[['Funk 01','96 BPM · 4 bars · today','<span class="aa-tag">Draft</span>',v.picked],['Half-time shuffle','70 BPM · 8 bars · Monday','<span class="aa-tag" data-dot="live">Live</span>',v.picked],['Ghost notes','110 BPM · 2 bars · Dec 12','',false],['Linear fill','128 BPM · 1 bar · Dec 9','<span class="aa-tag" data-dot="busy">Rendering</span>',false]].map(([t,m,g,s]) => `<li${s?' aria-selected="true"':''}>${chk('',s?'checked':'','','aria-label="Select"')}<span class="aa-rows-main"><b>${t}</b><small>${m}</small></span>${g}${ib('more','More','data-variant="ghost"')}</li>`).join('')}</ul></div>`, 600) });
+    <ul class="aa-rows" id="plTakes">${[['Funk 01','96 BPM · 4 bars · today','<span class="aa-tag">Draft</span>',v.picked],['Half-time shuffle','70 BPM · 8 bars · Monday','<span class="aa-tag" data-dot="live">Live</span>',v.picked],['Ghost notes','110 BPM · 2 bars · Dec 12','',false],['Linear fill','128 BPM · 1 bar · Dec 9','<span class="aa-tag" data-dot="busy">Rendering</span>',false]].map(([t,m,g,s]) => `<li${s?' aria-selected="true"':''}>${chk('',s?'checked':'','','aria-label="Select"')}<span class="aa-rows-main"><b>${t}</b><small>${m}</small></span>${g}${ib('more','More','data-variant="ghost"')}</li>`).join('')}</ul><p class="aa-text" data-tone="muted" data-aa-filter-empty hidden>No takes match</p></div>`, 600) });
 add({ id:'p-upload', name:'Upload', group:'Patterns', file:'upload.html', wide:true,
   desc:'Drop zone first, then each file with its own progress and a way to cancel.',
   ctl:[],
@@ -971,6 +993,7 @@ const rules = [
   ['Chips', ['Use chips for many options, or several picked at once.', 'Use a select once the list passes about eight.', 'Don\'t put actions in chips. Chips choose, buttons act.']],
   ['Switch', ['Keep the label fixed, like "Enabled". The track shows the state.', 'Apply the change at once. No save button for a switch.', 'Don\'t write On and Off next to it.']],
   ['Input, select, stepper', ['Use a stepper for small whole numbers, a field for everything else.', 'Show units beside the value, not inside the placeholder.', 'Don\'t use placeholder text as the label.']],
+  ['Search', ['Use a field to filter what is on the page. Use the palette to jump anywhere or run an action.', 'Say what it searches in the placeholder: "Search takes", not "Search".', 'Always say when nothing matches.', 'Give every ⌘K a visible search button, so it can be found without knowing the key.']],
   ['Slider', ['Show the current value next to the track, in tabular numbers.', 'Fill the track with the accent from the start to the thumb.', 'Use a stepper or field when the exact number matters more than the feel.']],
   ['Panel and rows', ['Put the label left and the control right, 38 percent label column.', 'Group rows under a section title; split sections with a divider.', 'Let a slider or select stretch to the row\'s end; everything else sizes to fit.']],
   ['Writing', ['Label a button with what it does: "Export", not "OK".', 'Use sentence case and no end period in labels.', 'Put units after the number: 96 BPM, 2 bars.', 'Say what to do in an error: "Trim it and try again", not "Invalid file".', 'Name the action in an aria-label, not the icon: "Delete take", not "Trash".', 'Keep helper text to one line under the field.']],
@@ -978,6 +1001,7 @@ const rules = [
   ['Every control', ['Build from tokens only. Don\'t hard-code a color.', 'Keep the focus ring. Don\'t remove outlines.', 'Use sentence case. No uppercase, no letter-spacing.']]
 ];
 const log = [
+  ['v0.30 · Dec 29, 2026', 'Search. A search field with a clear button that can filter any list on the page, a search button that shows ⌘K, and a better command palette: best matches first, extra words to find things by, options that link to a page, and Ctrl K on Windows. This site has it too: press ⌘K.'],
   ['v0.29 · Dec 29, 2026', 'Segmented controls are raised: a gray tray, with the pick on a white tile that slides to the next option. Tray button groups match. Toolbars keep the hairline look. Same markup and sizes.'],
   ['v0.26 · Dec 24, 2026', 'Phones. Touch screens get real touch sizes: compact 36, regular 44, roomy 48px, with bigger icons, text, switches, checkboxes, swatches, slider and fader thumbs. Toolbars and tabs scroll sideways instead of running off the page, menus and popovers stay on screen, toasts span the width, and a new bottom sheet (data-sheet="bottom") rises from the thumb. Hover styles and tooltips no longer stick after a tap, and a long press opens a context menu. Desktop sizes are unchanged.'],
   ['v0.25 · Dec 20, 2026', 'Icons are Lucide now, the friendlier line icons Ritmo used before, with one line thickness for everything (--aa-icon-stroke, 1.75). Markup: <i data-icon="settings">, drawn by icons.js; icons.css is no longer needed. Tooltips use data-aa-tip, so an app with its own data-tip tooltips never shows two.'],
@@ -1134,7 +1158,7 @@ const palSeg = () => `<div class="aa-seg" role="radiogroup" aria-label="Palette"
 const docs = {
   overview: () => `<h1>Art UI</h1><p class="lede">One kit for every side project, in plain HTML, React, Paper and Claude. Hairline controls on white, ink as the accent.</p>
     <div class="doc-demo">${C.find(c => c.id==='panel').render({floating:false})}</div>
-    <h2>Start here</h2><ul class="doc-list">${['button','toolbar','panel','collapse','custom-select','dialog','effect-module','lab-drum'].map(id => { const c = C.find(x => x.id===id); return `<li><a href="#/${id}">${c.name}</a><span>${c.desc}</span></li>`; }).join('')}</ul>`,
+    <h2>Start here</h2><ul class="doc-list">${['button','toolbar','panel','collapse','custom-select','dialog','search','effect-module','lab-drum'].map(id => { const c = C.find(x => x.id===id); return `<li><a href="#/${id}">${c.name}</a><span>${c.desc}</span></li>`; }).join('')}</ul>`,
   install: () => `<h1>Install</h1><p class="lede">One source, four places.</p><pre class="doc-pre">${esc(files)}</pre>
     <div class="doc-cards">${[['Plain HTML','Link or paste aa-controls.css. Add music.css or extras.css when the page needs them, and aa.js for anything that drags or opens.'],['React','Import the same CSS once, then use react/index.jsx. The wrappers only map props to attributes.'],['Claude','Add claude/SKILL.md as a skill. Every artifact then uses the kit instead of inventing controls.'],['Paper','Make variables from tokens.json, light and dark as modes.']].map(([t,d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
     <h2>Files</h2><div class="doc-copy">${['aa-controls.css','music.css','extras.css','aa.js','tokens.json','react/index.jsx','claude/SKILL.md'].map(f => `<button class="aa-btn" data-copy="${f}">${svg('copy')}${f}</button>`).join('')}</div>`,
@@ -1181,6 +1205,19 @@ const groups = ['Start','Actions','Selection','Inputs','Content','Layout','Overl
 C.sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group));
 nav.innerHTML = groups.map(g => `<h4>${g}</h4>${C.filter(c => c.group===g).map(c => `<a href="#/${c.id}" data-id="${c.id}">${c.name}</a>`).join('')}`).join('');
 $('#jump').innerHTML = groups.map(g => `<optgroup label="${g}">${C.filter(c => c.group===g).map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</optgroup>`).join('');
+
+/* Search: other words people use for a page. The name, group and description already count. */
+const ALIAS = { button:'cta', 'icon-button':'action', menu:'dropdown overflow actions', segmented:'radio switcher', chips:'pills filter multi select', checkbox:'tick', switch:'toggle on off', tabs:'navigation', color:'swatch hex picker', theme:'dark mode light appearance', 'text-field':'input form', search:'find filter query', select:'dropdown picker', 'custom-select':'combobox dropdown autocomplete', stepper:'number quantity', slider:'range', tooltip:'hint title', textarea:'multiline input notes', panel:'inspector sidebar', collapse:'accordion disclosure', dialog:'modal popup confirm', 'side-sheet':'drawer bottom sheet modal', toast:'notification snackbar undo', popover:'popup hint', 'command-palette':'cmd k search spotlight', 'context-menu':'right click long press', alert:'banner message error warning', progress:'loading', spinner:'loading busy', skeleton:'loading placeholder', 'drop-zone':'file upload drag', kbd:'shortcut key', tag:'badge status label', link:'anchor url', card:'tile', 'data-list':'key value table', 'list-rows':'table list', empty:'zero state blank', icons:'lucide svg', tokens:'colour palette accent hex variables', scales:'spacing density radius type font size motion focus', shadow:'elevation depth', install:'setup cdn npm react html', changelog:'versions release news', confirm:'delete destructive', reorder:'sort drag drop', resize:'split pane' };
+const siteOpt = (value, label, keywords, hint = '') => `<li role="option" data-value="${value}" data-keywords="${esc(keywords)}" aria-selected="false">${label}${hint ? `<small>${hint}</small>` : ''}</li>`;
+$('#siteCmd .aa-listbox').innerHTML = groups.map(g => grp(g) + C.filter(c => c.group === g).map(c => siteOpt(c.id, c.name, `${g === 'Selection' ? '' : g} ${ALIAS[c.id] || ''} ${(c.desc || '').replace(/<[^>]+>/g, '')}`)).join('')).join('')
+  + grp('Settings') + siteOpt('do:light', 'Light appearance', 'theme mode') + siteOpt('do:dark', 'Dark appearance', 'theme mode night') + siteOpt('do:system', 'System appearance', 'theme mode auto') + siteOpt('do:settings', 'Open settings', 'palette accent density')
+  + '<li class="aa-listbox-empty" role="presentation" hidden>Nothing matches. Try a shorter word.</li>';
+$('#siteCmd').addEventListener('aa-command', e => {
+  e.stopPropagation(); const v = e.detail;
+  if (!v.startsWith('do:')) { location.hash = '#/' + v; return; }
+  if (v === 'do:settings') { $('#settingsBtn').click(); return; }
+  G.mode = v.slice(3); save(); applyTheme(); if (['theme','tokens'].includes(cur().id)) show(false);
+});
 
 function applyTheme() {
   G.dark = G.mode === 'dark' || (G.mode === 'system' && sysDark.matches);

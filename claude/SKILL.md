@@ -11,7 +11,7 @@ One CSS file, plain HTML markup, data attributes for options. Works in plain HTM
 
 - Paste `aa-controls.css` into a `<style>` tag (artifacts and one-file pages), or link it.
 - Add `icons.js` for icons (Lucide); the CSS for them is already in `aa-controls.css`.
-- Add `aa.js` when the page has sliders, knobs, an XY pad, a waveform region, a custom select, popovers, toasts, a command palette or a drop zone.
+- Add `aa.js` when the page has sliders, knobs, an XY pad, a waveform region, a custom select, a search field, popovers, toasts, a command palette or a drop zone.
 - Set the look once on `<html>` or the panel: `data-aa-style="line" data-aa-density="regular"`. Theming works like Ritmo: `data-aa-theme` (light or dark, leave off for system), `data-aa-palette` (neutral by default; warm, slate, contrast) and `data-aa-accent` (mono by default, which follows primary content; red, orange, yellow, green, cyan, blue, purple, magenta only on purpose). Set palette and accent on the same element.
 - When a project has a settings screen, offer the same three rows Ritmo has: Appearance as a full-width `.aa-seg`, Theme as `.aa-theme-cards` with `.aa-theme-prev[data-aa-palette]` previews, Accent as `.aa-swatches`.
 
@@ -90,7 +90,10 @@ One CSS file, plain HTML markup, data attributes for options. Works in plain HTM
 <label class="aa-check"><input type="checkbox" checked><span class="aa-check-box"></span>Accent beat 1</label>  <!-- square only; data-card for a full-row target -->
 <label class="aa-switch"><input type="checkbox" role="switch" checked><span class="aa-switch-track"></span>Enabled</label>
 
-<div class="aa-field"><svg>…</svg><input class="aa-input" placeholder="Search"></div>
+<div class="aa-field"><input class="aa-input" placeholder="Preset name"></div>
+<div class="aa-field aa-search"><i data-icon="search" aria-hidden="true"></i><input class="aa-input" type="search" placeholder="Search takes" aria-label="Search takes" data-aa-filter="takes"><button class="aa-search-clear" type="button" aria-label="Clear search"><i data-icon="x" aria-hidden="true"></i></button></div>
+<ul class="aa-rows" id="takes">…</ul><p class="aa-text" data-tone="muted" data-aa-filter-empty hidden>No takes match</p>
+<button class="aa-btn aa-search-btn" data-aa-open="cmd"><i data-icon="search" aria-hidden="true"></i><span>Search</span><kbd data-aa-mod="K">⌘K</kbd></button>
 <div class="aa-select"><select><option>Turntable</option></select></div>
 <div class="aa-stepper"><button aria-label="Fewer beats">−</button><input value="4" aria-label="Beats"><button aria-label="More beats">+</button></div>
 
@@ -174,7 +177,8 @@ Load `music.css` after the main file on audio pages, and `aa.js` for knob draggi
 - Toast text goes in `.aa-toast-text`.
 - `AA.toast('Saved', { action: 'Undo', onAction })` or `data-aa-toast="Saved"` on a button. One short sentence, past tense, no full stop. Offer Undo instead of a confirm dialog when the action can be undone.
 - `.aa-pop-wrap > [data-aa-pop] + .aa-popover[hidden]`: a hint or two or three settings. Use a dialog for anything longer. `data-align="end"`, `data-side="top"`.
-- `dialog.aa-dialog.aa-cmd[data-aa-hotkey=k]` with `.aa-cmd-search` and a `.aa-listbox`: command palette on ⌘K. Listen for `aa-command`. Show shortcuts in `<kbd>`.
+- `dialog.aa-dialog.aa-cmd[data-aa-hotkey=k]` with `.aa-cmd-search` and a `.aa-listbox`: command palette on ⌘K (Ctrl K away from a Mac). Listen for `aa-command`. Show shortcuts in `<kbd>`. On an option, `data-href` links to a page (`preventDefault()` on `aa-command` to route it yourself) and `data-keywords` adds synonyms. Best matches come first on their own. After changing the options of an open palette call `AA.refreshCommand(dialog)`. One hotkey palette per page.
+- Search: use `.aa-search` with `data-aa-filter` to filter a list that is on the page, and the palette to jump anywhere or run actions. Always pair ⌘K with a visible `.aa-search-btn` (on phones, a search icon button). Name what is searched in the placeholder, and always include the no-results line.
 - `.aa-progress` (`--p: 40%`, or `data-indeterminate`), `.aa-ring` (`--p: 40`), `.aa-spinner`. Put a spinner inside a button with `aria-busy="true"` and change the label to the running verb ("Exporting").
 - `label.aa-drop` wrapping a file input, then `ul.aa-files`: drop or browse; aa.js lists the files.
 

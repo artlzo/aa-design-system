@@ -325,6 +325,27 @@
 .aa-input::placeholder { color: var(--aa-content-tertiary); }
 .aa-field .aa-input:focus-visible { outline: none; }
 
+/* Search field: a .aa-field with a clear button that shows once there is text. Esc clears too.
+   <div class="aa-field aa-search">{search icon}<input class="aa-input" type="search" placeholder="Search takes" aria-label="Search takes" data-aa-filter="takes"><button class="aa-search-clear" type="button" aria-label="Clear search">{x icon}</button></div>
+   data-aa-filter names the id of a list whose items it hides as you type; leave it off and listen for input to search your own way. Needs aa.js, and a placeholder.
+   Put <… data-aa-filter-empty hidden>No takes match</…> right after the list for the no-results line. */
+.aa-search .aa-input { appearance: none; -webkit-appearance: none; }
+.aa-search .aa-input::-webkit-search-cancel-button, .aa-search .aa-input::-webkit-search-decoration { display: none; }
+.aa-search-clear { position: relative; display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; margin-right: -4px; padding: 0; border: 0; border-radius: var(--aa-radius-sm);
+  background: transparent; color: var(--aa-content-secondary); cursor: pointer; }
+.aa-field .aa-search-clear :is(svg, [data-icon]) { width: 14px; height: 14px; font-size: 14px; }
+.aa-search-clear::after { content: ""; position: absolute; inset: -6px; }
+@media (hover: hover) { .aa-search-clear:hover { background: var(--aa-surface-secondary-hover); color: var(--aa-content-primary); } }
+.aa-search-clear:focus-visible { outline: var(--aa-focus-width) solid var(--aa-focus-color, var(--aa-accent)); }
+.aa-search .aa-input:placeholder-shown ~ .aa-search-clear { visibility: hidden; }
+[data-aa-out] { display: none !important; }
+/* Search button: looks like the field, opens the command palette, shows its shortcut.
+   <button class="aa-btn aa-search-btn" data-aa-open="cmd">{search icon}<span>Search</span><kbd data-aa-mod="K">⌘K</kbd></button>
+   data-aa-mod: aa.js writes Ctrl K instead of ⌘K away from a Mac. The key hides on touch screens. */
+.aa-search-btn { justify-content: flex-start; min-width: 200px; color: var(--aa-content-secondary); font-weight: var(--aa-font-weight-regular); }
+.aa-search-btn > span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+.aa-btn kbd[data-aa-mod] { font: inherit; font-size: 11px; color: var(--aa-content-secondary); }
+
 .aa-select { position: relative; display: inline-flex; }
 .aa-select select { appearance: none; line-height: 1.4; height: var(--aa-h); padding: 0 calc(var(--aa-pad) + 20px) 0 var(--aa-pad); width: 100%;
   border: 1px solid var(--c-field-border); border-radius: var(--aa-r); background: var(--c-field); font-weight: var(--aa-font-weight-regular); cursor: pointer; }
@@ -638,10 +659,13 @@
 /* ---------- Command palette ----------
    <dialog class="aa-dialog aa-cmd" id="cmd" data-aa-hotkey="k" aria-label="Commands"><label class="aa-cmd-search">{icon}<input placeholder="Type a command" aria-label="Command"></label>
      <ul class="aa-listbox" role="listbox">…options with data-value…</ul></dialog>
-   ⌘K or Ctrl+K opens it. Enter fires aa-command on the dialog with the option's value, then closes. */
+   ⌘K (Ctrl K away from a Mac) opens it. Enter closes it and fires aa-command on the dialog with the option's value.
+   On an option: data-href="/page" goes there (⌘ or Ctrl + Enter: new tab; preventDefault on aa-command to route it yourself),
+   data-keywords="modal popup" adds words to find it by. Best matches come first, through CSS order, so the markup never moves. */
 .aa-cmd { width: min(520px, calc(100vw - 32px)); margin-top: 12vh; padding: var(--aa-space-1); }
 .aa-cmd .aa-cmd-search { height: 44px; padding: 0 var(--aa-space-3); font-size: var(--aa-font-size-lg); }
-.aa-cmd .aa-listbox { max-height: min(320px, 50dvh); }
+.aa-cmd .aa-listbox { display: flex; flex-direction: column; max-height: min(320px, 50dvh); overscroll-behavior: contain; }
+.aa-cmd .aa-listbox > * { flex: none; }
 .aa-cmd-foot { display: flex; gap: var(--aa-space-3); padding: var(--aa-space-2) var(--aa-space-3) var(--aa-space-1); margin: var(--aa-space-1) calc(var(--aa-space-1) * -1) 0;
   border-top: 1px solid var(--aa-border-primary); font: var(--aa-font-weight-regular) 11px/1 var(--aa-font-family); color: var(--aa-content-tertiary); }
 .aa-cmd-foot kbd { font: inherit; color: var(--aa-content-secondary); }
@@ -965,6 +989,10 @@
   .aa-switch { min-height: var(--aa-h); }
   .aa-switch-track { --w: 50px; --t: 30px; }
   [data-aa-density="compact"] .aa-switch-track { --w: 42px; --t: 25px; }
+  .aa-search-clear { width: 28px; height: 28px; margin-right: -6px; }
+  .aa-field .aa-search-clear :is(svg, [data-icon]) { width: 18px; height: 18px; font-size: 18px; }
+  .aa-search-clear::after { inset: -8px; }
+  .aa-btn kbd[data-aa-mod] { display: none; }
   .aa-slider { --track: 6px; --thumb: 26px; }
   [data-aa-density="compact"] .aa-slider { --thumb: 22px; }
   .aa-swatches { gap: 10px; }
