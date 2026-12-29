@@ -225,24 +225,50 @@ export function Combo({ label, options, value, onChange, search, ...p }) {
   );
 }
 
-// Command palette. ⌘K opens it. onRun gets the command's value. commands: [{ value, label, icon?, group?, kbd? }]
-export function CommandPalette({ commands, onRun, placeholder = 'Type a command', ...p }) {
+// Command palette. ⌘K (Ctrl K on Windows) opens it, or a SearchButton with the same id.
+// commands: [{ value, label, icon?, group?, kbd?, keywords?, hint?, href? }], options of one group next to each other.
+// onRun(value, event) gets the picked value. With href it also goes to that page; call event.preventDefault() to use your router.
+export function CommandPalette({ commands, onRun, placeholder = 'Type a command', label = 'Commands', empty = 'No matches', ...p }) {
   const ref = useRef(null);
-  useEffect(() => { const el = ref.current; const h = e => onRun?.(e.detail); el.addEventListener('aa-command', h); return () => el.removeEventListener('aa-command', h); }, [onRun]);
+  useEffect(() => { const el = ref.current; const h = e => onRun?.(e.detail, e); el.addEventListener('aa-command', h); return () => el.removeEventListener('aa-command', h); }, [onRun]);
+  useEffect(() => { window.AA?.refreshCommand(ref.current); }, [commands]);
   let last;
   return (
-    <dialog ref={ref} className="aa-dialog aa-cmd" data-aa-hotkey="k" aria-label="Commands" {...p}>
-      <label className="aa-cmd-search"><input placeholder={placeholder} aria-label="Command" /></label>
-      <ul className="aa-listbox" role="listbox" aria-label="Commands">
+    <dialog ref={ref} className="aa-dialog aa-cmd" data-aa-hotkey="k" aria-label={label} {...p}>
+      <label className="aa-cmd-search"><i data-icon="search" aria-hidden="true" /><input placeholder={placeholder} aria-label={placeholder} /></label>
+      <ul className="aa-listbox" role="listbox" aria-label={label}>
         {commands.flatMap(c => {
           const out = [];
           if (c.group && c.group !== last) { last = c.group; out.push(<li key={'g' + c.group} className="aa-listbox-label" role="presentation">{c.group}</li>); }
-          out.push(<li key={c.value} role="option" data-value={c.value} aria-selected="false">{c.icon}{c.label}{c.kbd && <kbd>{c.kbd}</kbd>}</li>);
+          out.push(<li key={c.value} role="option" data-value={c.value} data-href={c.href} data-keywords={c.keywords} aria-selected="false">{c.icon}{c.label}{c.hint && <small>{c.hint}</small>}{c.kbd && <kbd>{c.kbd}</kbd>}</li>);
           return out;
         })}
-        <li className="aa-listbox-empty" hidden>No commands match</li>
+        <li className="aa-listbox-empty" role="presentation" hidden>{empty}</li>
       </ul>
+      <div className="aa-cmd-foot"><span><kbd>↑↓</kbd> move</span><span><kbd>Enter</kbd> select</span><span><kbd>Esc</kbd> close</span></div>
     </dialog>
+  );
+}
+
+// Looks like a search field and opens the palette whose id is given in palette.
+export function SearchButton({ palette, label = 'Search', shortcut = 'K', className, ...p }) {
+  const ref = useRef(null);
+  useEffect(() => { window.AA?.init(ref.current); }, []);
+  return (
+    <button ref={ref} type="button" className={cx('aa-btn aa-search-btn', className)} data-aa-open={palette} {...p}>
+      <i data-icon="search" aria-hidden="true" /><span>{label}</span>{shortcut && <kbd data-aa-mod={shortcut}>{'⌘' + shortcut}</kbd>}
+    </button>
+  );
+}
+
+// Search field with a clear button; Esc clears too. onChange gets the text. Filter your own list with it.
+export function SearchField({ label = 'Search', placeholder = label, value, onChange, className, ...p }) {
+  return (
+    <div className={cx('aa-field aa-search', className)}>
+      <i data-icon="search" aria-hidden="true" />
+      <input className="aa-input" type="search" placeholder={placeholder} aria-label={label} value={value} onChange={e => onChange?.(e.target.value)} {...p} />
+      <button type="button" className="aa-search-clear" aria-label="Clear search"><i data-icon="x" aria-hidden="true" /></button>
+    </div>
   );
 }
 

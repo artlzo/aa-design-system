@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.28.0
+- Search field: `.aa-search` on `.aa-field` adds a clear button (Esc clears too). `data-aa-filter="listId"` on the input hides the items of a list that don't match, with a `data-aa-filter-empty` line for no results.
+- Search button: `.aa-search-btn` looks like the field and opens the command palette. Its key reads ⌘K on a Mac and Ctrl K elsewhere (`data-aa-mod`), and hides on touch.
+- Command palette: best matches come first, every typed word counts in any order, accents don't matter. New on an option: `data-keywords` and `data-href`. The palette now closes before `aa-command` fires. On a Mac only ⌘K opens it, because Ctrl K deletes text there.
+- React: `SearchField` and `SearchButton`; `CommandPalette` takes `href`, `keywords` and `hint` per command, and has its search icon and key hints.
+- Fixed: `icons.js` was missing from the npm install, so React projects couldn't import it.
+- Docs site: search with ⌘K, or the button in the sidebar and the phone's top bar.
+
 ## 0.27.0
 - Text links (`.aa-link`): the underline is a clear mid gray (half the text color) instead of a very pale one, so links are easy to spot. The line sits a little closer to the text, so it always breaks cleanly around the tails of g, y and p, at every size. Same class. Link buttons follow on hover.
 

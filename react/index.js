@@ -222,33 +222,72 @@ function Combo({ label, options, value, onChange, search, ...p }) {
     ] })
   ] });
 }
-function CommandPalette({ commands, onRun, placeholder = "Type a command", ...p }) {
+function CommandPalette({ commands, onRun, placeholder = "Type a command", label = "Commands", empty = "No matches", ...p }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
-    const h = (e) => onRun?.(e.detail);
+    const h = (e) => onRun?.(e.detail, e);
     el.addEventListener("aa-command", h);
     return () => el.removeEventListener("aa-command", h);
   }, [onRun]);
+  useEffect(() => {
+    window.AA?.refreshCommand(ref.current);
+  }, [commands]);
   let last;
-  return /* @__PURE__ */ jsxs("dialog", { ref, className: "aa-dialog aa-cmd", "data-aa-hotkey": "k", "aria-label": "Commands", ...p, children: [
-    /* @__PURE__ */ jsx("label", { className: "aa-cmd-search", children: /* @__PURE__ */ jsx("input", { placeholder, "aria-label": "Command" }) }),
-    /* @__PURE__ */ jsxs("ul", { className: "aa-listbox", role: "listbox", "aria-label": "Commands", children: [
+  return /* @__PURE__ */ jsxs("dialog", { ref, className: "aa-dialog aa-cmd", "data-aa-hotkey": "k", "aria-label": label, ...p, children: [
+    /* @__PURE__ */ jsxs("label", { className: "aa-cmd-search", children: [
+      /* @__PURE__ */ jsx("i", { "data-icon": "search", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx("input", { placeholder, "aria-label": placeholder })
+    ] }),
+    /* @__PURE__ */ jsxs("ul", { className: "aa-listbox", role: "listbox", "aria-label": label, children: [
       commands.flatMap((c) => {
         const out = [];
         if (c.group && c.group !== last) {
           last = c.group;
           out.push(/* @__PURE__ */ jsx("li", { className: "aa-listbox-label", role: "presentation", children: c.group }, "g" + c.group));
         }
-        out.push(/* @__PURE__ */ jsxs("li", { role: "option", "data-value": c.value, "aria-selected": "false", children: [
+        out.push(/* @__PURE__ */ jsxs("li", { role: "option", "data-value": c.value, "data-href": c.href, "data-keywords": c.keywords, "aria-selected": "false", children: [
           c.icon,
           c.label,
+          c.hint && /* @__PURE__ */ jsx("small", { children: c.hint }),
           c.kbd && /* @__PURE__ */ jsx("kbd", { children: c.kbd })
         ] }, c.value));
         return out;
       }),
-      /* @__PURE__ */ jsx("li", { className: "aa-listbox-empty", hidden: true, children: "No commands match" })
+      /* @__PURE__ */ jsx("li", { className: "aa-listbox-empty", role: "presentation", hidden: true, children: empty })
+    ] }),
+    /* @__PURE__ */ jsxs("div", { className: "aa-cmd-foot", children: [
+      /* @__PURE__ */ jsxs("span", { children: [
+        /* @__PURE__ */ jsx("kbd", { children: "\u2191\u2193" }),
+        " move"
+      ] }),
+      /* @__PURE__ */ jsxs("span", { children: [
+        /* @__PURE__ */ jsx("kbd", { children: "Enter" }),
+        " select"
+      ] }),
+      /* @__PURE__ */ jsxs("span", { children: [
+        /* @__PURE__ */ jsx("kbd", { children: "Esc" }),
+        " close"
+      ] })
     ] })
+  ] });
+}
+function SearchButton({ palette, label = "Search", shortcut = "K", className, ...p }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    window.AA?.init(ref.current);
+  }, []);
+  return /* @__PURE__ */ jsxs("button", { ref, type: "button", className: cx("aa-btn aa-search-btn", className), "data-aa-open": palette, ...p, children: [
+    /* @__PURE__ */ jsx("i", { "data-icon": "search", "aria-hidden": "true" }),
+    /* @__PURE__ */ jsx("span", { children: label }),
+    shortcut && /* @__PURE__ */ jsx("kbd", { "data-aa-mod": shortcut, children: "\u2318" + shortcut })
+  ] });
+}
+function SearchField({ label = "Search", placeholder = label, value, onChange, className, ...p }) {
+  return /* @__PURE__ */ jsxs("div", { className: cx("aa-field aa-search", className), children: [
+    /* @__PURE__ */ jsx("i", { "data-icon": "search", "aria-hidden": "true" }),
+    /* @__PURE__ */ jsx("input", { className: "aa-input", type: "search", placeholder, "aria-label": label, value, onChange: (e) => onChange?.(e.target.value), ...p }),
+    /* @__PURE__ */ jsx("button", { type: "button", className: "aa-search-clear", "aria-label": "Clear search", children: /* @__PURE__ */ jsx("i", { "data-icon": "x", "aria-hidden": "true" }) })
   ] });
 }
 const Progress = ({ value, label, size }) => /* @__PURE__ */ jsx(
@@ -389,6 +428,8 @@ export {
   Progress,
   Ring,
   Row,
+  SearchButton,
+  SearchField,
   Segmented,
   Select,
   Separator,
