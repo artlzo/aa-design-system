@@ -774,7 +774,7 @@
   --c-bg: var(--aa-surface-raised); --c-border: var(--aa-border-primary);
   --c-hover: var(--aa-surface-secondary); --c-press: var(--aa-surface-secondary-hover);
   --c-field: var(--aa-surface-raised); --c-field-border: var(--aa-border-primary);
-  --c-track: var(--aa-surface-secondary-hover); --c-track-border: transparent;
+  --c-track: light-dark(var(--aa-surface-secondary), var(--aa-surface-secondary-hover)); --c-track-border: transparent;
   --c-sel: light-dark(var(--aa-surface-raised), color-mix(in srgb, var(--aa-surface-tertiary) 92%, var(--aa-content-primary))); --c-sel-ink: var(--aa-content-primary); --c-sel-shadow: var(--aa-shadow-tile);
   --c-bar: var(--aa-surface-raised); --c-bar-border: var(--aa-border-primary);
   --c-bar-sel: var(--aa-surface-secondary-hover); --c-bar-sel-ink: var(--aa-content-primary);
